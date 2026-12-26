@@ -12,13 +12,14 @@ export const studies: Study[] = [
     lead: 'A mine needs pumping. Coal is close at hand, so why worry about wasting heat?',
     story: [
       'Early atmospheric engines used steam in a cylinder. Condensing that steam reduced the pressure inside, allowing atmospheric pressure to drive a piston. Cooling the cylinder helped condensation. On the next cycle the metal had to warm up again. Much of the fuel went into repeating that unwanted change in temperature.',
-      'In the 1760s James Watt developed a separate condenser. Keeping the working cylinder hot while condensing steam elsewhere reduced fuel use. The device depended on skilled metalworking, capital and later refinements. A fuel saving mattered particularly where coal had to be transported. The spread of steam power also helped expand the industries that consumed coal.',
+      'James Watt’s answer was to give the engine two places with different jobs. The working cylinder could stay hot while the steam passed to a separate, cold condenser. His 1769 patent marks a legal step. The experimental models in the Science Museum document another part of the process, the work of making a design operate reliably.',
+      'Fuel savings mattered where coal was expensive to deliver. They also made it attractive to put engines to work in new places. To measure the effect on coal use, we need the number of engines and the work each did as well as a comparison of designs.',
     ],
     lens: 'Changing the boundary of a system changes the question. Fuel per cycle measures the efficiency of one machine. Total coal demand includes the number of machines and how often they run.',
     prompt:
-      'An engine uses 12 units of coal per shift. A new one uses six, but three run in its place. Compare the change per engine and across the site.',
+      'Imagine one engine uses 12 units of coal per shift. A replacement uses six for the same work, but the owner installs three and runs them all. Calculate both changes. What else would you need to estimate yearly consumption?',
     sample:
-      'Fuel per engine falls by half. Site consumption rises from 12 to 18 units per shift, a 50% increase. Changing demand can outweigh a saving per operation.',
+      'Fuel per engine falls 50%. Site consumption rises from 12 to 18 per shift, also a 50% change. A yearly estimate requires shift counts and operating loads. These are hypothetical rates, separate from the museum’s historical estimates.',
     question: 'What problem did Watt’s separate condenser address?',
     options: [
       'Losing steam through a poorly sealed piston',
@@ -34,12 +35,18 @@ export const studies: Study[] = [
       'Two components could stay closer to their useful temperatures, reducing the heat lost each cycle.',
     sources: [
       {
-        name: 'Science Museum · Watt’s separate condenser',
+        name: 'Ben Russell · James Watt and the separate condenser, Science Museum',
         url: 'https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/',
+        kind: 'Overview',
+        supports: 2,
+        note: 'Compare the patent date with the discussion of surviving models. Sketch which part stays hot and which part receives the steam to be cooled.',
       },
       {
-        name: 'OpenStax · Capitalism and the First Industrial Revolution',
+        name: 'OpenStax · World History 2, §6.3 · Capitalism and the First Industrial Revolution',
         url: 'https://openstax.org/books/world-history-volume-2/pages/6-3-capitalism-and-the-first-industrial-revolution',
+        kind: 'Overview',
+        supports: 3,
+        note: 'Find the relationship between coal, industry and steam power. An efficient engine can still belong to an expanding industry.',
       },
     ],
   },
@@ -51,10 +58,11 @@ export const studies: Study[] = [
     place: 'Saint-Domingue',
     coords: [-72.2, 19.75],
     topic: 'Revolution',
-    lead: 'A declaration speaks of universal rights. Ships carrying the news arrive in a colony whose wealth depends on slavery. Who can enforce those words?',
+    lead: 'In 1804, leaders at Gonaïves swore to sever ties with France. Why was an abolition decree from Paris ten years earlier insufficient to settle the question of freedom?',
     story: [
       'Saint-Domingue was a major producer of sugar and coffee for the French colonial economy. Enslaved people sustained plantation production under brutal conditions. Amid disputes over citizenship and the French Revolution, a large uprising began in the north in 1791. People who had been denied freedom transformed the meaning of revolutionary politics.',
-      'France abolished slavery in its colonies in 1794. Napoleon’s later effort to reassert colonial power met fierce resistance. In 1804 Haiti declared independence. Military organisation, local knowledge, shifting alliances and disease all affected the struggle. A chronology centred only on decisions taken in Paris cannot account for this outcome.',
+      'France’s National Convention abolished slavery in the colonies in 1794. Napoleon’s later effort to restore French control met fierce resistance. Military organisation, local knowledge, shifting alliances and disease affected the struggle. Decisions in Paris cannot explain how the people of Saint-Domingue won independence.',
+      'On 1 January 1804 at Gonaïves, Jean-Jacques Dessalines and other leaders declared Haiti independent. An English translation survives in British Admiralty records. The document addresses audiences abroad as well as people at home. Its list of generals is a poor roll call of everyone who made the revolution.',
     ],
     lens: 'A written rule and its enforcement are different historical objects. Put changes in law alongside the actions that made them possible or frustrated them. Causation can run from the colony to the capital.',
     prompt:
@@ -77,12 +85,18 @@ export const studies: Study[] = [
       'The sequence leaves room for action in Saint-Domingue to shape policy in France. Evidence about deliberations strengthens the causal argument.',
     sources: [
       {
-        name: 'OpenStax · Revolutions: America, France, and Haiti',
+        name: 'OpenStax · World History 2, §7.3 · Revolutions: America, France, and Haiti',
         url: 'https://openstax.org/books/world-history-volume-2/pages/7-3-revolutions-america-france-and-haiti',
+        kind: 'Overview',
+        supports: 2,
+        note: 'Compare the sequence in Saint-Domingue with political changes in France. What was already happening before the Convention acted?',
       },
       {
-        name: 'Library of Congress · Haïti',
-        url: 'https://guides.loc.gov/francophone-caribbean-collections-library-of-congress/haiti',
+        name: 'Haitian Declaration of Independence (1804) · Admiralty translation, ADM 1/254',
+        url: 'https://haitidoi.com/2013/08/02/english-translation-of-the-haitidoi/',
+        kind: 'Document',
+        supports: 3,
+        note: 'Start with the historian’s note and the Gonaïves date line. Distinguish the independence act, the address that follows and the English rendering that reached a British archive.',
       },
     ],
   },
@@ -97,7 +111,8 @@ export const studies: Study[] = [
     lead: 'A mill clock tells you when the shift starts. It cannot tell you when the work behind a bolt of cotton began.',
     story: [
       'Spinning and weaving machinery concentrated production in industrial districts such as Lancashire. The mills depended on imported fibre. Much nineteenth-century British cotton was grown by enslaved people in the United States. Mechanisation in one region was connected to coercion in another through credit, shipping and distant consumer markets.',
-      'Inside mills, owners coordinated workers around powered machinery. Children worked long hours, and reformers challenged the conditions. Britain’s Factory Act of 1833 restricted child labour in covered textile mills and introduced inspectors. Passing a law and ensuring compliance across thousands of workplaces were different tasks.',
+      'Britain’s Factory Act of 1833 restricted child labour in covered textile mills. Four inspectors were appointed. Three years later, one report recorded boys describing a stretch from Friday at six in the morning to Saturday at four in the afternoon, with breaks. The inspector questioned them and went to examine the time book. The account allows us to compare a legal rule with evidence from a workplace.',
+      'There are 34 elapsed hours between those times. The report mentions meals and an extra hour off. Without the full length of the meal breaks we cannot turn the span into an exact count of hours worked. A number can be arithmetically correct and still answer the wrong question.',
     ],
     lens: 'An output figure per factory worker can rise while leaving field labour, domestic care and injuries outside the calculation. Define the labour you include before making a productivity claim.',
     prompt:
@@ -121,14 +136,22 @@ export const studies: Study[] = [
       {
         name: 'Science and Industry Museum · Manchester, cotton and slavery',
         url: 'https://blog.scienceandindustrymuseum.org.uk/manchester-cotton-and-transatlantic-slavery-project/',
+        kind: 'Overview',
+        supports: 1,
+        note: 'Follow the link between Manchester mills and enslaved cotton producers. Ask where a mill’s own account books would stop recording work.',
+      },
+      {
+        name: 'UK National Archives · Factory Act 1833, source 1, pp. 8–9 (PDF)',
+        url: 'https://cdn.nationalarchives.gov.uk/documents/education/factory-actdoc.pdf#page=8',
+        kind: 'Document',
+        supports: 2,
+        note: 'Compare the summary of the Act with the 1836 inspector’s extract on pp. 8–9. Notice who reports the boys’ evidence and what is said about breaks.',
       },
       {
         name: 'UK Parliament · The 1833 Factory Act',
         url: 'https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/',
-      },
-      {
-        name: 'OpenStax · Life in the Industrial City',
-        url: 'https://openstax.org/books/world-history-volume-2/pages/10-2-life-in-the-industrial-city',
+        kind: 'Overview',
+        note: 'Check the ages, hours and enforcement arrangements. Which workplaces did these restrictions cover?',
       },
     ],
   },
@@ -140,10 +163,11 @@ export const studies: Study[] = [
     place: 'Greenwich',
     coords: [0, 51.48],
     topic: 'Time standards',
-    lead: 'A station clock has two minute hands. One keeps local time. The other tells passengers when the train leaves.',
+    lead: 'Imagine a station clock and a town clock that both keep perfect time. One shows noon while the other still reads 11:48. Which one will get you to your train?',
     story: [
-      'Before standard time, towns could set clocks by local solar time. The Sun crosses the local meridian later in places farther west. That difference mattered little to many travellers on foot. When a railway published departures and connections across Britain, the same difference could turn into a missed train.',
-      'Railways increasingly adopted Greenwich time during the nineteenth century. Telegraph lines helped distribute time signals. Local habits and public clocks did not all change at once. The new convention made a network easier to use while giving one institution’s standard reach far beyond its walls.',
+      'Before standard time, towns could set clocks by local solar time. The Sun crosses a local meridian later in places farther west. Mean solar time averages over variations in the apparent motion of the Sun. One mean day lasts 1,440 minutes. Dividing by 360 degrees gives four minutes per degree of longitude.',
+      'In 1847 the Railway Clearing House recommended a common railway time. A recommendation did not reset every public clock. The Science Museum notes that Exeter adopted standard time in 1852. A clock dial marked “Railway Time” could tell a traveller which convention it showed.',
+      'How did anyone check a clock? At Greenwich a time ball dropped at one in the afternoon. A person who could see the signal could compare a watch and carry that comparison elsewhere. Agreement on the reference and a way to distribute it were separate problems.',
     ],
     lens: 'Earth rotates about 360 degrees in 24 hours relative to the mean Sun. Each degree of longitude corresponds to about four minutes of mean solar time. A common reference reduces conversion work but still requires clock maintenance.',
     prompt:
@@ -164,12 +188,18 @@ export const studies: Study[] = [
     reason: 'Two clocks can keep the same rate and still disagree on the reference point for noon.',
     sources: [
       {
-        name: 'Royal Museums Greenwich · One time for all',
-        url: 'https://www.rmg.co.uk/stories/time/greenwich-time-ball-one-time-all',
+        name: 'Science Museum Group · Potter railway time dial, 1840–1880',
+        url: 'https://collection.sciencemuseumgroup.org.uk/objects/co1016/clock-dial-marked-potter-railway-time-1840-1880-clock',
+        kind: 'Object',
+        supports: 2,
+        note: 'Read the words on the Potter dial. Compare the range of possible manufacture dates with the dated recommendation in the catalogue.',
       },
       {
-        name: 'OpenStax · Inventions, Innovations, and Mechanization',
-        url: 'https://openstax.org/books/world-history-volume-2/pages/10-1-inventions-innovations-and-mechanization',
+        name: 'Royal Museums Greenwich · One time for all',
+        url: 'https://www.rmg.co.uk/stories/time/greenwich-time-ball-one-time-all',
+        kind: 'Overview',
+        supports: 3,
+        note: 'Follow the sequence from 12:55 to 13:00. Which event is the signal? How could a person facing the other way check the time later?',
       },
     ],
   },
@@ -184,7 +214,8 @@ export const studies: Study[] = [
     lead: 'Where a colonial map records a new farm, what has it failed to record about the land already there?',
     story: [
       'The British established a penal colony at Sydney Cove in 1788. As settlement expanded, clearing and fencing disrupted Aboriginal access to food, water and places of cultural significance. First Nations peoples already had their own relationships to Country, laws and responsibilities. A colonial grant recorded a claim within a new system imposed on them.',
-      'Pemulwuy, a Bidjigal resistance leader, opposed the expansion of settlement in the Sydney region. British reports describe raids and military responses from the perspective of colonial officials. Reading those reports alongside accounts of encroachment changes what appears to be the beginning of the conflict.',
+      'Pemulwuy, a Bidjigal resistance leader, led raids against expanding settlement at places including Prospect and Toongabbie. The National Museum juxtaposes colonial descriptions of losses with a history of incursions on Bidjigal lands. Start the story with a raid and the farms look like a given. Start with access to Country and the establishment of those farms becomes part of the conflict.',
+      'A later record has a different purpose. The City of Sydney explains why a park bears Pemulwuy’s name. This tells us about commemoration. It does not turn the park into the location of every event recounted on its history page.',
     ],
     lens: 'A land register can preserve every transaction it recognises while excluding entire systems of tenure. Accuracy inside a record system does not settle whether its categories are legitimate.',
     prompt:
@@ -208,10 +239,16 @@ export const studies: Study[] = [
       {
         name: 'National Museum of Australia · Pemulwuy',
         url: 'https://www.nma.gov.au/defining-moments/resources/pemulwuy',
+        kind: 'Overview',
+        supports: 2,
+        note: 'Read the contextual history alongside the quoted official account. Identify whose losses each describes. The page discusses violence against Aboriginal people.',
       },
       {
-        name: 'OpenStax · Exploitation and Resistance',
-        url: 'https://openstax.org/books/world-history-volume-2/pages/9-4-exploitation-and-resistance',
+        name: 'City of Sydney · History of Pemulwuy Park',
+        url: 'https://www.cityofsydney.nsw.gov.au/histories-local-parks-playgrounds/history-pemulwuy-park',
+        kind: 'Overview',
+        supports: 3,
+        note: 'Compare the park’s history with the places named in the account of resistance. When was this civic description written and what is its purpose?',
       },
     ],
   },
@@ -226,7 +263,8 @@ export const studies: Study[] = [
     lead: 'A new floral design appears in a length of silk. Which part of the loom had to change?',
     story: [
       'The Jacquard mechanism brought together earlier experiments in patterned weaving. A chain of punched cards controlled the selection of groups of warp threads, the long threads held under tension. Lifting selected threads made space for a crossing weft. Repeating a sequence of selections produced a repeating design.',
-      'A pattern could be changed by changing the cards. Designers, card cutters and weavers still had to translate an image into workable selections, prepare threads and catch faults. The transfer of a task to machinery changed the distribution of skilled work and the power to set its pace.',
+      'Consider the Science Museum Group’s box of ten sets of cards for a model ribbon loom. Those cards came from Coventry in England. They are a later teaching example, so their number cannot establish how many cards an early Lyon workshop used. The way they are fastened together helps explain how an ordered sequence could be preserved.',
+      'A fresh pattern could be introduced by changing the cards. Designers, card cutters and weavers still had to turn an image into selections, prepare threads and catch faults. Machinery redistributed skilled work and changed who could set its pace.',
     ],
     lens: 'A card sequence is a useful example of stored instructions for a particular device. The mechanism is specialised. A chain of cards by itself does not provide the arithmetic and conditional control of a general-purpose computer.',
     prompt:
@@ -250,10 +288,16 @@ export const studies: Study[] = [
       {
         name: 'Science and Industry Museum · Jacquard loom',
         url: 'https://blog.scienceandindustrymuseum.org.uk/jacquard-loom/',
+        kind: 'Overview',
+        supports: 1,
+        note: 'Follow what the museum says happens at a hole and a solid part of a card. Check which part of the explanation uses a modern comparison with binary data.',
       },
       {
-        name: 'OpenStax · Inventions, Innovations, and Mechanization',
-        url: 'https://openstax.org/books/world-history-volume-2/pages/10-1-inventions-innovations-and-mechanization',
+        name: 'Science Museum Group · Jacquard cards, 1911-346/2',
+        url: 'https://collection.sciencemuseumgroup.org.uk/objects/co471243/jacquard-cards',
+        kind: 'Object',
+        supports: 2,
+        note: 'Look at the fastening and the description of separate bundles. Record the maker, place and use of this set before comparing it with an early loom.',
       },
     ],
   },
@@ -268,7 +312,8 @@ export const studies: Study[] = [
     lead: 'Can a program be studied when the machine intended to execute it was never completed?',
     story: [
       'Charles Babbage’s Difference Engine was designed to tabulate certain functions. His later Analytical Engine was a more general design, with a store for numbers and a mill for operations. Punched cards would direct work. The full Analytical Engine remained a design, leaving drawings and descriptions as essential evidence.',
-      'In 1843 Ada Lovelace published an English translation of an account by Luigi Menabrea with extensive notes of her own. Note G set out operations for computing Bernoulli numbers. Lovelace also explored the possibility of representing relationships beyond simple quantities. Correspondence and Babbage’s own plans complicate any account that makes this the work of a single inventor.',
+      'In 1843 Ada Lovelace published an English translation of Luigi Menabrea’s account with extensive notes of her own. In Note G a diagram arranges operations and changes in stored values for a calculation of Bernoulli numbers, a sequence used in mathematics. The diagram describes intended behaviour. We cannot read it as a log printed by a working machine.',
+      'Lovelace also asked what else a machine might do if relationships beyond quantities could be expressed in symbols. Keep three claims apart as you read. One concerns what a particular calculation does, one concerns possible applications, and one concerns the machine that was actually built.',
     ],
     lens: 'A hand trace tests whether a proposed procedure follows from its instructions. It cannot establish that the proposed mechanical parts would have run reliably at speed. A design, a simulation and a working machine support different claims.',
     prompt:
@@ -290,12 +335,25 @@ export const studies: Study[] = [
       'A trace tests a specified computation under assumptions. Hardware performance requires a different kind of evidence.',
     sources: [
       {
-        name: 'Computer History Museum · Ada Lovelace',
-        url: 'https://www.computerhistory.org/babbage/adalovelace/',
+        name: 'Ada Lovelace · Note G to Sketch of the Analytical Engine (1843)',
+        url: 'https://www.fourmilab.ch/babbage/sketch.html#NoteG',
+        kind: 'Document',
+        supports: 2,
+        note: 'Find “Numbers of Bernoulli” and the diagram near the end of Note G. Compare the operations column with a column for stored values. Distinguish Lovelace’s notes from Menabrea’s text.',
       },
       {
-        name: 'Computer History Museum · Computers timeline',
-        url: 'https://www.computerhistory.org/timeline/computers/',
+        name: 'Computer History Museum · Ada Lovelace',
+        url: 'https://www.computerhistory.org/babbage/adalovelace/',
+        kind: 'Overview',
+        supports: 3,
+        note: 'Look for the discussion of symbols and possible uses beyond arithmetic. Compare what Lovelace proposed with what Babbage demonstrated.',
+      },
+      {
+        name: 'Computer History Museum · The Engines',
+        url: 'https://www.computerhistory.org/babbage/engines/',
+        kind: 'Overview',
+        supports: 1,
+        note: 'Compare the Difference Engines and Analytical Engine. Which machine would separate a store from a mill? Check which designs actually reached construction.',
       },
     ],
   },
@@ -309,8 +367,9 @@ export const studies: Study[] = [
     topic: 'Migration & memory',
     lead: 'A ceremonial photograph records the completion of a railway. Does the crowd in the picture represent the people who built the line?',
     story: [
-      'In 1869 the Central Pacific and Union Pacific railroads met in Utah. Thousands of Chinese workers had helped construct the western line through difficult mountain terrain. Migrant crews, including many Irish workers on the eastern section, carried out dangerous labour. The railway also accelerated settlement across Indigenous lands.',
-      'Photographs of the joining ceremony became powerful images of national achievement. A celebration assembles a particular group at a particular moment. It can leave workers, families and displaced communities outside the frame. Payrolls, contracts, newspapers and descendants’ accounts can challenge a story built around one image.',
+      'On 10 May 1869 the Central Pacific and Union Pacific railroads met at Promontory Summit in Utah. Thousands of Chinese workers had helped build the western line. A ceremony photograph records who stood before a particular camera. It was never a complete record of the crews who cut tunnels, moved rock and laid track.',
+      'Historian Connie Young Yu brings descendants’ accounts together with Central Pacific payrolls. In her figure 7, names on a July 1866 sheet can be compared with what a family knows about Mock Chuck. Crew leaders could receive pay on behalf of others. Counting written names alone can therefore undercount workers.',
+      'A different history comes into view from the land the tracks crossed. Rail service encouraged settlement and placed pressure on Indigenous access to water, wildlife and hunting grounds. The payroll has no column for that loss.',
     ],
     lens: 'A photo collection samples what photographers could access and patrons wanted to preserve. A search returning many images of the ceremony may say more about that process than about time spent on the work.',
     prompt:
@@ -333,10 +392,23 @@ export const studies: Study[] = [
       {
         name: 'Library of Congress · Transcontinental railroad',
         url: 'https://guides.loc.gov/this-month-in-business-history/may/completion-transcontinental-railroad',
+        kind: 'Overview',
+        supports: 1,
+        note: 'Locate the meeting place and date. Check the medium of each illustration before calling it a photograph. What was being celebrated?',
       },
       {
-        name: 'OpenStax · Communities in Diaspora',
-        url: 'https://openstax.org/books/world-history-volume-2/pages/10-4-communities-in-diaspora',
+        name: 'Connie Young Yu · History from Descendants, figure 7, Stanford (PDF)',
+        url: 'https://chineserailroadworkers.stanford.edu/wp-content/uploads/2019/04/Young-Yu-Connie-History-from-Descendants.pdf#page=14',
+        kind: 'Testimony',
+        supports: 2,
+        note: 'On PDF page 14, read the July payroll alongside the descendant’s account. Distinguish a name on the page from the evidence used to identify a person.',
+      },
+      {
+        name: 'US National Park Service · Indigenous People, Golden Spike National Historical Park',
+        url: 'https://www.nps.gov/gosp/learn/historyculture/indigenous-people.htm',
+        kind: 'Overview',
+        supports: 3,
+        note: 'Look for changes in access to land and water. What sources would let members of a particular Native Nation describe the consequences themselves?',
       },
     ],
   },
