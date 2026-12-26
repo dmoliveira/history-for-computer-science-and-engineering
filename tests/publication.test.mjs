@@ -20,6 +20,7 @@ test('Reader and teacher links point to existing files, editions and course acti
     '',
     'licenses.txt',
     'epoch-offline.zip',
+    'reading-list.md',
     ...['reader', 'workbook', 'evidence', 'atlas'].flatMap((key) => [key + '.html', key + '.pdf']),
     ...[
       '',
@@ -38,6 +39,9 @@ test('Reader and teacher links point to existing files, editions and course acti
     ].map((page) => '#/' + page),
     ...eras.flatMap((e) => ['era', 'project', 'lab'].map((type) => '#/' + type + '/' + e.id)),
     ...lessons.flatMap((l) => ['#/lesson/' + l.id, '#/timeline/' + l.id, '#/sources/' + l.id]),
+    ...lessons.flatMap((l) => ['reader.html#' + l.id, 'evidence.html#' + l.id]),
+    ...weeks.map((w) => 'workbook.html#week-' + w.number),
+    ...exhibits.map((e) => 'atlas.html#' + e.lesson),
     ...exhibits.map(archivePath),
     ...weeks.map(weekHref),
     ...tracks.flatMap((t) => ['#/plan/' + t.id, ...t.ids.map((id) => '#/' + studyPath(id, t.id))]),

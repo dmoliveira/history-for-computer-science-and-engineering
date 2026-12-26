@@ -92,7 +92,8 @@ for (const folder of ['art', 'archive', 'labs', 'media']) {
     add(file, readFileSync('dist/' + file))
   }
 }
-for (const file of ['licenses.txt', 'mark.svg', 'banner.jpg']) add(file, readFileSync('dist/' + file))
+for (const file of ['licenses.txt', 'mark.svg', 'banner.jpg', 'reading-list.md'])
+  add(file, readFileSync('dist/' + file))
 for (const name of ['reader', 'workbook', 'evidence', 'atlas']) {
   const html = readFileSync('dist/' + name + '.html', 'utf8').replaceAll(
     'href="./#/',
@@ -102,7 +103,7 @@ for (const name of ['reader', 'workbook', 'evidence', 'atlas']) {
   add(name + '.pdf', readFileSync('dist/' + name + '.pdf'))
 }
 add('LICENSE.txt', readFileSync('LICENSE'))
-for (const title of ['archive', 'credits', 'illustrations', 'teaching']) {
+for (const title of ['archive', 'credits', 'illustrations', 'teaching', 'sources']) {
   const guide = readFileSync('docs/' + title + '.md', 'utf8')
     .replaceAll('](../public/', '](../')
     .replaceAll('](../LICENSE)', '](../LICENSE.txt)')
@@ -131,6 +132,9 @@ add(
     'The online and offline editions keep separate progress records. Some browsers',
     'limit saving for local files. Export a backup in My learning after each session.',
     'Use Import backup to carry that record to another copy. Store the file privately.',
+    '',
+    'Open reading-list.md for the full list of sources with questions for each lesson.',
+    'See guides/sources.md for a worked correction and how to check a claim.',
     '',
     'Original sources, discussions and contributions need a connection. Copy link',
     'uses the public course address so you can share a lesson without sharing a file path.',

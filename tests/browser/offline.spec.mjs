@@ -31,12 +31,20 @@ test('The extracted course runs from disk with no HTTP requests', async ({
     'workbook.pdf',
     'evidence.pdf',
     'evidence.html',
+    'reading-list.md',
+    'guides/sources.md',
     'atlas.pdf',
     'licenses.txt',
     'LICENSE.txt',
   ]) {
     expect(files['Epoch/' + name].length).toBeGreaterThan(500)
   }
+  const guide = new TextDecoder().decode(files['Epoch/guides/sources.md'])
+  expect(guide).toContain('../index.html#/sources')
+  expect(guide).toContain('../evidence.html#census')
+  const allReadings = new TextDecoder().decode(files['Epoch/reading-list.md'])
+  expect(allReadings).toContain('Richter et al.')
+  expect(allReadings).toContain('Lawrence Berkeley National Laboratory')
   for (const [name, bytes] of Object.entries(files)) {
     expect(name).toMatch(/^Epoch\/[A-Za-z0-9_. -]+(\/[A-Za-z0-9_. -]+)?$/)
     expect(name).not.toContain('..')

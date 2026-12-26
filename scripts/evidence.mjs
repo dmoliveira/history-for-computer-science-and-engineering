@@ -1,8 +1,9 @@
 import { writeFileSync } from 'node:fs'
-import { eras, ordinal } from '../src/content/index.ts'
+import { eras, ordinal, lessons } from '../src/content/index.ts'
 import { terms, weekHref } from '../src/content/schedule.ts'
 import { fieldwork } from '../src/content/fieldwork.ts'
 import { evidence } from '../src/content/evidence.ts'
+import { findWorks, readingList } from '../src/content/references.ts'
 import { link, paper, text } from './paper.mjs'
 
 const investigations = terms.map((term) => term.filter((w) => w.phase === 'field'))
@@ -83,3 +84,4 @@ const html = paper({
  }`,
 })
 writeFileSync('dist/evidence.html', html)
+writeFileSync('dist/reading-list.md', readingList(findWorks(lessons)))

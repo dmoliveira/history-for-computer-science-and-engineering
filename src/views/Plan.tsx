@@ -139,7 +139,7 @@ export function Plan({ track }: { track?: Track }) {
                   progress between copies.
                 </p>
                 <a className="link" href="./epoch-offline.zip" download>
-                  <Download size={18} /> Download course · ZIP, 38 MB
+                  <Download size={18} /> Download course · ZIP, 40 MB
                 </a>
               </details>
             )}
