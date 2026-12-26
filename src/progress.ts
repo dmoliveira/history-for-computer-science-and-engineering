@@ -1,5 +1,6 @@
 import { eras, lessons, getLesson } from './content/index.ts'
 import { exhibits } from './content/archive.ts'
+import { trackFor, resumeIn } from './content/tracks.ts'
 import { weeks } from './content/schedule.ts'
 import type { Lesson } from './content/types.ts'
 
@@ -20,6 +21,7 @@ export interface Progress {
   weeks: string[]
   lastWeek: string
   last: string
+  track?: string
   saved: string[]
   done: string[]
   notes: Record<string, string>
@@ -46,6 +48,9 @@ export const due = (p: Progress, now = Date.now()) =>
     .sort((a, b) => p.review[a.id].due - p.review[b.id].due)
 
 export function nextStudy(p: Progress) {
+  const track = trackFor(p.last, p.track)
+  const within = track && resumeIn(track, p.last, p.done)
+  if (within) return getLesson(within)
   const last = getLesson(p.last)
   if (last && !p.done.includes(last.id)) return last
   return (
@@ -106,6 +111,10 @@ export function parseProgress(raw: string): Progress {
   )
   const p = fresh()
   p.last = data.last
+  if (data.track !== undefined) {
+    check(typeof data.track === 'string' && trackFor(p.last, data.track))
+    p.track = data.track
+  }
   p.done = keys(data.done, ids)
   p.saved = keys(data.saved, ids)
   p.tasks = keys(data.tasks, taskKeys)
