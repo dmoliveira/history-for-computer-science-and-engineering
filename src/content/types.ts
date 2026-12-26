@@ -9,6 +9,26 @@ export type Reading = {
   supports?: number[]
   note: string
 }
+export interface Workshop {
+  title: string
+  setup: string
+  task: string
+  hint: string
+  solution: string
+}
+export interface CaseNote {
+  /** Index into the local reading list, starting at one. */
+  source: number
+  text: string
+}
+export interface ReturnVisit {
+  title: string
+  /** The two cases, in the order used in fieldwork.ts. */
+  notes: [CaseNote, CaseNote]
+  task: string
+  example: string
+}
+
 export interface Study {
   id: string
   title: string
@@ -19,6 +39,10 @@ export interface Study {
   topic: string
   lead: string
   story: string[]
+  /** A short heading above the indicated paragraph, using the same numbering as citations. */
+  headings?: Record<number, string>
+  workshop?: Workshop
+  returnVisit?: ReturnVisit
   lens: string
   prompt: string
   sample: string
