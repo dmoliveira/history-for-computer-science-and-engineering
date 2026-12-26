@@ -101,14 +101,14 @@ details,.cue,.answer{border-left:3px solid #bf704e;padding:.86rem 1.1rem;backgro
   section.worksheet{min-height:0}
 }
 `
-export function paper({ name, home, back, heading, description, contents, body }) {
+export function paper({ name, home, back, heading, description, contents, body, extraStyle = '' }) {
   const cover = image(
     'public/banner.jpg',
     'Epoch. World history for students of computer science and engineering.',
     'jpeg',
   )
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <title>Epoch · ${text(name)}</title><style>${styles.replace('BOOK_LABEL', name)}</style></head><body>
+ <title>Epoch · ${text(name)}</title><style>${styles.replace('BOOK_LABEL', name)}${extraStyle}</style></head><body>
  <header id="contents"><div class="publication">${link(home, '← ' + back)}<!-- PDF_DOWNLOAD --></div>
  ${cover}<h1>${text(heading)}</h1>${description}
  <nav aria-label="Contents">${contents}</nav>

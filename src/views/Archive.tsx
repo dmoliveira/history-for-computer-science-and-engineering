@@ -10,6 +10,7 @@ import {
   Minus,
   Plus,
   ScanSearch,
+  Printer,
   BookOpen,
 } from 'lucide-react'
 import { archiveImage, archivePath, exhibits } from '../content/archive.ts'
@@ -29,6 +30,11 @@ function Catalogue() {
         Look closely at an object or photograph from each era. Choose a detail, record what you see and
         compare your interpretation with the collection record.
       </Heading>
+      <p className="print-archive">
+        <a className="link" href="./atlas.html">
+          <Printer size={17} /> Print the picture sheets
+        </a>
+      </p>
       <div className="artefacts">
         {exhibits.map((item, i) => (
           <a href={archivePath(item)} key={item.lesson}>
@@ -298,6 +304,10 @@ export default function Archive({ item }: { item?: Exhibit }) {
             <BookOpen size={18} />
             {lesson.title}
             <ArrowRight size={16} />
+          </a>
+          <a className="link" href={'./atlas.html#' + item.lesson}>
+            <Printer size={17} />
+            Printable activity sheet
           </a>
           <Outside className="link" href={repo + '/blob/main/docs/archive.md'}>
             Image credits and rights

@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node --experimental-strip-types scripts/reader.mjs && node --experimental-strip-types scripts/workbook.mjs",
+    "build": "tsc --noEmit && vite build && node --experimental-strip-types scripts/reader.mjs && node --experimental-strip-types scripts/workbook.mjs && node --experimental-strip-types scripts/atlas.mjs",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "playwright test",

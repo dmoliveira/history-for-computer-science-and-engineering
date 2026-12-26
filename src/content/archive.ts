@@ -150,13 +150,13 @@ export const exhibits: Exhibit[] = [
       },
       {
         name: 'A short inscription',
-        question: 'Which marks to the right of the owl repeat the city’s name?',
+        question: 'Which marks to the right of the owl abbreviate the city’s name?',
         reading:
           'The three letters ΑΘΕ appear in a vertical group. The catalogue connects them to Athens. Neither the portrait nor the name tells us who enjoyed citizenship.',
         focus: [0.872, 0.593, 4.2],
       },
     ],
-    task: 'Design two short museum labels. Use the coin alone for a claim about civic identity. Add the Assembly account for a claim about who had a voice. Name the extra evidence in your second label.',
+    task: 'Design two short museum labels. Use the coin alone for a claim about civic identity. Use the Athens lesson to add a claim about who had a voice. Name the extra evidence in your second label.',
   },
   {
     lesson: 'baghdad',
@@ -288,7 +288,7 @@ export const exhibits: Exhibit[] = [
         focus: [0.488, 0.865, 3.3],
       },
     ],
-    task: 'Draw a chain from the painted design to the finished portrait. Label one decision made by a person at each step. Which decisions would survive if we kept only the cards?',
+    task: 'Draw a chain from the painted design to the woven portrait. Mark one human decision at each step. Which choices could you recover from the loom’s punched cards alone?',
   },
   {
     lesson: 'photograph',
@@ -335,14 +335,15 @@ export const exhibits: Exhibit[] = [
       },
       {
         name: 'What the caption adds',
-        question: 'Can you see all the information in the catalogue’s account of this family?',
+        question:
+          'The catalogue describes a mother of seven. Could this frame alone establish that number?',
         reading:
           'A chair and cases appear near the opening. The names, family relationships and circumstances depend on other records. Compare the captions in the Library’s series with the details you can point to.',
         focus: [0.526, 0.735, 2.25],
         image: 1,
       },
     ],
-    task: 'Use the view buttons to compare the two exposures. Write an observation both pictures support, a claim supported by only one and a question you would want to ask Thompson herself.',
+    task: 'Compare the two exposures of Florence Owens Thompson and her family. Write an observation both pictures support, a claim supported by only one and a question you would want to ask Thompson herself.',
   },
   {
     lesson: 'apollo',
