@@ -295,7 +295,7 @@ export const studies: Study[] = [
         url: 'https://people.math.harvard.edu/~knill/teaching/summer2019/exhibits/algebra/AlgebraMohammedBenMusa.pdf#page=27',
         kind: 'Document',
         supports: 2,
-        note: 'Look for the demonstration involving a square and ten roots. Follow a fourth of ten to each side. Compare the prose with the diagrams in the shorter MacTutor account.',
+        note: 'Start at printed p. 13 (PDF p. 27). Follow a fourth of ten to each side, then look below the diagram on p. 15 for the second construction.',
       },
       {
         name: 'University of St Andrews · Al-Khwarizmi',

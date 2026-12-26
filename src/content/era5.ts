@@ -4,21 +4,22 @@ export const studies: Study[] = [
   {
     id: 'printing',
     title: 'What changed when type moved?',
-    date: 'c. 1450',
-    year: 1450,
-    place: 'Mainz',
-    coords: [8.27, 50],
+    date: '1377 – c. 1455',
+    year: 1377,
+    place: 'Cheongju and Mainz',
+    coords: [127.49, 36.64],
     topic: 'Publishing',
     lead: 'A printer finds an error in the first line of a book. How many readers will receive the same mistake?',
     story: [
-      'East Asian printers had long reproduced pages from carved blocks. Movable type also has an Asian history. The surviving second volume of the Korean Buddhist text Jikji was printed with metal type in 1377. In fifteenth-century Europe, workshops associated with Johannes Gutenberg combined metal type, ink and press techniques in a commercially influential process.',
-      'Reusable letters spread preparation costs over many copies. A shop still needed paper, finance, compositors, proofreaders and distributors. Printed arguments circulated rapidly during the European Reformation, but oral debate, manuscript copying and censorship continued to shape what people learned. Printers could correct errors during a run, leaving different versions of a single edition.',
+      'At Cheongju in Korea, printers used movable metal type in 1377 to print a Buddhist work known as Jikji. The second volume survives in Paris. A woodblock edition of the complete text, dated 1378, survives in Korea. Why would printers still carve whole pages when they could rearrange individual characters?',
+      'In fifteenth-century Mainz, workshops associated with Johannes Gutenberg combined metal type, ink and press techniques. A shop needed paper, finance, compositors to arrange type and proofreaders. Reusable letters spread preparation costs over many copies. Blocks could be stored for another run. The choice depended partly on what a printer expected to print next.',
+      'Printed arguments circulated during the European Reformation alongside manuscripts and oral debate. A production date can establish that a method was in use by then. It does not fix its invention or show how it reached another workshop.',
     ],
     lens: 'A fixed setup cost changes which jobs are economical. A common master also turns one editorial error into a shared fault. Ask where to insert a check before multiplying the work.',
     prompt:
-      'Copying costs four hours per page. Preparing type takes 20 hours, then each impression takes half an hour. At which whole number of copies does printing first save time?',
+      'In a toy model, copying one page takes four hours per copy. Preparing type takes 20 hours, then each impression takes half an hour. At which whole number of copies does printing first save time? What cost of a second run is missing?',
     sample:
-      'For n copies compare 4n with 20 + 0.5n. The second is smaller when n exceeds 20 divided by 3.5. At six copies the totals are 24 and 23 hours.',
+      'Compare 4n with 20 + 0.5n. At six copies the totals are 24 and 23 hours. For a reprint, preparation depends on whether the type remained set or was redistributed to compose another page.',
     question: 'What does the 1377 Jikji demonstrate?',
     options: [
       'Metal movable type was in use in Korea before Gutenberg’s European work',
@@ -34,12 +35,18 @@ export const studies: Study[] = [
       'The dated surviving volume establishes use in a particular time and place. It cannot establish a single route of invention.',
     sources: [
       {
-        name: 'UNESCO · Jikji, volume II',
-        url: 'https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests',
+        name: 'Bibliothèque nationale de France · Jikji, Coréen 109',
+        url: 'https://www.bnf.fr/en/jikji-treasure-world-printing',
+        kind: 'Object',
+        supports: 1,
+        note: 'Find Coréen 109 and the paragraph on the xylograph, a woodblock print. Separate the completeness of a text from the age of a surviving copy.',
       },
       {
-        name: 'OpenStax · The Protestant Reformation',
+        name: 'OpenStax · World History 2, §5.1 · The Protestant Reformation',
         url: 'https://openstax.org/books/world-history-volume-2/pages/5-1-the-protestant-reformation',
+        kind: 'Overview',
+        supports: 3,
+        note: 'Find the discussion of print in the Reformation. Which features of circulation depend on readers, printers and institutions as well as the press?',
       },
     ],
   },
@@ -53,8 +60,8 @@ export const studies: Study[] = [
     topic: 'Exchange',
     lead: 'A narrow strait funnels ships close to shore. What could persuade merchants to stop at one port instead of a rival a few days away?',
     story: [
-      'The sultanate of Melaka grew into a major commercial centre linking the Indian Ocean and the South China Sea. Traders brought textiles, spices, ceramics and other goods. Officials responsible for different merchant communities helped organise exchange. The port also connected Muslim commercial networks and regional political alliances.',
-      'Portuguese forces took Melaka in 1511. Controlling the fortress brought influence over a strategic location, yet ships could seek other ports and rulers could build new alliances. Aceh and Johor became important centres in a competitive maritime world. A map coloured for one empire can conceal how much trade continued outside its control.',
+      'A merchant arriving at Melaka, also written Malacca, entered a port linking the Indian Ocean and South China Sea. The sultanate assigned different groups of foreign merchants to four harbour officials, or shahbandars. A ship carrying textiles or spices needed more than an anchorage. Someone had to assess dues, connect customers and settle disputes.',
+      'Portuguese forces took Melaka in 1511. Control of a fortress brought influence, yet ships could seek other ports and rulers could build new alliances. Aceh and Johor competed for trade. The historic streets visitors see today also bear traces of much later Dutch and British rule. Reading them as a plan of the fifteenth-century sultanate would collapse centuries of change.',
     ],
     lens: 'A hub needs services and trust as well as a good location. A fee imposed at a busy node can redirect enough traffic to make an initially inconvenient alternative attractive.',
     prompt:
@@ -76,12 +83,18 @@ export const studies: Study[] = [
       'Control of infrastructure creates leverage. The choices available to its users determine how far that leverage extends.',
     sources: [
       {
-        name: 'OpenStax · The Malacca Sultanate',
+        name: 'OpenStax · World History 2, §2.2 · The Malacca Sultanate',
         url: 'https://openstax.org/books/world-history-volume-2/pages/2-2-the-malacca-sultanate',
+        kind: 'Overview',
+        supports: 1,
+        note: 'Look up the four districts and their officials. Compare the services available to merchants with the political changes of 1511.',
       },
       {
-        name: 'UNESCO · Melaka and George Town',
+        name: 'UNESCO · Melaka and George Town, Historic Cities of the Straits of Malacca',
         url: 'https://whc.unesco.org/en/list/1223/',
+        kind: 'Overview',
+        supports: 2,
+        note: 'Identify the different periods represented in Melaka. The listing includes George Town too, so keep the evidence for each city separate.',
       },
     ],
   },
@@ -96,7 +109,8 @@ export const studies: Study[] = [
     lead: 'A city in a lake can use causeways as gates. During a siege, the same causeways can become a trap.',
     story: [
       'Tenochtitlan was the centre of a powerful alliance that drew tribute from many communities. Its canals, markets, aqueducts and causeways linked a dense population to surrounding settlements. When Hernán Cortés arrived, Indigenous political divisions mattered. Tlaxcalans and other allies pursued their own aims in fighting the Mexica-led empire.',
-      'In 1521 the besiegers attacked access to food and water and used vessels on the lake. A recent smallpox epidemic had already caused great loss. Explaining the outcome through European weapons alone erases Indigenous forces and the vulnerability of urban supplies. Accounts written by victors and by survivors also remember the siege differently.',
+      'In 1521 the besiegers attacked access to food and water and used vessels on the lake. A recent smallpox epidemic had already caused great loss. An explanation based solely on European weapons overlooks the choices of Indigenous forces and the city’s reliance on its supply routes.',
+      'A later record preserves another view. On folio 53r of Book 12 of the Florentine Codex, readers can compare accounts of the epidemic in Nahuatl and Spanish. Nahua scholars and artists worked with the Franciscan Bernardino de Sahagún decades after the siege. The two columns on a single page do not amount to two independent eyewitnesses.',
     ],
     lens: 'A network designed for ordinary movement can become fragile when several links fail together. Separate the physical vulnerability of a supply line from the political decisions that brought about its loss.',
     prompt:
@@ -118,12 +132,25 @@ export const studies: Study[] = [
       'Many local actors made consequential decisions. A weapons comparison alone cannot explain who joined the siege or how it was sustained.',
     sources: [
       {
-        name: 'OpenStax · European Colonization in the Americas',
-        url: 'https://openstax.org/books/world-history-volume-2/pages/6-1-european-colonization-in-the-americas',
+        name: 'OpenStax · World History 1, §8.3 · The Age of Empires in the Americas',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/8-3-the-age-of-empires-in-the-americas',
+        kind: 'Overview',
+        supports: 1,
+        note: 'Find the descriptions of the lake city and its tribute network. Which connections carried food, and which might also have created political opposition?',
       },
       {
-        name: 'OpenStax · The Age of Empires in the Americas',
-        url: 'https://openstax.org/books/world-history-volume-1/pages/8-3-the-age-of-empires-in-the-americas',
+        name: 'OpenStax · World History 2, §6.1 · European Colonization in the Americas',
+        url: 'https://openstax.org/books/world-history-volume-2/pages/6-1-european-colonization-in-the-americas',
+        kind: 'Overview',
+        supports: 2,
+        note: 'Follow the sequence of alliances and the assault on the city. Distinguish the goals of Indigenous allies from those of Cortés.',
+      },
+      {
+        name: 'Getty · Digital Florentine Codex, book 12, folio 53r',
+        url: 'https://florentinecodex.getty.edu/en/book/12/folio/53r',
+        kind: 'Document',
+        supports: 3,
+        note: 'Select the translations of both columns. Chapter 29 opens here. Compare its headings before following the account onto the next folio.',
       },
     ],
   },
@@ -137,8 +164,8 @@ export const studies: Study[] = [
     topic: 'Environment',
     lead: 'A potato in Europe and a horse in the Americas are both traces of a transformation usually named after one voyager.',
     story: [
-      'Following sustained Atlantic crossings, plants, animals, people and pathogens moved between regions long separated by oceans. Crops domesticated by Indigenous cultivators, including maize and potatoes, supported new food systems elsewhere. Cattle and horses changed landscapes and livelihoods in the Americas. Farmers adapted imported crops to local soils and tastes.',
-      'The term Columbian Exchange can make the process sound like a bargain among equals. Epidemics, invasion, dispossession and forced labour devastated Indigenous communities. Losses varied across regions and compounded one another. A new crop’s usefulness in one place does not offset violence suffered elsewhere.',
+      'After sustained Atlantic crossings began, Indigenous crops such as maize and potatoes reached new settings. A woodcut in Leonhart Fuchs’s herbal, published in Basel in 1542, shows maize in close detail. It establishes that a European book represented the plant by then. Could that one drawing tell us what people in Basel ate for dinner?',
+      'Transporting seed, growing it in new soils and making it a staple were separate changes. Cattle and horses also transformed landscapes in the Americas. The term Columbian Exchange can make this history sound like a bargain among equals. Invasion, epidemics, dispossession and coerced labour devastated Indigenous communities. Losses differed across places and compounded one another.',
     ],
     lens: 'Draw separate paths for material movement, political power and human consequences. A single arrow called exchange makes voluntary adoption look identical to forced displacement.',
     prompt:
@@ -159,19 +186,31 @@ export const studies: Study[] = [
     reason: 'Repeated cultivation shows a change in practice. Shipment by itself demonstrates movement.',
     sources: [
       {
-        name: 'OpenStax · Crossing the Atlantic',
-        url: 'https://openstax.org/books/world-history-volume-2/pages/5-2-crossing-the-atlantic',
+        name: 'Linda Hall Library · Leonhart Fuchs, maize woodcut in De historia stirpium (1542)',
+        url: 'https://www.lindahall.org/about/news/scientist-of-the-day/leonhart-fuchs/',
+        kind: 'Object',
+        supports: 1,
+        note: 'Compare the detail of maize with the caption and publication date. A botanical illustration records one way knowledge circulated. What would a harvest register add?',
       },
       {
-        name: 'OpenStax · European Colonization in the Americas',
+        name: 'OpenStax · World History 2, §5.2 · Crossing the Atlantic',
+        url: 'https://openstax.org/books/world-history-volume-2/pages/5-2-crossing-the-atlantic',
+        kind: 'Overview',
+        supports: 2,
+        note: 'Locate the discussion of contact in the Caribbean. Keep the movement of organisms separate from the use of violence and the institutions that organised labour.',
+      },
+      {
+        name: 'OpenStax · World History 2, §6.1 · European Colonization in the Americas',
         url: 'https://openstax.org/books/world-history-volume-2/pages/6-1-european-colonization-in-the-americas',
+        kind: 'Overview',
+        note: 'Compare the effects of colonisation in two places. Ask which changes came from local political decisions as well as contact.',
       },
     ],
   },
   {
     id: 'atlantic',
     title: 'Lives beyond a shipping register',
-    date: '16th – 18th centuries',
+    date: '16th – 19th centuries',
     year: 1650,
     place: 'Atlantic world',
     coords: [-38.5, -12.97],
@@ -179,7 +218,8 @@ export const studies: Study[] = [
     lead: 'A ship’s record has a departure column and an arrival column. Where would someone looking for a family history begin?',
     story: [
       'European empires and private traders expanded the forced transportation of captive Africans across the Atlantic. Plantation production in Brazil and the Caribbean generated enormous demand for coerced labour. Captives endured confinement, separation and violence. People resisted on ships, escaped plantations and created communities that sustained family, cultural and political life under extreme pressure.',
-      'Voyage records can establish routes and help historians estimate the scale of forced movement. They were often made for commerce and administration. Enslavers’ categories obscure names, kinship and individual experience. Researchers compare incomplete listings with other records and distinguish documented voyages from estimates for missing ones.',
+      'Voyage records can help reconstruct routes. Most served commercial or administrative purposes. A database distinguishes surviving records from estimates that try to account for gaps. People embarked and people disembarked are also different measures. Neither column was designed to describe a family.',
+      'In chapter II of his 1789 narrative, Olaudah Equiano recounts being kidnapped alongside his sister and separated from her. Reading a published recollection requires attention to audience, memory and purpose. It also puts a relationship into view that a voyage total cannot preserve. We have no basis here for matching the passage to a particular database row.',
     ],
     lens: 'A person appears differently in a voyage database, a legal petition and a family account. Preserve the purpose and limits of each source. A missing name is a limit of the archive.',
     prompt:
@@ -201,12 +241,25 @@ export const studies: Study[] = [
       'Estimation can address gaps in scale. It cannot restore the identity or testimony of every person whose experience was omitted.',
     sources: [
       {
-        name: 'OpenStax · The Atlantic Slave Trade',
+        name: 'OpenStax · World History 2, §5.4 · The Atlantic Slave Trade',
         url: 'https://openstax.org/books/world-history-volume-2/pages/5-4-the-atlantic-slave-trade',
+        kind: 'Overview',
+        supports: 1,
+        note: 'Compare the sections on forced passage and plantation labour. Identify who benefited from the system and how captive people resisted.',
       },
       {
         name: 'SlaveVoyages · Transatlantic estimates',
         url: 'https://www.slavevoyages.org/assessment/estimates',
+        kind: 'Data',
+        supports: 2,
+        note: 'Check the selected dates, departure and arrival regions, and whether the table presents estimates. Record the filters alongside any total. The interactive table needs JavaScript.',
+      },
+      {
+        name: 'Olaudah Equiano · The Interesting Narrative, vol. I, chapter II (1789, Hanover)',
+        url: 'https://history.hanover.edu/texts/equiano/equiano_ch2_a.html',
+        kind: 'Testimony',
+        supports: 3,
+        note: 'Read the opening of chapter II on the family and separation. Identify the author, the people remembered and the gap between the event and publication. The passage describes violence.',
       },
     ],
   },
@@ -220,8 +273,8 @@ export const studies: Study[] = [
     topic: 'Data representation',
     lead: 'When an administrator sent information along an Andean road, a runner might carry cords and knots.',
     story: [
-      'Inka specialists maintained khipus, assemblies of cords attached to a main cord. Many surviving examples encode numbers through knot types and positions in decimal groups. Colour, attachment and grouping can distinguish categories. Information about people, obligations and stores helped organise a large empire linked by roads and relay runners.',
-      'Researchers can often read numerical relationships more confidently than they can name the goods or communities those numbers represented. Colonial descriptions and surviving examples answer different questions. Some khipus may have carried information beyond accounts, and the extent of such uses remains an active question.',
+      'A main cord stretches across the Cleveland Museum’s Inka khipu. Look along it for pendant cords, smaller attachments, spaces and knots. The museum lists cotton and wool. A photograph may help you trace a knot group, but identifying the fibres is a different kind of observation.',
+      'Inka specialists used khipus to keep track of people, stores and obligations across a road network. Many surviving cords express numbers through knot type and position in decimal groups. Colour, attachment and grouping can mark distinctions. Modern readers can often recover numerical relationships more confidently than the goods or communities represented. Possible uses beyond accounting remain an active question.',
     ],
     lens: 'A data structure includes relationships as well as values. A transcription that keeps only a total may discard the arrangement needed to understand categories or identify a subtotal.',
     prompt:
@@ -245,14 +298,22 @@ export const studies: Study[] = [
       {
         name: 'Cleveland Museum of Art · Inka khipu, 1940.469',
         url: 'https://www.clevelandart.org/art/1940.469',
+        kind: 'Object',
+        supports: 1,
+        note: 'Compare the full view with the material description and dimensions. Try following one pendant without assigning it a commodity.',
       },
       {
         name: 'Smarthistory · The Inka khipu',
         url: 'https://smarthistory.org/inka-khipu/',
+        kind: 'Research',
+        supports: 2,
+        note: 'Find the worked description of knot position and value. Distinguish a proposed numerical reading from evidence of what was counted.',
       },
       {
-        name: 'UNESCO · Andean road system',
+        name: 'UNESCO · Qhapaq Ñan, Andean Road System',
         url: 'https://whc.unesco.org/en/list/1459/',
+        kind: 'Overview',
+        note: 'Locate the roads and administrative sites. Consider how even a portable record depended on people, routes and places to stop.',
       },
     ],
   },
@@ -266,7 +327,7 @@ export const studies: Study[] = [
     topic: 'Global economy',
     lead: 'Follow a silver coin backwards. The port where it changed hands may be thousands of kilometres from the mountain where its metal was extracted.',
     story: [
-      'After Spanish exploitation of the deposits at Potosí began in the 1540s, the Andean city grew around mines, mills and waterworks. Colonial authorities adapted the mita into a coercive labour draft. Workers and communities bore the demands of extraction. Silver also came from mines in Mexico and moved through several routes.',
+      'After Spanish exploitation of the deposits at Potosí began in the 1540s, the Andean city grew around mines, mills and waterworks. In the 1570s Viceroy Francisco de Toledo reorganised the mita, compelling Indigenous communities to supply workers. Mines also used hired labour. The same output figure can conceal very different obligations and constraints on workers.',
       'From the late sixteenth century, galleons linked Acapulco with Manila. American silver purchased Asian products including silk. It is possible to describe a global system without claiming that every coin in Manila came from Potosí. The mine of origin of a particular coin requires more specific evidence than a line across a map.',
     ],
     lens: 'A flow diagram describes possible connections. Tracing an individual object requires evidence at each handover. Mixing and reminting complicate that chain.',
@@ -289,16 +350,24 @@ export const studies: Study[] = [
       'Location of discovery describes one point in a chain. A direct route requires evidence of the intermediate steps.',
     sources: [
       {
+        name: 'Rossana Barragán Romano · Shifts in labour relations in the Potosí mines',
+        url: 'https://doi.org/10.1017/S0020859016000511',
+        kind: 'Research',
+        supports: 1,
+        note: 'Find the discussion of Toledo’s reforms and the terms mitayo and minga. Check how the author distinguishes the sixteenth-century background from later labour relations.',
+      },
+      {
+        name: 'Library of Congress · Negotiating Empire, part I, the founding of Manila',
+        url: 'https://blogs.loc.gov/international-collections/2021/10/negotiating-empire-part-i-from-magellan-to-the-founding-of-manila-16th-18th-centuries/',
+        kind: 'Overview',
+        supports: 2,
+        note: 'Look for Acapulco and the movement of silver and goods. A description of a route does not give a chain of custody for any one coin.',
+      },
+      {
         name: 'UNESCO · City of Potosí',
         url: 'https://whc.unesco.org/en/list/420/',
-      },
-      {
-        name: 'OpenStax · The Rise of a Global Economy',
-        url: 'https://openstax.org/books/world-history-volume-2/pages/6-2-the-rise-of-a-global-economy',
-      },
-      {
-        name: 'Library of Congress · The founding of Manila',
-        url: 'https://blogs.loc.gov/international-collections/2021/10/negotiating-empire-part-i-from-magellan-to-the-founding-of-manila-16th-18th-centuries/',
+        kind: 'Overview',
+        note: 'Compare the mine, processing installations and waterworks in the site description. Which parts of the production chain are hardest to see today?',
       },
     ],
   },
@@ -312,8 +381,9 @@ export const studies: Study[] = [
     topic: 'Cartography',
     lead: 'A coastline is crowded with names, yet the land behind it has almost none. Is the chart unfinished?',
     story: [
-      'Portolan charts grew from Mediterranean seafaring traditions. They emphasised coastlines, ports, scales and networks of lines associated with compass directions. A sailor planning a passage needed a different set of details from an official calculating a land tax. Blank space might indicate a choice about use.',
-      'As oceanic voyages expanded, mariners and mapmakers combined accumulated coastal knowledge with new observations. Charts could also display flags and claims to territory. The people whose knowledge informed the chart might be absent from its credits. An emblem placed on a coast can reveal an ambition without proving control of the interior.',
+      'On the chart the Library of Congress catalogues as Vellum 12, north points to the right. Eleven compass roses form a ring centred on Sicily. Before trying to recognise a coastline, find the direction markers. What would go wrong if you assumed north was at the top?',
+      'Portolan charts grew from Mediterranean seafaring traditions. They emphasised coastlines, ports, scales and networks of lines associated with compass directions. A sailor planning a passage wanted different details from an official assessing land tax. Sparse inland detail may reflect a choice about use.',
+      'Carrying knowledge between ships, workshops and patrons could leave few traces of who contributed it. Some charts also display flags and territorial claims. An emblem can record an ambition even where the sponsor had little control.',
     ],
     lens: 'Every map is a selection. A representation optimised for navigation can be dangerously incomplete as a statement about population or ownership. Ask which decisions its symbols support.',
     prompt:
@@ -335,12 +405,18 @@ export const studies: Study[] = [
       'An omission belongs first to the representation. Explaining the landscape requires more evidence.',
     sources: [
       {
-        name: 'Library of Congress · Portolan charts',
-        url: 'https://guides.loc.gov/nautical-charts/portolan-charts',
+        name: 'Library of Congress · Mediterranean portolan chart, Vellum 12, c. 1550',
+        url: 'https://www.loc.gov/item/2010588182/',
+        kind: 'Object',
+        supports: 1,
+        note: 'Zoom in on Sicily and the compass roses. Use the catalogue note about the fleurs-de-lis to check your orientation. Retain the uncertainty in the date.',
       },
       {
-        name: 'OpenStax · Crossing the Atlantic',
-        url: 'https://openstax.org/books/world-history-volume-2/pages/5-2-crossing-the-atlantic',
+        name: 'Library of Congress · Portolan charts',
+        url: 'https://guides.loc.gov/nautical-charts/portolan-charts',
+        kind: 'Overview',
+        supports: 2,
+        note: 'Compare Vellum 12 with Jaume Ollives’s Vellum 6. Which waters are included in each chart? Do the catalogue entries express equal confidence about their dates?',
       },
     ],
   },

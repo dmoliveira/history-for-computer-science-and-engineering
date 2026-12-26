@@ -80,7 +80,7 @@ export const eras: Period[] = [
   {
     id: 'oceans',
     title: 'Oceans & encounters',
-    span: '1450 – 1750',
+    span: '1377 – 1800',
     alt: 'A tall sailing ship crosses a rolling sea towards a distant coast.',
     intro:
       'Books, bullion and people crossed oceans on unequal terms. Compare the ambitions of empires with the testimony of those who navigated, negotiated and resisted.',
