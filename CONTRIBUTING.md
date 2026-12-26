@@ -18,6 +18,16 @@ A more precise title, an accessible figure or a better question is a useful cont
 4. Connect the evidence to a technical decision. Identify where an analogy fails. Give the reader a task, one possible worked response, a knowledge check with plausible alternatives, a distinct hint for each missed choice and an explanation.
 5. For an archive photograph, confirm reuse rights and preserve the source URL, credit, dimensions and descriptive text. For a lab, include units, keyboard controls, a text readout, an example and a discussion of the simplifications. Mark invented numbers. Audio needs a transcript and films also need timed captions. Identify illustrative or synthetic media clearly.
 
+## Check the reference in context
+
+Read the [source guide](docs/sources.md). In a lesson’s `sources` list, give each [reading](src/content/types.ts) a short `name` with its institution or creator, the canonical HTTPS `url`, its `kind` and a `note`. Point to a precise location and ask what that evidence can or cannot establish. Cite the translation or edition you inspected. Distinguish a full document from its abstract or catalogue entry.
+
+Use `supports: [1, 3]` for a work relevant to the first and third paragraphs of `story`. Count from one. List readings in order of first use, then any background reading with `supports` omitted. Check those numbers after moving paragraphs. Reuse the same title, URL and type across lessons, with a fresh question for each use.
+
+Check the [investigation](src/content/fieldwork.ts) and its [worked note](src/content/evidence.ts) together. The first array in each example identifies readings by position in this lesson, starting at one. Recheck those numbers whenever you reorder a list. State an observation, an interpretation and a limit. Try the activity using only the assigned materials.
+
+Run `npm run audit:sources -- census` with the affected lesson IDs for an optional network check. Investigate redirects and restricted responses manually. A successful HTTP response alone cannot tell you whether a passage supports a claim. The [validation guide](docs/validation.md) explains the results.
+
 ## Send a focused change
 
 Fork and create a branch from `main`. Use Node.js 24 or 26 and run the commands in the [README](README.md#-run-locally). The curriculum lives in [src/content](src/content). Lesson IDs are stable references used in bookmarks, notes, reviews, links and backups. If a change to a key or the storage format is unavoidable, include a migration and an old-backup test.

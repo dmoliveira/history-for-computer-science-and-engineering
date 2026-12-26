@@ -14,12 +14,12 @@ How could a channel that looks level carry water across a valley? Who got counte
 
 Epoch is a **free, self-paced world history course**. Begin with a stone flake and the difference between an observation and a claim. Work forward through cities, empires, exchanges, revolutions, wars and computing. Each study pairs a historical question with a technical problem and asks you to check the evidence.
 
-**[Start the first lesson](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/reading-traces)** · [All lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lessons) · [Timeline and globe](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/timeline) · [My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library) · [Print edition](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html)
+**[Start the first lesson](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/reading-traces)** · [All lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lessons) · [Timeline and globe](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/timeline) · [Source library](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources) · [My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library) · [Print edition](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html)
 
 ## 🏛️ A first visit in 15 minutes
 
 1. **Watch** [How water crossed a valley](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/aqueduct) and read the short case about the Pont du Gard.
-2. **Predict** how far a 200 m section would descend if the full 50 km route dropped 12 m.
+2. **Predict** how far a 200 m section would descend if you assume a 12 m drop over a 50 km route.
 3. **Test** your estimate in the [3D aqueduct lab](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/empires). Turn the model, separate the stones and find the keystone. Change the length while holding the fall steady.
 4. **Revise** your answer. What would a surveyor need to know about the ground between the two endpoints? Save your response, try the knowledge check and bookmark the study.
 
@@ -44,17 +44,25 @@ Pick a theme and use **Next in route** to follow it across eras. Your progress c
 
 Allow about an hour a week, including independent reading, experiments, drafting and revision. The short lessons give you a starting point. The four-year pace includes the work you do with sources and projects. Start anywhere and move at your own speed.
 
+## 🔎 Trace a claim to its source
+
+What would an X in a census record mean to a data analyst? Read the [1890 census case](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/census) and follow the numbered reference to the instructions. Find inquiry B, then try [week 119](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/119). Compare your interpretation with [one possible answer](https://dmoliveira.github.io/history-for-computer-science-and-engineering/evidence.html#census).
+
+* The [source library](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources) collects **161 distinct readings**. Filter by era, type or keyword. A reading used in two lessons has a separate question for each.
+* Turn [bookmarked lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources/saved) into a reading list or [get the full list in Markdown](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reading-list.md). Each entry tells you what to look for. Your private responses stay out of the file.
+* Use the [source guide](docs/sources.md) to cite a tablet, an algorithm, a photograph or a benchmark table. Try a first draft before opening the worked note.
+
 ## 🎬 Watch, listen and explore
 
 * [Audio and video](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/media) includes eight narrated era introductions and three short animated films, with transcripts and English film captions. Use **English captions** below a film or the player’s caption menu. Browser narration can read individual studies aloud where available.
 * [Inspect nine collection photographs](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive) through 24 guided details. Zoom into a [clay account](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/clay-accounts), trace the cords on an [Inka khipu](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/khipu) or compare [two exposures by Dorothea Lange](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/photograph). The [collection credits](docs/archive.md) distinguish the evidence from our interpretive paintings.
 * [Compare moments](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/timeline/aqueduct) on the rotating globe. Move by lesson, filter by era, or put two places side by side. The coastlines are modern and the dates and pins are reference points.
-* Open the [glossary](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/glossary) or press **/** or **⌘/Ctrl + K** to find a topic, place, experiment or project.
+* Open the [67-term glossary](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/glossary) or press **/** or **⌘/Ctrl + K** to search lessons, reading prompts, places, experiments and projects.
 * Save the [single-file reader](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html) for offline use. It includes the lessons, exercises, answers, projects and reading links. Print it for a classroom without JavaScript.
 
 ## 🖨️ Classroom and offline editions
 
-**[Download the entire interactive course · ZIP, about 38 MB](https://dmoliveira.github.io/history-for-computer-science-and-engineering/epoch-offline.zip)**
+**[Download the entire interactive course · ZIP, about 40 MB](https://dmoliveira.github.io/history-for-computer-science-and-engineering/epoch-offline.zip)**
 
 Extract the whole folder and open `Epoch/index.html` in a desktop browser. Keep the folder together. The globe, labs, lessons, archive, weekly activities, videos, captions, audio and print editions work without a server. External readings and discussions need a connection.
 
@@ -66,9 +74,10 @@ The [teaching guide](docs/teaching.md) includes a 50-minute first class, a worke
 | --- | --- | --- |
 | Course reader | [64 lessons and eight projects](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html) | [Download reader](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.pdf) |
 | Weekly workbook | [Source investigations and comparisons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/workbook.html) | [Download workbook](https://dmoliveira.github.io/history-for-computer-science-and-engineering/workbook.pdf) |
+| Worked source notes | [64 examples with space to revise](https://dmoliveira.github.io/history-for-computer-science-and-engineering/evidence.html) | [Download worked notes](https://dmoliveira.github.io/history-for-computer-science-and-engineering/evidence.pdf) |
 | Visual archive | [Nine photographs and 24 prompts](https://dmoliveira.github.io/history-for-computer-science-and-engineering/atlas.html) | [Download picture sheets](https://dmoliveira.github.io/history-for-computer-science-and-engineering/atlas.pdf) |
 
-The reader and workbook have 73 A4 pages each. The picture sheets have a cover and eight one-page activities. The screen edition includes suggested interpretations. For US Letter, print the HTML edition. Save the three HTML pages together as `reader.html`, `workbook.html` and `atlas.html` to follow links between them offline. To use the interactive labs offline, download the full ZIP above.
+The reader and workbook have 73 A4 pages each. The worked notes span 33 pages. The picture sheets have a cover and eight one-page activities. The screen edition includes suggested interpretations. For US Letter, print the HTML edition. Save the four HTML pages together as `reader.html`, `workbook.html`, `evidence.html` and `atlas.html` to follow links between them offline. To use the interactive labs offline, download the full ZIP above.
 
 ## 📖 Your notebook and review queue
 

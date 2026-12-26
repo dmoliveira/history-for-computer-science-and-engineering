@@ -13,6 +13,10 @@ Start with the [live course](https://dmoliveira.github.io/history-for-computer-s
 | [Study routes, picture sheets and teaching guide](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/6368178...11225e0) | Follow “Computing & information” across eras, print a sheet and check the assessment rubric. |
 | [Browser support and notebook recovery](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/11225e0...a1b0cc9) | Change the caption setting, try the telegraph without sound and check a notebook backup in a fresh profile. |
 | [Offline course and collection access](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/a1b0cc9...e1b9352) | Extract the ZIP, turn off the network, open `index.html` and go from the khipu photograph to a lesson. |
+| [Eight eras and primary records](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/1a44c59...97d4b98) | Read a dated object alongside its interpretation. Compare a translated account with the lesson’s wording. |
+| [Source library, citations, print and link checks](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/97d4b98...9a71247) | Follow a numbered reference and return to the passage. Export references for just your bookmarks. |
+| [Search, corrections, glossary and worked notes](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/9a71247...d65cff9) | Find a place without accents, check inquiry B in the census case, then try the worked note in week 119. |
+| [Classroom download, film assumptions and link checks](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/d65cff9...f0ce0d6) | Open the offline reading list. Return to the course from the reader. Distinguish the film’s assumption from the site’s published mean grade and the classroom survey. |
 
 ## Reproduce the checks
 
@@ -39,11 +43,11 @@ EPOCH_URL=https://dmoliveira.github.io/history-for-computer-science-and-engineer
 
 * **Content and logic.** Check distinct lesson, note and week identifiers, source formats, hint coverage, study routes, numerical models, image dimensions, caption text and progress migration. Exercise full and blocked storage, damaged records and interleaved edits.
 * **Interaction.** Visit the 64 lessons and 144 weeks, inspect the nine source photographs, use the eight labs, play the films and narrations, export and restore notes, and navigate with a keyboard. Check the aqueduct with the renderer delayed, unavailable and active. Test the visual telegraph with audio disabled.
-* **Accessibility.** Check narrow screens down to 320 CSS pixels, keyboard and focus behaviour, and the no-script editions. Run axe on 31 representative routes in Chromium. The three automated scan groups run once per build, so the two other engines each report three intentional skips.
+* **Accessibility.** Check narrow screens down to 320 CSS pixels, keyboard and focus behaviour, and the no-script editions. Run axe on 33 representative routes in Chromium. The three automated scan groups run once per build, so the two other engines each report three intentional skips.
 * **Offline edition.** Download the ZIP, extract it, disable the browser network and load the local entry file. Check the notebook, the public URL offered for sharing, the globe, the survey, week 144, captions, narration and the journey from a photograph to its worksheet and back. Record attempted HTTP requests as failures.
-* **Publishing.** Check the three HTML editions, PDF pagination, the HTTPS Pages address and the current deployment. Inspect A4 pages for clipped content and page breaks. Print the HTML directly for US Letter.
+* **Publishing.** Check the four HTML editions, PDF pagination, the HTTPS Pages address and the current deployment. Inspect A4 pages for clipped content and page breaks. Print the HTML directly for US Letter.
 
-## Release checks on 26 December 2026
+## Earlier release checks on 26 December 2026
 
 At [the browser and notebook release](https://github.com/dmoliveira/history-for-computer-science-and-engineering/actions/runs/51892578787), GitHub Actions reported 24 passing Node tests and 99 passing browser checks. Six duplicate accessibility checks were skipped as described above. The workflow published the tested build to Pages.
 
@@ -53,8 +57,25 @@ The published reader and workbook each had 73 A4 pages and the picture sheets ha
 
 The [downloadable edition](https://dmoliveira.github.io/history-for-computer-science-and-engineering/epoch-offline.zip) was also tested locally in Chromium, Firefox and WebKit. All three opened the extracted site from disk and completed the exercise with networking disabled. A separate run against the live browser and notebook release passed all 35 Chromium checks from that version. See the [latest workflow results](https://github.com/dmoliveira/history-for-computer-science-and-engineering/actions/workflows/pages.yml) for checks of later revisions.
 
+## Reference review on 26 December 2026
+
+The [library](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources) contains 161 distinct URLs and 165 prompts. Four chapters appear twice, with different questions. There are 166 links from lesson paragraphs to readings. Further readings supply context. All 64 investigations have a worked note identifying the reading or readings used.
+
+The optional network check found 135 responses it could recognise, 26 requiring review and no HTTP 404 or 410 responses. Thirteen returned 403, three returned 429 and four returned 203. Two connections failed, two DOI links changed hosts and two technical documents lacked a readable HTML title. The flagged items were checked separately against the document, institutional record or indexed title and URL where available. This checks identification. Full text and access can vary by network.
+
+The four local HTML editions contained 931 links within and between them, including all 166 passage citations. The same targets resolved in the extracted download. The reader, workbook, worked notes and picture sheets printed to 73, 73, 33 and 9 pages respectively on both A4 and US Letter. During a full print build, the [PDF script](../scripts/pdf.mjs) now rejects repeated IDs and broken links between these files. Printing one selected edition checks only that file for repeated IDs and the expected page count.
+
+Run a focused check first to limit traffic. Use lesson IDs, or omit IDs to check the whole catalogue.
+
+```sh
+npm run audit:sources -- census lovelace
+npm run --silent audit:sources -- --json
+```
+
+The [auditor](../scripts/audit-sources.mjs) spaces requests to each host. Missing items (404 or 410) set a failing exit status. Inspect items marked `review` in a browser, including the destination of a redirect and the relevant section. Treat a page title, abstract or search result as a lead. Verify the cited detail in the record itself before relying on it. Automated builds run local tests without contacting external collections.
+
 ## Limits
 
-Automated tests cannot establish historical accuracy, the quality of a student’s interpretation or full accessibility. The course links to 105 distinct readings. Some institutions restrict automated requests and resource availability can change. Use the [correction form](https://github.com/dmoliveira/history-for-computer-science-and-engineering/issues/new?template=correction.yml) to flag an inaccessible source or a disputed claim.
+Automated tests cannot establish historical accuracy, the quality of a student’s interpretation or full accessibility. Some institutions restrict automated requests and resource availability can change. Use the [correction form](https://github.com/dmoliveira/history-for-computer-science-and-engineering/issues/new?template=correction.yml) to flag an inaccessible source or a disputed claim.
 
 A narrow desktop viewport only approximates a phone. Physical devices, assistive technology and classroom use require human review. Browser voices and GPU support vary. The [teaching guide](teaching.md) gives alternatives to the interactive activities. The four-year schedule includes independent reading, experiments and project work.

@@ -13,13 +13,25 @@ Start with [the course](https://dmoliveira.github.io/history-for-computer-scienc
 | 0–5 | Inspect the illustrated [cover](https://dmoliveira.github.io/history-for-computer-science-and-engineering/). Sketch the path of the water before opening either marker. | Students locate the channel and distinguish the artist’s interpretation from measured evidence. |
 | 5–12 | Watch the [short explanation](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/aqueduct) or read its transcript. Estimate the drop along 200 m for a fall of 12 m over 50 km. | Collect a prediction and its units before opening the simulation. |
 | 12–22 | Use the [aqueduct lab](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/empires) in pairs. One student adjusts the length, the other predicts the change. Exchange roles and halve the total fall. | A smaller fall over the same distance means a smaller mean grade. Describe what remains fixed. |
-| 22–32 | Compare the lesson’s two source links, including the [UNESCO entry](https://whc.unesco.org/en/list/344/). Locate one piece of evidence about the crossing. | Students cite the location of their evidence and distinguish the bridge from the full water route. |
+| 22–32 | Compare the monument guide with the [UNESCO entry](https://whc.unesco.org/en/list/344/). Locate one piece of evidence about the crossing. | Students cite the location of their evidence and distinguish the bridge from the full water route. |
 | 32–43 | Draft a recommendation for a survey crew. Exchange drafts and challenge one assumption in the other group’s reasoning. | Ask about local high points, construction accuracy, labour and maintenance. Which of these does the simulation measure? |
 | 43–50 | Write a revised claim and one investigation that could change it. | Collect the two sentences, with permission, or let students keep them in a private notebook. |
 
 **Worked calculation.** Multiply 12 m by 200 m ÷ 50,000 m to get 0.048 m, or 4.8 cm. Halving the total fall gives 2.4 cm over the same segment. The model uses a mean slope. An endpoint calculation cannot establish the gradient at every location or the volume of water delivered.
 
+**Check the assumption.** The [Pont du Gard site guide](https://pontdugard.fr/en/discover/monument) gives an average of about 25 cm per kilometre. Applying that rounded figure over 50 km gives about 12.5 m, or about 5 cm per 200 m. The lab starts with a convenient 12 m. Ask students to explain the difference before calculating the grade of any particular segment.
+
+**For an engineering class.** The film uses 20 cm per kilometre as an example. Its opening statement assumes uniform flow in a channel of constant shape. Ask students to draw the water surface separately from the channel bed. Can water cross a short level section as its depth changes? Check [Caltech’s channel profiles, §3.3](https://www.its.caltech.edu/~ce112/chapter3text.pdf#page=5) and trace the H2 curve in [figure 3.3(d), second sheet of the diagrams](https://www.its.caltech.edu/~ce112/chapter3figures.pdf#page=2). The bed stays level while the water surface falls. This exercise tests the model. A survey would still be needed to identify a level stretch on the Roman route.
+
 **A revision worth showing.** A first draft might read “The Romans dropped the channel exactly 4.8 cm every 200 m.” A better draft reads “Our assumed endpoints give a mean drop of 4.8 cm per 200 m. I would compare a surveyed section with that prediction before saying how the grade varied.” Ask students to point to the new assumption, the limited claim and the proposed test.
+
+## A source workshop in 15 minutes
+
+1. **Read for five minutes.** Choose an item from the [source library](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources). Have each student locate one detail and give its page, object number or table cell. For a quick exercise use the [census instructions in week 119](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/119).
+2. **Exchange notes for five minutes.** Partners use only one another’s citations to find the same evidence. Ask them to underline the observation and circle the conclusion. What extra assumption connects the two?
+3. **Revise for five minutes.** Open **Compare a worked source note** in the investigation. Identify a claim in the example that a reader could challenge. Write a revision and name a record that could settle the question.
+
+The [33-page companion](https://dmoliveira.github.io/history-for-computer-science-and-engineering/evidence.pdf) has a cover and two worked notes per sheet, in lesson order. Give out the matching page after the first draft. Reward a defensible alternative reading. See the [source guide](sources.md) for examples and ways to work around an inaccessible record.
 
 ## Choose a pace
 
