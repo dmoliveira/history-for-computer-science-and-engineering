@@ -31,7 +31,8 @@ function termPlan(era: number) {
       era,
       phase,
       lesson,
-      title: lesson?.title ?? e.project,
+      title:
+        (phase === 'connect' ? lesson?.returnVisit?.title : undefined) ?? lesson?.title ?? e.project,
       year: Math.floor(era / 2) + 1,
       term: (era % 2) + 1,
     })

@@ -1,6 +1,7 @@
 // Print the standalone editions. A virtual Pages URL keeps links portable and
 // avoids embedding the builder's checkout path in PDF annotations.
 import { chromium } from 'playwright'
+import { lessons } from '../src/content/index.ts'
 import { readFileSync, writeFileSync } from 'node:fs'
 const root =
   process.env.EPOCH_PRINT_URL ||
@@ -9,7 +10,8 @@ if (!root.startsWith('https://') || !root.endsWith('/'))
   throw Error('Expected an HTTPS course URL ending in /')
 const browser = await chromium.launch()
 try {
-  const editions = { reader: 73, workbook: 73, evidence: 33, atlas: 9 }
+  const expanded = lessons.filter((l) => l.workshop).length
+  const editions = { reader: 73 + expanded, workbook: 73 + expanded, evidence: 33, atlas: 9 }
   const anchors = new Map()
   const references = []
   const requested = process.argv.slice(2)

@@ -18,6 +18,7 @@ import { fieldwork } from '../content/fieldwork.ts'
 import { phases, terms, weekHref, weeks } from '../content/schedule.ts'
 import type { Week } from '../content/schedule.ts'
 import { Readings, SourceLink } from './Readings.tsx'
+import { Chapter, Exercise, Outline } from './Chapter.tsx'
 import { Breadcrumbs, Notes, LocationMap, Outside } from '../common.tsx'
 import { useStudent } from '../state.tsx'
 import { toggle } from '../progress.ts'
@@ -104,19 +105,20 @@ function Studio({ w }: { w: Week }) {
   const pair = getLesson(related)!
   const [numbers, record, interpretation, limit] = evidence[l.id]
   const item = exhibitFor(l.id)
+  const visit = l.returnVisit
   return w.phase === 'field' ? (
     <>
       <section>
         <h2>
           Read the case <small>15 min</small>
         </h2>
-        <p>{l.lead}</p>
+        {l.headings ? <Chapter lesson={l} weekly /> : <p>{l.lead}</p>}
         <a className="link" href={'#/lesson/' + l.id}>
           <BookOpen />
-          {l.title} <ArrowRight />
+          Open the lesson and knowledge check <ArrowRight />
         </a>
       </section>
-      <section className="sources">
+      <section className="sources" id="investigation" tabIndex={-1}>
         <h2>
           Investigate <small>30 min</small>
         </h2>
@@ -126,10 +128,11 @@ function Studio({ w }: { w: Week }) {
             Inspect the visual source · {item.title} <ArrowRight />
           </a>
         )}
-        <Readings lesson={l} />
+        <Readings lesson={l} returnLinks={!!l.headings} />
         <SourceLink lesson={l} />
+        {l.workshop && <Exercise problem={l.workshop} />}
       </section>
-      <section>
+      <section id="source-note" tabIndex={-1}>
         <h2>
           Make a source note <small>15 min</small>
         </h2>
@@ -183,11 +186,26 @@ function Studio({ w }: { w: Week }) {
           </p>
         </details>
       </section>
-      <section>
+      <section id="comparison" tabIndex={-1}>
         <h2>
           Compare the evidence <small>35 min</small>
         </h2>
-        <p>{comparison}</p>
+        {visit ? (
+          <>
+            {[l, pair].map((caseStudy, i) => {
+              const note = visit.notes[i]
+              const source = caseStudy.sources[note.source - 1]
+              return (
+                <div className="case-reading" key={caseStudy.id}>
+                  <p>{note.text}</p>
+                  <Outside href={source.url}>{source.name}</Outside>
+                </div>
+              )
+            })}
+          </>
+        ) : (
+          <p>{comparison}</p>
+        )}
         <div className="compare-pair">
           {[l, pair].map((s) => (
             <a key={s.id} href={'#/lesson/' + s.id}>
@@ -203,6 +221,7 @@ function Studio({ w }: { w: Week }) {
             </a>
           ))}
         </div>
+        {visit && <p className="case-task">{visit.task}</p>}
         {labLessons[w.era] === l.id && (
           <a className="link" href={'#/lab/' + e.id}>
             <FlaskConical />
@@ -210,7 +229,7 @@ function Studio({ w }: { w: Week }) {
           </a>
         )}
       </section>
-      <section>
+      <section id="revision" tabIndex={-1}>
         <h2>
           Revise one claim <small>15 min</small>
         </h2>
@@ -222,6 +241,12 @@ function Studio({ w }: { w: Week }) {
           <summary>A point to check</summary>
           <p>{reflection}</p>
         </details>
+        {visit && (
+          <details className="example comparison-sample">
+            <summary>Compare a worked response</summary>
+            <p>{visit.example}</p>
+          </details>
+        )}
       </section>
     </>
   )
@@ -270,6 +295,14 @@ export default function Workbook({ w }: { w: Week }) {
             </span>
           </div>
           {!w.lesson && <p className="lede">{e.brief}</p>}
+          {w.phase === 'connect' && (
+            <Outline
+              items={[
+                ['comparison', 'Compare the cases'],
+                ['revision', 'Revise your claim'],
+              ]}
+            />
+          )}
           <div className="work-steps">
             <Studio w={w} />
           </div>

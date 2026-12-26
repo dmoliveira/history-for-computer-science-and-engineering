@@ -32,6 +32,10 @@ export function lessonText(l: Lesson) {
     l.date,
     l.lead,
     l.story.join(' '),
+    ...Object.values(l.headings ?? {}),
+    l.workshop?.title,
+    l.workshop?.setup,
+    l.workshop?.task,
     l.lens,
     ...l.sources.map((s) => s.name + ' ' + s.note),
   ].join(' ')

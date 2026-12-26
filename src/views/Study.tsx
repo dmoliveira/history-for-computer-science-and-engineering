@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Clock3,
   FlaskConical,
-  Lightbulb,
   MapPin,
   MessagesSquare,
   PlayCircle,
@@ -35,7 +34,8 @@ import {
   Heading,
   LessonRow,
 } from '../common.tsx'
-import { Citations, Readings, SourceLink } from './Readings.tsx'
+import { Readings, SourceLink } from './Readings.tsx'
+import { Chapter, Exercise } from './Chapter.tsx'
 import { terms, weekHref } from '../content/schedule.ts'
 import { Film } from './Explore.tsx'
 
@@ -52,7 +52,7 @@ export function Checkpoint({
   const [shift, rotate] = useState(() => (entry?.attempts ?? 0) % 3)
   const correct = answer === l.answer
   return (
-    <section className="quiz" aria-label="Knowledge check">
+    <section className="quiz" aria-label="Knowledge check" id="checkpoint" tabIndex={-1}>
       <h2 className="visually-hidden">Knowledge check</h2>
       <div className="eyebrow" aria-hidden="true">
         Knowledge check
@@ -186,21 +186,7 @@ export function Study({ l, track }: { l: Lesson; track?: Track }) {
               Print edition
             </a>
           </div>
-          <div className="prose">
-            <p className="lead">{l.lead}</p>
-            {l.story.map((paragraph, i) => (
-              <p key={i}>
-                {paragraph}
-                <Citations lesson={l} paragraph={i + 1} />
-              </p>
-            ))}
-            <section className="insight">
-              <h2>
-                <Lightbulb /> Engineering perspective
-              </h2>
-              <p>{l.lens}</p>
-            </section>
-          </div>
+          <Chapter lesson={l} />
           {film && (
             <button className="watch-row" onClick={() => setWatch(true)}>
               <PlayCircle />
@@ -223,12 +209,12 @@ export function Study({ l, track }: { l: Lesson; track?: Track }) {
               <ArrowRight size={19} />
             </a>
           )}
-          <section className="sources">
+          <section className="sources" id="evidence" tabIndex={-1}>
             <h2>Read the evidence</h2>
             <Readings lesson={l} returnLinks />
           </section>
           <SourceLink lesson={l} />
-          <section className="practice">
+          <section className="practice" id="practice" tabIndex={-1}>
             <h2>Try it yourself</h2>
             <p>{l.prompt}</p>
             <Notes
@@ -240,6 +226,7 @@ export function Study({ l, track }: { l: Lesson; track?: Track }) {
               <summary>Compare with a worked answer</summary>
               <p>{l.sample}</p>
             </details>
+            {l.workshop && <Exercise problem={l.workshop} />}
           </section>
           <Checkpoint lesson={l} />
           <div className="finish">

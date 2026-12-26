@@ -304,9 +304,16 @@ export function ReadAloud({ lesson }: { lesson: Lesson }) {
       set('playing')
       return
     }
-    const parts = [lesson.title, lesson.lead, ...lesson.story, lesson.lens, lesson.prompt].flatMap(
-      (text) => text.split(/(?<=[.!?])\s+/),
-    )
+    const parts = [
+      lesson.title,
+      lesson.lead,
+      ...lesson.story.flatMap((paragraph, i) => [lesson.headings?.[i + 1], paragraph]),
+      lesson.lens,
+      lesson.prompt,
+      lesson.workshop?.title,
+      lesson.workshop?.setup,
+      lesson.workshop?.task,
+    ].flatMap((text) => (text ? text.split(/(?<=[.!?])\s+/) : []))
     live.current = true
     set('playing')
     function play() {

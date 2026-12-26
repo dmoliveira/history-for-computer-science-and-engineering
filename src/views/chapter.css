@@ -1,0 +1,132 @@
+.outline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 18px;
+  margin-top: 16px;
+}
+.outline button {
+  font-size: 14px;
+  font-weight: 590;
+  color: var(--green);
+  text-align: left;
+  min-height: 34px;
+  gap: 5px;
+}
+.outline button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.outline svg {
+  flex: none;
+}
+.prose .passage,
+.work-steps h3,
+.exercise h3 {
+  font: 570 clamp(25px, 2.1vw, 31px)/1.22 var(--serif);
+  letter-spacing: -0.025em;
+  margin: 1.35em 0 0;
+  text-wrap: balance;
+}
+.prose .passage + p {
+  margin-top: 12px;
+}
+.exercise {
+  margin-top: 30px;
+  border-top: 1px solid var(--edge);
+}
+.exercise p,
+.work-steps .case-reading p {
+  margin-block: 13px;
+  font: 420 19px/1.67 var(--serif);
+  font-variation-settings: 'opsz' 16;
+}
+.exercise .exercise-task,
+.work-steps .case-task {
+  border-left: 3px solid var(--green);
+  padding-left: 16px;
+  font-weight: 540;
+}
+.exercise .example + .example {
+  margin-top: 10px;
+}
+.exercise .example p,
+.work-steps .example p {
+  font: 420 17px/1.65 var(--serif);
+}
+.work-steps .prose {
+  font-size: 19px;
+}
+.work-steps .prose .lead {
+  font-size: 24px;
+  margin-block: 21px 18px;
+}
+.work-steps .prose p {
+  margin-block: 17px;
+  line-height: 1.69;
+}
+.work-steps .insight h3 {
+  font:
+    670 16px/1.4 'DM Sans Variable',
+    sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--rust);
+  margin: 0;
+  letter-spacing: 0;
+}
+.work-steps .insight p {
+  margin-bottom: 0;
+}
+.case-reading > a {
+  display: inline;
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.case-reading > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.case-reading > a svg {
+  vertical-align: text-bottom;
+}
+.case-reading + .case-reading {
+  margin-top: 24px;
+}
+.work-steps .case-task {
+  margin-top: 24px;
+}
+.outline + .prose .lead {
+  margin-top: 21px;
+}
+@media (max-width: 610px) {
+  .outline {
+    gap: 2px 15px;
+  }
+  .outline button {
+    font-size: 13px;
+    min-height: 32px;
+  }
+  .exercise p,
+  .work-steps .case-reading p,
+  .work-steps .prose {
+    font-size: 18px;
+  }
+  .work-steps .prose .lead {
+    font-size: 22px;
+  }
+  .work-steps .prose .insight {
+    padding: 21px 19px;
+  }
+}
+@media print {
+  .outline {
+    display: none;
+  }
+  .passage,
+  .exercise h3 {
+    break-after: avoid;
+  }
+}

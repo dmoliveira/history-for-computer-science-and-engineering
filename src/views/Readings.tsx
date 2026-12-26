@@ -46,7 +46,7 @@ export function CopyReference({ work }: { work: Pick<Reading, 'name' | 'url'> })
 
 // Page routing uses the URL fragment. Keep a student's route while moving between
 // the passage and its citation, including in the file:// edition.
-function focusAt(id: string) {
+export function focusAt(id: string) {
   const node = document.getElementById(id)
   node?.focus({ preventScroll: true })
   node?.scrollIntoView({ block: 'center' })
