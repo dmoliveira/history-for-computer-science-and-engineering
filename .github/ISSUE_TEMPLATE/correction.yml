@@ -1,0 +1,23 @@
+name: Historical correction
+description: Point out a factual issue, an unsupported interpretation or a broken reference.
+title: "[Correction] "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Lesson or page
+      description: Paste a link to the study and give the heading.
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What needs attention?
+      description: Identify the claim, date, map point, illustration or reference. Explain the concern in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and suggested wording
+      description: A stable catalogue entry, edition and page number, or reputable publication is especially useful. Flag any uncertainty.

@@ -1,0 +1,19 @@
+title: "[Project] "
+body:
+  - type: markdown
+    attributes:
+      value: Share only work you have permission to publish. Remove names, private notes and identifying information.
+  - type: textarea
+    attributes:
+      label: What did you investigate?
+      description: Link the lesson and describe one decision you made in your project.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Evidence and limits
+      description: Cite your sources and tell us which parts of the project are reconstructions.
+  - type: textarea
+    attributes:
+      label: What would you like others to check?
+      description: Suggest a specific question a reader can help with.

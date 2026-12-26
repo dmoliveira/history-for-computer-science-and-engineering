@@ -1,0 +1,21 @@
+name: Site or accessibility problem
+description: Report a broken interaction or a barrier to learning.
+title: "[Site] "
+body:
+  - type: markdown
+    attributes:
+      value: This issue will be public. Leave out personal details, notebook contents, progress files and tokens.
+  - type: input
+    id: where
+    attributes:
+      label: Page and browser
+      description: Include the course link and browser or assistive technology you use.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Describe the action you took, what happened and what you expected.
+    validations:
+      required: true

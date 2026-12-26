@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Student questions
+    url: https://github.com/dmoliveira/history-for-computer-science-and-engineering/discussions/categories/q-a
+    about: Get help interpreting a source or reasoning through a lab.
+  - name: Share a project
+    url: https://github.com/dmoliveira/history-for-computer-science-and-engineering/discussions/categories/show-and-tell
+    about: Publish a reconstruction, a study or a capstone and ask for feedback.

@@ -1,0 +1,15 @@
+body:
+  - type: input
+    attributes:
+      label: Which study or experiment?
+      description: Share the course link or lesson title.
+  - type: textarea
+    attributes:
+      label: Where did you get stuck?
+      description: Explain what you expected and what you tried. Omit personal data.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Evidence you have so far
+      description: Describe the source or observation that made you ask the question.
