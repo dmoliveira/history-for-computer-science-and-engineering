@@ -138,6 +138,9 @@ export function Community() {
           details. Epoch never posts on your behalf.
         </p>
         <div className="actions">
+          <Outside className="link" href={repo + '/blob/main/docs/teaching.md'}>
+            Teaching guide and rubric
+          </Outside>
           <Outside className="link" href={repo + '/blob/main/CONTRIBUTING.md'}>
             Contribute material
           </Outside>

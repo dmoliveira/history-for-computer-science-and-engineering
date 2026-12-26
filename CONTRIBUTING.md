@@ -15,8 +15,8 @@ A more precise title, an accessible figure or a better question is a useful cont
 1. Choose a specific object, action, record or place. Show how people used it and who bore the costs. Include an alternative interpretation where the record permits one.
 2. Check names, units, language, location and dates. Mark approximate ranges. Explain contested attributions. An order on the timeline needs a representative year, even when the printed label is a range.
 3. Include at least two stable readings. Prefer an accessible object or primary document paired with a reputable account of its context. Cite the relevant catalogue entry or section. Write original prose. Credit translations and record licence terms for any media you contribute.
-4. Connect the evidence to a technical decision. Identify where an analogy fails. Give the reader a task, one possible worked response, a knowledge check with plausible alternatives, and an explanation.
-5. For a lab, include units, keyboard controls, a text readout, an example and a discussion of the simplifications. Mark invented numbers. Audio needs a transcript and films also need timed captions. Identify illustrative or synthetic media clearly.
+4. Connect the evidence to a technical decision. Identify where an analogy fails. Give the reader a task, one possible worked response, a knowledge check with plausible alternatives, a distinct hint for each missed choice and an explanation.
+5. For an archive photograph, confirm reuse rights and preserve the source URL, credit, dimensions and descriptive text. For a lab, include units, keyboard controls, a text readout, an example and a discussion of the simplifications. Mark invented numbers. Audio needs a transcript and films also need timed captions. Identify illustrative or synthetic media clearly.
 
 ## Send a focused change
 

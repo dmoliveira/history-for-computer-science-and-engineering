@@ -54,12 +54,15 @@ Allow about an hour a week, including independent reading, experiments, drafting
 
 ## 🖨️ Classroom and offline editions
 
+The [teaching guide](docs/teaching.md) includes a 50-minute first class, a worked revision, suggested term plans and a feedback rubric for all eight projects.
+
 | Edition | Self-contained HTML | Printable PDF |
 | --- | --- | --- |
 | Course reader | [64 lessons and eight projects](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html) | [Download reader](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.pdf) |
 | Weekly workbook | [Source investigations and comparisons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/workbook.html) | [Download workbook](https://dmoliveira.github.io/history-for-computer-science-and-engineering/workbook.pdf) |
+| Visual archive | [Nine photographs and 24 prompts](https://dmoliveira.github.io/history-for-computer-science-and-engineering/atlas.html) | [Download picture sheets](https://dmoliveira.github.io/history-for-computer-science-and-engineering/atlas.pdf) |
 
-Each PDF has 73 A4 pages. For US Letter, print the HTML edition. Save both HTML pages in the same folder as `reader.html` and `workbook.html` to follow links between them offline. External sources and web labs require an internet connection.
+The reader and workbook have 73 A4 pages each. The picture sheets have a cover and eight one-page activities. The screen edition includes suggested interpretations. For US Letter, print the HTML edition. Save the three HTML pages together as `reader.html`, `workbook.html` and `atlas.html` to follow links between them offline. External sources and web labs require an internet connection.
 
 ## 📖 Your notebook and review queue
 
