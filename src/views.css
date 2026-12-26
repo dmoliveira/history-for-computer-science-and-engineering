@@ -91,7 +91,7 @@
 .search-results a:hover strong,
 .timeline-table button:hover strong,
 .terms a:hover,
-.results h3 a:hover,
+.results h2 a:hover,
 .notecard:hover h3,
 .term details a:hover {
   color: var(--accent);
@@ -223,10 +223,11 @@ input[type='range'] {
 .filters {
   margin-block: 23px;
 }
-.results section h3 {
+.results section h2 {
+  font-size: clamp(25px, 2.2vw, 32px);
   margin: 41px 0 9px;
 }
-.results h3 a {
+.results h2 a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -315,7 +316,7 @@ summary:hover {
   font-size: 15px;
 }
 .film-grid {
-  margin: 0 0 62px;
+  margin: 26px 0 62px;
 }
 .film-grid .feature {
   padding: 15px 15px 21px;
@@ -993,10 +994,10 @@ textarea {
   .reader {
     margin-top: 0;
   }
-  .results h3 a {
+  .results h2 a {
     font-size: 24px;
   }
-  .results section h3 {
+  .results section h2 {
     margin-top: 29px;
   }
   .row-title strong {

@@ -47,7 +47,10 @@ export function Checkpoint({
   const correct = answer === l.answer
   return (
     <section className="quiz" aria-label="Knowledge check">
-      <div className="eyebrow">Knowledge check</div>
+      <h2 className="visually-hidden">Knowledge check</h2>
+      <div className="eyebrow" aria-hidden="true">
+        Knowledge check
+      </div>
       <h3>{l.question}</h3>
       <div className="options">
         {[0, 1, 2].map((n) => {

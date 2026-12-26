@@ -175,11 +175,11 @@ function Results({ filter, query }: { filter: string; query: string }) {
         if (!group.length) return null
         return (
           <section key={i}>
-            <h3>
+            <h2>
               <a href={eraPath(i)}>
                 {ordinal(i + 1)} · {e.title} <ChevronRight size={20} />
               </a>
-            </h3>
+            </h2>
             {group.map((l) => (
               <LessonRow key={l.id} lesson={l} />
             ))}
@@ -275,6 +275,7 @@ export function Explore({ list }: { list: boolean }) {
             ))}
           </div>
         )}
+        <h2 className="visually-hidden">More ways to learn</h2>
         <section className="next-choices">
           {[
             [Compass, 'Study plan', 'Set your pace with a four-year route or follow one theme.', 'plan'],
@@ -406,6 +407,7 @@ export function Media() {
         Watch a mechanism in motion or listen to a question from each era. All recordings have
         transcripts.
       </Heading>
+      <h2>Watch a short film</h2>
       <div className="film-grid">
         {films.map((f) => (
           <button className="feature" key={f.id} onClick={() => setClip(f.id)}>

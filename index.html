@@ -24,10 +24,21 @@
   </head>
   <body>
     <div id="root"></div>
-    <noscript
-      >Epoch’s interactive lessons need JavaScript. You can also
-      <a href="./reader.html">read all lessons in the printable edition</a>.</noscript
-    >
+    <noscript>
+      <main class="shell narrow static-start">
+        <img src="./mark.svg" width="46" height="46" alt="" />
+        <h1>Epoch</h1>
+        <p class="lede">
+          Explore world history through the things people built, from stone tools to computer networks.
+        </p>
+        <a class="btn primary" href="./reader.html">Open the printable course</a>
+        <p>
+          Read all 64 lessons, try exercises and check your answers. Turn on JavaScript to use the
+          interactive labs and save your progress.
+        </p>
+        <img src="./art/aqueduct.webp" alt="An illustrated Roman aqueduct crossing a river valley." />
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

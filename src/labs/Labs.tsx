@@ -100,6 +100,7 @@ export default function Labs({ i }: { i: number }) {
       </div>
       <p className="lede">{task}</p>
       <div className="experiment">
+        <h2 className="visually-hidden">Interactive model</h2>
         <Suspense fallback={<div role="status">Loading the model…</div>}>
           <Experiment key={version} />
         </Suspense>
