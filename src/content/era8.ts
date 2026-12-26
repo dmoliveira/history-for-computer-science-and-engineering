@@ -19,13 +19,18 @@ export const studies: Study[] = [
       'A job takes six hours to configure and one minute to run. A second takes ten minutes to configure and three to run. Which finishes first for one run? For 200 identical runs?',
     sample:
       'The second takes 13 minutes for one run against 361. At 200 the first needs 560 minutes and the second 610, assuming configuration is reusable. New tasks would change that comparison.',
-    question: 'What distinguishes a stored program in this comparison?',
+    question:
+      'What distinguishes a stored program from setting up an early computer with cables and switches?',
     options: [
       'The machine can fetch instructions from memory',
-      'No people are needed to prepare a computation',
-      'The machine can perform only addition',
+      'The machine uses electricity to perform arithmetic',
+      'An operator prepares the sequence before the run',
     ],
     answer: 0,
+    hints: {
+      '1': 'Both a wired configuration and a stored program can run electronically. Where does each get its next operation?',
+      '2': 'Planning is needed in both approaches. Which feature changes how instructions reach the processor?',
+    },
     reason:
       'Instruction storage changes how a task is represented and loaded. Programming and testing remain human work.',
     sources: [
@@ -59,11 +64,15 @@ export const studies: Study[] = [
       'Spare parts and long-term maintenance knowledge may come from different suppliers. Compare procurement contracts, training records and repair logs before drawing a conclusion about political independence.',
     question: 'Why does a two-bloc map struggle to represent Bandung?',
     options: [
-      'All participants joined the same military pact',
+      'The participants had formed a single military alliance',
       'Participants pursued overlapping aims without identical alliances',
-      'The conference ended every colonial relationship in 1955',
+      'The conference had settled their border disputes',
     ],
     answer: 1,
+    hints: {
+      '0': 'Shared positions on colonialism need not extend to defence commitments. Consider how much variation an alliance map loses.',
+      '2': 'Agreeing on a common statement leaves many bilateral questions open. Which concerns brought different governments to the table?',
+    },
     reason:
       'Bandung brought diverse governments into discussion. Agreement on an issue did not require identical foreign policies.',
     sources: [
@@ -97,11 +106,15 @@ export const studies: Study[] = [
       'The first yields 60 working circuits at 20 units each. The second yields 120 at 12.5 each. Packaging, labour after the test and the cost of failures in service are outside this calculation.',
     question: 'What does a patent document establish more directly than a production report?',
     options: [
-      'The share of devices that passed factory tests',
-      'The terms of employment in every assembly plant',
+      'The proportion of working chips in a batch',
+      'The number of devices shipped in a quarter',
       'A dated claim about a particular design',
     ],
     answer: 2,
+    hints: {
+      '0': 'A claim may describe how to make a device. What records would measure manufacturing yield?',
+      '1': 'Sales and shipments follow production. Which event does the patent itself document?',
+    },
     reason:
       'Patents record claims about inventions. Actual output, reliability and conditions of production require additional records.',
     sources: [
@@ -135,11 +148,15 @@ export const studies: Study[] = [
       'After 2 it waits for 1. After 3 it still waits. Once 1 arrives it can release all three in order. A missing packet would require a recovery mechanism.',
     question: 'Why was a common protocol useful to different networks?',
     options: [
-      'It forced every network to use the same physical cable',
+      'It standardised the physical cables inside each network',
       'It specified how to exchange packets across dissimilar systems',
-      'It guaranteed every route had identical delay',
+      'It made delays on different routes predictable',
     ],
     answer: 1,
+    hints: {
+      '0': 'Imagine connecting two networks that already use different media. What do they have to agree on at the boundary?',
+      '2': 'Even compatible networks have different distances and congestion. Which rules still let them communicate?',
+    },
     reason:
       'Common rules at the boundary allow variation inside networks. The agreement does not remove physical limits.',
     sources: [
@@ -171,13 +188,17 @@ export const studies: Study[] = [
       'Inspect this lesson. Predict what you could still read if its picture, audio or external source site disappeared. Propose a way to preserve the essential argument.',
     sample:
       'The text and transcript still convey the central argument if media fails. A source title, institution and dated citation can help locate a moved page. A printable copy preserves the lesson without preserving every linked source.',
-    question: 'Which sequence best matches the historical relationship?',
+    question: 'Which sequence fits the history of the Web and the networks it used?',
     options: [
-      'The Web created ARPANET after 1993',
-      'The first browser preceded every computer network',
+      'The Web proposal preceded packet switching',
+      'CERN released the code before its first browser ran',
       'Packet networks came before the Web proposal',
     ],
     answer: 2,
+    hints: {
+      '0': 'The Web relied on a way to carry messages between computers. Which layer could work without the other?',
+      '1': 'Separate the date a working tool existed at CERN from the date others could freely reuse the software.',
+    },
     reason:
       'The Web used network connectivity already under development for decades. Hypertext and packet transport solve different problems.',
     sources: [
@@ -209,13 +230,18 @@ export const studies: Study[] = [
       'A toy scheduler has 100 milliseconds. Guidance needs 55, display updates 25 and a background task 35. What is the deficit? Which assumption makes deferral defensible?',
     sample:
       'The requests total 115 milliseconds, 15 over budget. Delaying background work is defensible only if its result can safely wait and the overhead of switching still fits. The figures do not describe the actual spacecraft.',
-    question: 'Which evidence mattered most when interpreting an overload alarm?',
+    question:
+      'What mattered most in deciding whether to continue the Apollo 11 descent during an overload alarm?',
     options: [
-      'The eventual success of the mission',
+      'The fact that the mission eventually succeeded',
       'Whether essential guidance continued to update',
-      'The colour of the display casing',
+      'Average processor use over the entire flight',
     ],
     answer: 1,
+    hints: {
+      '0': 'The controllers did not know the outcome. What could they check in the seconds available?',
+      '2': 'An average across the flight can hide a missed deadline. Which task had to keep running during descent?',
+    },
     reason:
       'Operators had to establish what functions remained available at the time. Hindsight cannot supply that information during descent.',
     sources: [
@@ -247,13 +273,17 @@ export const studies: Study[] = [
       'Use fictional groups of 900 and 100 cases with 9 and 20 errors. Compute both group error rates, the pooled rate and the equally weighted mean. Explain the difference.',
     sample:
       'The rates are 1% and 20%. The pooled error is 29 of 1,000, or 2.9%. Equal group weights give 10.5%. The first statistic reflects the sample mix. The second weights each group equally.',
-    question: 'What does a pooled accuracy score alone leave unresolved?',
+    question: 'What does a pooled accuracy score for a classifier leave unresolved?',
     options: [
-      'The exact number of labels in every subgroup',
-      'Whether the arithmetic used a percentage sign',
+      'The fraction of all examples classified correctly',
+      'The overall fraction classified incorrectly',
       'How errors are distributed across groups',
     ],
     answer: 2,
+    hints: {
+      '0': 'That fraction defines pooled accuracy. Imagine holding it fixed while moving the mistakes from one group to another.',
+      '1': 'Subtract the accuracy from 100%. What remains unknown even after you have the overall error rate?',
+    },
     reason:
       'The same overall result can arise from many distributions of errors. A useful audit needs disaggregated counts and a justification for the task.',
     sources: [
@@ -288,10 +318,14 @@ export const studies: Study[] = [
     question: 'Why is a power rating alone insufficient to establish energy per job?',
     options: [
       'Duration, utilisation and the allocation of shared work matter',
-      'Watts and watt-hours always measure the same thing',
-      'All facilities use the same source of electricity',
+      'An electricity tariff is needed to convert watts to energy',
+      'The grid’s fuel mix determines the watt-hours used',
     ],
     answer: 0,
+    hints: {
+      '1': 'A tariff converts consumption into cost. What units would change a rate into an amount of energy?',
+      '2': 'The fuel mix matters for emissions. Imagine the same machine on the same grid running for two different lengths of time.',
+    },
     reason:
       'Power must be integrated over time and divided according to an explicit accounting rule. A history of infrastructure starts by making those choices visible.',
     sources: [

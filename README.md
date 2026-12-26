@@ -58,7 +58,7 @@ Each PDF has 73 A4 pages. For US Letter, print the HTML edition. Save both HTML 
 
 ## 📖 Your notebook and review queue
 
-Mark a lesson complete when you can explain it. Each knowledge check gives a reason for the answer. Missed items return immediately. Correct answers move through intervals of 1, 3, 7, 21, 60 and 120 days. Early practice never fast-forwards that schedule.
+Mark a lesson complete when you can explain it. Each of the 64 knowledge checks has two tailored hints. A missed choice gives you a clue before you retry or open the explanation. Missed items return immediately. Correct answers move through intervals of 1, 3, 7, 21, 60 and 120 days. Early practice never fast-forwards that schedule.
 
 **[My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library)** keeps bookmarks, weekly progress, completed labs, project tasks, responses and review dates in this browser. No course account or tracking service is required. Clearing browser data removes the record. Use **Export backup** before changing browsers or computers. **Import backup** validates the file and asks before replacing current data. **Download notes** saves a readable text copy. Backups contain plain text. Keep them private.
 

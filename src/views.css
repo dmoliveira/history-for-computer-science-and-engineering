@@ -648,6 +648,16 @@ textarea {
   margin-top: 6px;
   color: var(--muted);
 }
+.feedback details {
+  margin-top: 10px;
+  color: var(--ink);
+}
+.feedback summary {
+  display: list-item;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
 .feedback button {
   display: flex;
   margin-top: 12px;

@@ -19,13 +19,17 @@ export const studies: Study[] = [
       'An engine uses 12 units of coal per shift. A new one uses six, but three run in its place. Compare the change per engine and across the site.',
     sample:
       'Fuel per engine falls by half. Site consumption rises from 12 to 18 units per shift, a 50% increase. Changing demand can outweigh a saving per operation.',
-    question: 'What problem did the separate condenser address?',
+    question: 'What problem did Watt’s separate condenser address?',
     options: [
-      'The need to transport every mine underground',
+      'Losing steam through a poorly sealed piston',
       'Repeatedly cooling and reheating the working cylinder',
-      'The complete absence of atmospheric pressure',
+      'Converting the piston’s stroke into rotary motion',
     ],
     answer: 1,
+    hints: {
+      '0': 'A leak would require work on the seal. Which repeated change could be avoided by moving condensation elsewhere?',
+      '2': 'A linkage can change motion. Think about what happens to the temperature of the metal during a stroke.',
+    },
     reason:
       'Two components could stay closer to their useful temperatures, reducing the heat lost each cycle.',
     sources: [
@@ -57,13 +61,18 @@ export const studies: Study[] = [
       'Arrange the uprising, French abolition and independence in order. Rewrite an explanation that portrays freedom as a gift from France.',
     sample:
       'The uprising began in 1791, French abolition followed in 1794 and independence came in 1804. Resistance and organisation in Saint-Domingue helped force political decisions and defended freedom against reversal.',
-    question: 'Which observation most challenges a story of change flowing only from Paris?',
+    question:
+      'Which observation most challenges an account of emancipation in Saint-Domingue driven solely from Paris?',
     options: [
       'The uprising preceded the French abolition decree',
-      'The island produced export crops',
-      'Atlantic ships carried printed documents',
+      'Plantations supplied sugar to European markets',
+      'Ships brought political news from France',
     ],
     answer: 0,
+    hints: {
+      '1': 'Trade connects the two places. What sequence would help test which side shaped a political decision?',
+      '2': 'This supports one direction of influence. Look for a reason to investigate influence in the other direction.',
+    },
     reason:
       'The sequence leaves room for action in Saint-Domingue to shape policy in France. Evidence about deliberations strengthens the causal argument.',
     sources: [
@@ -95,13 +104,17 @@ export const studies: Study[] = [
       'A mill produces 600 metres in 100 hours of mill labour. Estimated upstream labour adds 200 hours. Compute each rate and name a cost neither captures.',
     sample:
       'The narrow rate is six metres per hour. The combined rate is two metres per hour. Neither measures coercion, unpaid care, injury or the distribution of earnings.',
-    question: 'Why might two honest calculations of textile productivity disagree?',
+    question: 'Why might two calculations of metres of the same cloth per hour of work disagree?',
     options: [
-      'One metre was always longer inside a mill',
+      'Counting hours outside the mill increases output per hour',
       'They include different stages of labour',
-      'Adding upstream hours can only increase metres per hour',
+      'Changing the price of cotton changes metres per hour',
     ],
     answer: 1,
+    hints: {
+      '0': 'Hold the metres of cloth constant. What happens to the ratio if the hours in the denominator rise?',
+      '2': 'Price matters in a calculation of value. Which inputs enter this physical measure of labour productivity?',
+    },
     reason:
       'The boundary changes the denominator. The same cloth can be counted against different amounts of work.',
     sources: [
@@ -140,10 +153,14 @@ export const studies: Study[] = [
     question: 'Why can a perfectly functioning local clock mislead a railway passenger?',
     options: [
       'It uses a different time reference from the timetable',
-      'It necessarily changes the speed of the train',
-      'Longitude changes the length of a minute',
+      'A minute of local time lasts longer to the west',
+      'The train’s arrival resets the town’s solar noon',
     ],
     answer: 0,
+    hints: {
+      '1': 'Imagine two clocks ticking at the same rate. Could they still disagree about the moment of noon?',
+      '2': 'A train follows a schedule. What event sets noon on a local solar clock?',
+    },
     reason: 'Two clocks can keep the same rate and still disagree on the reference point for noon.',
     sources: [
       {
@@ -174,13 +191,17 @@ export const studies: Study[] = [
       'Draft two labels for the same fence, one explaining its function to a grantee and one explaining a documented consequence of exclusion. Avoid inventing a quotation.',
     sample:
       'A settler could use the fence to mark a surveyed claim and contain livestock. It could interrupt an existing route to food or water. Name the evidence for the particular route or label the effect as a possibility.',
-    question: 'Why is a grant map insufficient to establish earlier land use?',
+    question: 'Why is a colonial land grant map insufficient to establish earlier land use?',
     options: [
-      'Every grant surveyed all previous users',
-      'A map cannot show distances',
+      'The survey fixes when occupation of each parcel began',
+      'An unmarked parcel documents a period of vacancy',
       'It recognises the allocating authority’s categories',
     ],
     answer: 2,
+    hints: {
+      '0': 'A date on a grant records an administrative event. What uses could have preceded that event?',
+      '1': 'A blank may result from the mapping rules. Whose presence would the survey have recorded?',
+    },
     reason:
       'The register’s purpose limits what it records. A missing category can make an existing relationship invisible.',
     sources: [
@@ -212,13 +233,17 @@ export const studies: Study[] = [
       'In the loom lab, clear the cards. Select three repeats, then punch card 3 at thread 2. Predict which positions change and check the cloth.',
     sample:
       'The change returns on rows 3, 11 and 19. The eight-thread pattern also repeats across the cloth at columns 2, 10 and 18. Nine positions change. Real weaving also depends on thread groups, colour and how a pattern binds.',
-    question: 'Why can the pattern be varied without rebuilding the mechanism?',
+    question: 'Why can a Jacquard loom’s pattern change without rebuilding the mechanism?',
     options: [
       'Selection instructions are carried on replaceable cards',
-      'The loom guesses the next row from the last one',
-      'Every possible pattern is carved into one beam',
+      'Changing shuttle speed selects which warp threads rise',
+      'The previous woven row determines the next selection',
     ],
     answer: 0,
+    hints: {
+      '1': 'Speed changes the rate of work. What carries the individual decisions for each thread?',
+      '2': 'Imagine two identical rows followed by a different third one. Where could the new selection come from?',
+    },
     reason:
       'Replaceable instructions separate the pattern from much of the machinery that implements it.',
     sources: [
@@ -250,13 +275,17 @@ export const studies: Study[] = [
       'Write store entries A = 3 and B = 4. Multiply them into C, then add A to C. Show each change. What remains untested by your trace?',
     sample:
       'The store begins with A and B. Multiplication creates C = 12. Addition changes C to 15 while A and B remain available. Timing, mechanical tolerances and card feeding remain untested.',
-    question: 'Which claim could an accurate manual trace support?',
+    question: 'Which claim can an accurate hand trace of a procedure for the Analytical Engine support?',
     options: [
-      'The completed engine operated in a Victorian factory',
+      'The proposed engine reached its design speed',
       'The described steps produce a result for the chosen input',
-      'The hardware would never jam',
+      'The procedure works for every possible input',
     ],
     answer: 1,
+    hints: {
+      '0': 'Counting steps on paper tells you little about the time taken by a physical gear train.',
+      '2': 'An accurate trace follows one path. What further reasoning would extend the result to a class of inputs?',
+    },
     reason:
       'A trace tests a specified computation under assumptions. Hardware performance requires a different kind of evidence.',
     sources: [
@@ -288,13 +317,17 @@ export const studies: Study[] = [
       'Plan a three-source exhibition. Pair a ceremony image with a labour record and a source on the consequences of expansion. Give one question for each.',
     sample:
       'The image can show who was positioned at the centre. A payroll can document employment categories. An Indigenous community history can explain changed access to land. Keep disagreements visible.',
-    question: 'What makes a ceremonial photograph a poor census of a workforce?',
+    question: 'What makes a photograph of a railway completion ceremony a poor census of the workforce?',
     options: [
-      'A photograph always invents what it shows',
+      'The camera records the crowd in too much detail',
       'Attendance and framing were selective',
-      'A workforce exists only on the completion date',
+      'Work stopped briefly to make the photograph',
     ],
     answer: 1,
+    hints: {
+      '0': 'Even a perfectly sharp image has an edge. Who might be outside it or absent on that day?',
+      '2': 'A pause would still allow a complete headcount if everyone were present. What determines who appears?',
+    },
     reason: 'An authentic image of one event can give a highly selective view of a much longer project.',
     sources: [
       {

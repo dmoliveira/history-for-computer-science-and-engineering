@@ -21,13 +21,17 @@ export const studies: Study[] = [
       'I see several adjacent scars on a core. I infer that a maker struck it repeatedly. I would check whether nearby flakes refit those scars and whether a natural rockfall produces the same pattern.',
     question: 'Which discovery most directly connects a particular flake to a core?',
     options: [
-      'A bone lies a metre away',
-      'Both stones have a similar colour',
+      'It was found next to the core',
+      'The stones share a colour and grain',
       'The flake fits a scar on that core',
     ],
     answer: 2,
+    hints: {
+      '0': 'Nearby pieces may come from several different cores. What would match just one break?',
+      '1': 'Several rocks from one outcrop can share those features. Look for an individual match.',
+    },
     reason:
-      'A physical refit links two surfaces from one fracture. Proximity and colour leave many more possible histories.',
+      'A physical refit links two surfaces from one fracture. Proximity and a shared rock type leave many possible histories.',
     sources: [
       {
         name: 'Smithsonian · Early Stone Age tools',
@@ -57,9 +61,13 @@ export const studies: Study[] = [
       'Order 300 BCE, 20 CE and 80 BCE. How many years separate the start of 80 BCE from the start of 20 CE? What changes if both labels say “about”?',
     sample:
       'The order is 300 BCE, 80 BCE, 20 CE. The gap is 80 + 20 − 1 = 99 years. Approximate dates make that an estimate, and close ranges might overlap.',
-    question: 'Which date comes immediately after the year 1 BCE in this calendar?',
+    question: 'Which year immediately follows 1 BCE in the conventional historical calendar?',
     options: ['0 CE', '2 BCE', '1 CE'],
     answer: 2,
+    hints: {
+      '0': 'Year zero appears in astronomical numbering. Which convention does a BCE/CE timeline use?',
+      '1': 'On the BCE side, larger year numbers take you further into the past.',
+    },
     reason:
       'The conventional sequence goes from 2 BCE to 1 BCE to 1 CE. Astronomical numbering uses a different convention.',
     sources: [
@@ -91,13 +99,17 @@ export const studies: Study[] = [
       'Imagine two sites with similar tools and no human remains. Draw a movement explanation and an exchange explanation. Name an independent observation that might favour one.',
     sample:
       'A group might have moved between the sites. Alternatively, neighbours passed on a toolmaking technique. Dated human remains with evidence of movement during life could strengthen the first account without ruling out exchange.',
-    question: 'Why might a coastal site be absent from a survey of dry land today?',
+    question: 'How could a former coastal site now lie outside a survey of dry land?',
     options: [
-      'Every coastal group left identical tools',
+      'The site predates the earliest boats',
       'An earlier shoreline is now submerged',
-      'Water permanently preserves every campsite',
+      'The group moved inland each winter',
     ],
     answer: 1,
+    hints: {
+      '0': 'People could live on a coast without crossing open water. Think about where that land is today.',
+      '2': 'Seasonal movement might leave a smaller deposit. Would it put the original ground outside the survey?',
+    },
     reason:
       'Sea levels changed. A survey limited to the present shoreline samples only some of the places people could have occupied.',
     sources: [
@@ -132,10 +144,14 @@ export const studies: Study[] = [
     question: 'What would best test the claim that a camp relied almost entirely on hunting?',
     options: [
       'Look for plant residues and food-processing traces',
-      'Recount only the stone points',
-      'Use the longest point as the typical one',
+      'Measure how often stone points broke in use',
+      'Compare the ages of the animals in the camp',
     ],
     answer: 0,
+    hints: {
+      '1': 'That could reveal hunting activity. What evidence would detect a different source of calories?',
+      '2': 'The ages could tell you about prey selection. Which foods leave no animal bones?',
+    },
     reason:
       'Independent traces can reveal activities that the original collection systematically missed.',
     sources: [
@@ -169,11 +185,15 @@ export const studies: Study[] = [
       'It has 72 measures for food, eight short. Reducing the seed reserve risks next year’s crop. Supplementing with gathered foods depends on access and season.',
     question: 'What would be direct evidence for domestication over time?',
     options: [
-      'One store containing wild grains',
-      'A single camp near a river',
+      'A store containing wild grain',
+      'A field with traces of irrigation',
       'A dated change in inherited seed traits',
     ],
     answer: 2,
+    hints: {
+      '0': 'Storage is compatible with gathering wild plants. Look for a change that persists in the next generation.',
+      '1': 'Water control tells us about cultivation. What would tell us how the crop itself changed?',
+    },
     reason:
       'A changing population of plants can show selection across generations. Gathering and storage by themselves do not demonstrate that change.',
     sources: [
@@ -208,11 +228,15 @@ export const studies: Study[] = [
     question:
       'Which conclusion has the strongest support from a deliberately repeated incision pattern alone?',
     options: [
-      'A decimal system had been invented',
-      'The maker recorded seven successful hunts',
+      'The marks constitute a counting system',
+      'Several makers shared a writing system',
       'Someone arranged marks in a regular way',
     ],
     answer: 2,
+    hints: {
+      '0': 'Groups of lines may invite counting. What evidence identifies a unit or a rule for reading them?',
+      '1': 'To infer a shared convention you would need comparable marks and contexts beyond this example.',
+    },
     reason:
       'Physical organisation is visible. The unit, purpose and reading convention are further inferences.',
     sources: [
@@ -244,13 +268,17 @@ export const studies: Study[] = [
       'Draw four houses in a square. Allow movement across each shared side but no diagonals. Remove one crossing. Can everyone still reach every roof? Which assumption is most fragile?',
     sample:
       'The four roofs form a cycle. Removing one link leaves a chain, still connected. A height difference or a household refusing passage could break another link and isolate a home.',
-    question: 'Why keep occupation levels separate when mapping the settlement?',
+    question: 'Why separate occupation levels when mapping routes between houses at Çatalhöyük?',
     options: [
-      'To guarantee that roofs were public',
-      'To classify all houses as identical',
+      'To assign each roof to a single family',
+      'To measure the height of each doorway',
       'To avoid connecting buildings that existed at different times',
     ],
     answer: 2,
+    hints: {
+      '0': 'A construction phase cannot tell us who was allowed to use a roof. Think about which neighbours could have met.',
+      '1': 'A doorway needs vertical measurements. What error could appear if successive plans were put on one map?',
+    },
     reason:
       'A useful spatial model needs a time boundary. Successive construction phases can occupy the same coordinates.',
     sources: [
@@ -286,9 +314,13 @@ export const studies: Study[] = [
     options: [
       'A well-documented surplus in a region of dispersed villages',
       'A city with several full storehouses',
-      'A granary built before a workshop',
+      'A city with no evidence of surplus',
     ],
     answer: 0,
+    hints: {
+      '1': 'That example fits the claim. What observation would contradict its prediction?',
+      '2': 'This tests whether a city needs a surplus. The question asks what inevitably follows when a surplus exists.',
+    },
     reason:
       'The claim says every sufficient surplus leads to a city. A case with the proposed cause and no predicted result tests that claim.',
     sources: [

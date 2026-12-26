@@ -19,13 +19,17 @@ export const studies: Study[] = [
       'Sketch three flows linking a field, a storehouse and a workshop. Mark where a physical measure helps and where a witness would still be useful.',
     sample:
       'Grain travels to the store, rations travel to the workshop and repaired tools return to the field. A bowl can standardise portions. A witness might confirm delivery or challenge a disputed count.',
-    question: 'What follows most securely from thousands of similar bowls?',
+    question: 'What follows most securely from finding thousands of similar bowls at Uruk?',
     options: [
-      'Everyone received an equal ration',
-      'Each bowl belonged to the same temple',
+      'Workers received the same amount of food',
+      'A single workshop supplied the city',
       'Production repeatedly followed a similar form',
     ],
     answer: 2,
+    hints: {
+      '0': 'Equal containers could hold different quantities, and one person could receive several. Start with what can be measured.',
+      '1': 'Different workshops can follow the same pattern. What could you say without identifying the producer?',
+    },
     reason:
       'Repeated forms support a production pattern. The recipients and uses need independent evidence.',
     sources: [
@@ -57,13 +61,17 @@ export const studies: Study[] = [
       'Design a record for a damaged grain entry. List at least four fields and explain how you would enter an unreadable quantity.',
     sample:
       'Keep an image reference, commodity, original sign, proposed quantity, unit and confidence. Mark the quantity unknown with a reason. A zero would claim the store received nothing.',
-    question: 'Why is zero a poor replacement for a damaged number?',
+    question: 'Why is zero a poor replacement for an unreadable quantity on a tablet?',
     options: [
-      'Early scribes recorded only names',
+      'Zero would be left out of a total',
       'Zero asserts a quantity the reader cannot establish',
-      'A damaged sign always means one unit',
+      'A missing sign stands for the previous amount',
     ],
     answer: 1,
+    hints: {
+      '0': 'Omitting a missing amount can also give a misleading total. Ask what someone reading a zero would believe.',
+      '2': 'Repetition is possible, but what evidence establishes the scribe’s intended quantity in that gap?',
+    },
     reason:
       'An unknown value and a measured absence answer different questions. Keep the distinction through later calculations.',
     sources: [
@@ -95,13 +103,17 @@ export const studies: Study[] = [
       'A gauge suggests a normal flood. One village reports a broken bank. Choose two independent checks before deciding how much grain to request.',
     sample:
       'Check the area actually inundated and compare a sample harvest with earlier local records. A second reading at the same gauge may improve precision without detecting a broken bank.',
-    question: 'What makes a single flood reading insufficient for a local harvest estimate?',
+    question: 'Why is one Nile flood reading insufficient for a local harvest estimate?',
     options: [
-      'Every high flood guarantees a poor crop',
+      'The peak reading sets a fixed yield for the region',
       'Water can reach different fields unevenly',
-      'A reliable gauge measures all harvests directly',
+      'A second copy of the reading is needed',
     ],
     answer: 1,
+    hints: {
+      '0': 'That is an assumption about distribution. Imagine one field behind a blocked channel.',
+      '2': 'Two copies can check transcription. Both would still describe conditions at a single location.',
+    },
     reason:
       'A regional measurement must be connected to conditions at the field, including the state of local infrastructure.',
     sources: [
@@ -133,13 +145,17 @@ export const studies: Study[] = [
       'Suppose quarry crews prepare 90 blocks per day, boats deliver 60 and setters place 75. Estimate steady output after buffers fill. Which change would help first?',
     sample:
       'The chain delivers at most 60 per day. Increasing boat capacity to 80 would raise the limit to 75 at the setting stage. These teaching numbers describe no measured ancient schedule.',
-    question: 'Which evidence would most directly illuminate how crews were provisioned?',
+    question: 'Which evidence would best show how building crews at Giza were provisioned?',
     options: [
       'Food remains and accounts in a workers’ settlement',
-      'The height of the finished monument',
-      'The direction of its northern face',
+      'Tool wear in the nearest quarry',
+      'An estimate of total labour hours',
     ],
     answer: 0,
+    hints: {
+      '1': 'Worn tools can indicate work and maintenance. Which traces would tell you what reached the crews at meals?',
+      '2': 'Hours can indicate possible demand. What records or remains show the supplies that were actually provided?',
+    },
     reason:
       'Food debris and ration records bear on provision. Geometry answers a different set of questions.',
     sources: [
@@ -173,11 +189,15 @@ export const studies: Study[] = [
       'With flow from houses one to three, the first two risk backflow. The third joins downstream. This assumes no bypass and enough continued inflow to fill the blocked section.',
     question: 'What is a sound inference from aligned household and street drains?',
     options: [
-      'One named king designed the entire city',
+      'The city had one central building authority',
       'Builders coordinated water paths across properties',
-      'Every household had identical access to water',
+      'Households had equal access to clean water',
     ],
     answer: 1,
+    hints: {
+      '0': 'Neighbours could also agree on levels and connections. Which conclusion holds under either system?',
+      '2': 'Drainage removes water. A common outlet tells you little about the quality or distribution of the supply.',
+    },
     reason:
       'The joined channels preserve physical evidence of coordination. Their form does not identify the political arrangement.',
     sources: [
@@ -209,9 +229,13 @@ export const studies: Study[] = [
       'Treat 2,15 as two whole places in base sixty. Then treat the second group as a fraction. Convert both to decimal and compare their ratio.',
     sample:
       'Two sixties plus fifteen gives 135. Two plus fifteen sixtieths gives 2.25. Their ratio is 60. A single shift of the boundary changes the scale by one base.',
-    question: 'If the last group in 3,30 is fractional, what is the value?',
+    question: 'In base sixty, what does 3,30 mean if the last group is fractional?',
     options: ['3.5', '3.3', '210'],
     answer: 0,
+    hints: {
+      '1': 'A decimal point would put the first fractional digit in tenths. What is the base here?',
+      '2': 'You have treated the first group as sixties and the last as units. Move the place boundary left.',
+    },
     reason: 'Thirty is half of sixty. The value 210 would put both groups on the whole-number side.',
     sources: [
       {
@@ -242,13 +266,17 @@ export const studies: Study[] = [
       'Draw a builder-liability rule with three inputs. Name one input a court would have to investigate and a document that could help.',
     sample:
       'Use responsibility for construction, kind of damage and identity of the injured person. A contract could help establish who built the house, while witnesses might contest why it failed.',
-    question: 'What kind of claim can the monument support directly?',
+    question: 'Which claim does Hammurabi’s monument support most directly?',
     options: [
       'How a ruler publicly represented justice',
-      'The actual annual rate of building failures',
-      'That every local court reached the same verdict',
+      'How often buildings collapsed in a year',
+      'How a local court settled a specific dispute',
     ],
     answer: 0,
+    hints: {
+      '1': 'A rule can anticipate a rare event. What kind of record would give you a count of incidents?',
+      '2': 'A ruling in a case would help here. The inscription sets out what ought to happen.',
+    },
     reason:
       'A prescriptive monument records an ideal and categories of judgment. Counts and consistent enforcement need other records.',
     sources: [
@@ -280,13 +308,18 @@ export const studies: Study[] = [
       'Of 100 fictional predictions, 30 have recorded outcomes and 24 of those agree. Give the observed agreement and extreme bounds for the complete set.',
     sample:
       'The verified subset agrees in 24 of 30 cases, or 80%. If all missing outcomes disagree the total is 24%. If all agree it reaches 94%. Neither extreme is an estimate of actual Shang practice.',
-    question: 'What prevents treating 80% as the accuracy of the entire set?',
+    question:
+      'Only 30 of 100 predictions have known outcomes. Of those, 80% agree. Why might that rate mislead us?',
     options: [
       'Recording an outcome might depend on the result',
-      'Thirty cases can never be divided by a hundred',
-      'An inscription guarantees verification',
+      'Unrecorded outcomes count as unsuccessful',
+      'Agreement should use 24 divided by 100',
     ],
     answer: 0,
+    hints: {
+      '1': 'That gives a lower bound. A missing entry could conceal either a success or a failure.',
+      '2': 'This counts only confirmed successes in the full set. Why could the actual number of successes be higher?',
+    },
     reason:
       'Selective follow-up can bias a measured rate even when every recorded case is read correctly.',
     sources: [

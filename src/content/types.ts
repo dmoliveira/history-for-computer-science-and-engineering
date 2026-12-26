@@ -15,6 +15,7 @@ export interface Study {
   question: string
   options: string[]
   answer: number
+  hints: Partial<Record<number, string>>
   reason: string
   sources: Reading[]
 }

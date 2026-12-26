@@ -19,13 +19,18 @@ export const studies: Study[] = [
       'Send three dots as one letter and then as three single-dot letters. Count the time units from first onset to final release in each version, excluding a final gap.',
     sample:
       'One S takes three dots plus two single-unit gaps, or five units. Three E letters take three dots plus two three-unit gaps, or nine units. The same number of onsets carries different information.',
-    question: 'What distinguishes S from three consecutive E letters in this demonstration?',
+    question:
+      'In international Morse, what distinguishes S from three consecutive E letters at the same speed?',
     options: [
       'The duration of the intervening gaps',
-      'The colour of the wire',
+      'The duration of each individual dot',
       'The number of dots transmitted',
     ],
     answer: 0,
+    hints: {
+      '1': 'Both messages can use the same dot length at the same speed. Listen to the silences.',
+      '2': 'Count the pulses in each message. With equal counts, what lets you recognise separate letters?',
+    },
     reason: 'Both use three dots. The receiver needs the relative timing to locate letter boundaries.',
     sources: [
       {
@@ -56,13 +61,17 @@ export const studies: Study[] = [
       'Compare a recruitment poster with a wage ledger. Identify one question each could answer and one question requiring a third source.',
     sample:
       'The poster shows the kind of worker officials hoped to recruit. A ledger can reveal pay differences among recorded roles. Letters or testimony would help explain how families managed longer shifts.',
-    question: 'Why compare employment before, during and after the war?',
+    question: 'Why compare employment before, during and after the First World War?',
     options: [
-      'To guarantee all jobs paid equally',
-      'To infer every worker’s beliefs from output',
+      'To calculate the difference between workers’ wages',
+      'To identify each worker’s reasons for taking a job',
       'To distinguish temporary substitution from persistent change',
     ],
     answer: 2,
+    hints: {
+      '0': 'Headcounts tell us how many people held a job. A pay comparison would need a different field.',
+      '1': 'A series can show when participation changed. What evidence would tell you why a particular person joined?',
+    },
     reason:
       'The middle observation captures a crisis. The earlier and later observations reveal how unusual and durable the change was.',
     sources: [
@@ -96,11 +105,15 @@ export const studies: Study[] = [
       'The simple estimates are 200 and 1,000 listeners. Sample households and public listening venues at different times. Check whether the same listeners appear in several counts.',
     question: 'Why might a radio licence count understate the audience?',
     options: [
-      'Every licence described exactly one broadcast',
-      'Receivers determined the content of every programme',
+      'Some licensed receivers might sit unused',
+      'A household might license two separate sets',
       'Multiple people could listen to one receiver',
     ],
     answer: 2,
+    hints: {
+      '0': 'Unused sets would make device counts overstate listening. Which situation puts more listeners than devices in a room?',
+      '1': 'Extra sets per household could inflate the count. Think about a family or a crowd listening together.',
+    },
     reason:
       'A receiver is a device. Audiences are groups of people whose listening habits need separate evidence.',
     sources: [
@@ -134,11 +147,15 @@ export const studies: Study[] = [
       'A witness talks to a reporter, an editor selects the story and a reader shares it locally. A village account or a participant’s letter can reveal priorities that the headline omitted.',
     question: 'Why was salt an effective focus for civil disobedience?',
     options: [
-      'Only professional politicians ever used it',
-      'The march immediately ended colonial government',
+      'It concerned a luxury imported for a small elite',
+      'The authorities had already lifted restrictions on salt',
       'It connected everyday experience to a visible colonial rule',
     ],
     answer: 2,
+    hints: {
+      '0': 'Think about who used salt in ordinary meals. What made a dispute over this product widely recognisable?',
+      '1': 'Which act made the protest a breach of a rule? The challenge depended on a restriction still in force.',
+    },
     reason:
       'An ordinary necessity made an abstract claim to authority easier to recognise and challenge.',
     sources: [
@@ -170,13 +187,17 @@ export const studies: Study[] = [
       'Read the museum account. Draft a two-sentence archive label that identifies the creators of a deportation record, names the coercion and states what the record leaves out.',
     sample:
       'Nazi authorities documented a forced deportation of Jewish residents using bureaucratic categories. The list may preserve names and dates but cannot convey the experiences of the families separated or murdered.',
-    question: 'Why pair a perpetrator’s record with testimony?',
+    question: 'Why read a Nazi deportation record alongside a survivor’s testimony?',
     options: [
-      'To assume that official wording is neutral',
+      'To use the official language as a neutral account',
       'To expose euphemisms and recover experiences the file excludes',
-      'To replace the identity of a witness with a row number',
+      'To treat one personal account as typical of every family',
     ],
     answer: 1,
+    hints: {
+      '0': 'The perpetrators chose the terms in their files. Consider what those terms could conceal from later readers.',
+      '2': 'A person’s testimony has its own context. Ask what that account reveals about what the administration chose to record.',
+    },
     reason:
       'The sources were created under different conditions and for different purposes. Reading both can expose concealment and restore human context.',
     sources: [
@@ -208,13 +229,17 @@ export const studies: Study[] = [
       'A card permits exactly one occupation. A respondent farms seasonally and sews for wages. Propose a revision that keeps both the source response and a usable count.',
     sample:
       'Keep the reported wording and allow linked occupation entries with a season or period. Count distinct people separately from roles. State the rule when publishing a total.',
-    question: 'Which error could persist even if the reader never miscounts a hole?',
+    question: 'Which census error can persist even if a machine reads every punched hole correctly?',
     options: [
       'A form forces multiple roles into one category',
-      'Every electrical contact fails',
-      'The counter advances twice for one read',
+      'The machine registers a hole in the next column',
+      'Two holes are counted as a single mark',
     ],
     answer: 0,
+    hints: {
+      '1': 'That would be a reading error. Imagine a card read precisely as punched. What might already be missing?',
+      '2': 'This changes a count during reading. Which decision shaped the information before a card even reached the machine?',
+    },
     reason: 'Mechanical accuracy cannot repair information lost in the design of the form.',
     sources: [
       {
@@ -245,13 +270,17 @@ export const studies: Study[] = [
       'Of 1,000 eligible people, 600 register and 480 vote. Calculate turnout among registered and eligible people. What would help explain the gap?',
     sample:
       'The rates are 80% and 48%. Registration records, local rules, testimony and reports of attempted enrolment could clarify why 400 people never entered the registered group.',
-    question: 'Which source most directly addresses practical access after ratification?',
+    question: 'Which source best tests access to voting after the US Nineteenth Amendment was ratified?',
     options: [
       'Accounts of attempted registration alongside local records',
-      'Only the final text of the amendment',
-      'A national map without voting data',
+      'The final wording of the constitutional amendment',
+      'The list of states voting for ratification',
     ],
     answer: 0,
+    hints: {
+      '1': 'A text identifies a formal right. Which source records the experience of trying to use it?',
+      '2': 'A ratification map records political support. Where would you look for a barrier at a registration office?',
+    },
     reason:
       'Law establishes a formal standard. Local records and testimony can show what happened when people tried to exercise it.',
     sources: [
@@ -283,13 +312,18 @@ export const studies: Study[] = [
       'Compare two exposures in the Library of Congress guide. Describe a visible difference, an effect on interpretation and a claim you would withhold.',
     sample:
       'A wider view shows more of the setting. A tighter crop concentrates attention on faces and gesture. Neither framing lets me infer the subject’s exact thoughts or agreement with a later caption.',
-    question: 'What is the main value of viewing several exposures from the sitting?',
+    question:
+      'What is the main value of comparing several exposures from Lange’s sitting with Thompson?',
     options: [
       'They reveal framing choices behind the familiar image',
-      'They establish the weekly income of every migrant worker',
-      'They eliminate all need for captions or testimony',
+      'They reveal the family’s exact weekly earnings',
+      'They settle which later caption the family approved',
     ],
     answer: 0,
+    hints: {
+      '1': 'Several views can show more belongings. Which question would require a wage record or household account?',
+      '2': 'A change in framing can be seen. The family’s view of a published caption requires another kind of evidence.',
+    },
     reason:
       'Differences within the sequence let us study selection. Other questions still need independent records.',
     sources: [

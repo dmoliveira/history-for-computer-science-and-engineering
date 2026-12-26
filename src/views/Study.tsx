@@ -79,7 +79,14 @@ export function Checkpoint({
       <div role="status">
         {answer !== null && (
           <div className={'feedback ' + (correct ? 'right' : 'wrong')}>
-            <strong>{correct ? 'Correct.' : 'Try a different explanation.'}</strong> {l.reason}
+            <strong>{correct ? 'Correct.' : 'Try a different explanation.'}</strong>{' '}
+            {correct ? l.reason : l.hints[answer]}
+            {!correct && (
+              <details>
+                <summary>Show the reasoning</summary>
+                <p>{l.reason}</p>
+              </details>
+            )}
             {correct && entry && (
               <p>
                 Next review ·{' '}

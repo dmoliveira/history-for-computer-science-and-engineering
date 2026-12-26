@@ -19,13 +19,18 @@ export const studies: Study[] = [
       'Model four legs of two hours each with three ten-minute handovers. Compare a rider who needs two hours of rest halfway. List one cost the faster model hides.',
     sample:
       'The relay takes eight and a half hours. The lone rider takes ten. The savings require spare horses and workers waiting at stations, even when no dispatch arrives.',
-    question: 'Why can a courier report exaggerate the speed available to ordinary travellers?',
+    question:
+      'Why might the speed of a royal courier exaggerate the pace of an ordinary traveller on the same road?',
     options: [
       'Court access to supplies was unevenly shared',
-      'Stations made all traffic travel together',
-      'The length of the road changed with the cargo',
+      'A station gave each visitor a fresh mount',
+      'Couriers crossed fewer provinces on the same road',
     ],
     answer: 0,
+    hints: {
+      '1': 'If every traveller had the same relay service, why would a courier have a special advantage?',
+      '2': 'Hold the route constant. What could an official traveller obtain at a stop that another traveller might lack?',
+    },
     reason:
       'Access to a particular service matters alongside physical distance. An exceptional traveller is a poor sample of ordinary users.',
     sources: [
@@ -57,13 +62,18 @@ export const studies: Study[] = [
       'In an imagined town of 1,000 adults, 250 may vote. Of 150 attending, 90 support a motion. Report three percentages and explain what each measures.',
     sample:
       'Support is 60% of attendees, 36% of eligible adults and 9% of all adults. We know nothing from that count about the preferences of the 850 who did not vote.',
-    question: 'Which denominator answers whether most participants voted yes?',
+    question:
+      'Which denominator tells us whether a majority of votes cast in the Assembly were in favour?',
     options: [
-      'All adults in the settlement',
+      'All eligible citizens, including absentees',
       'All attendees who voted',
-      'All households recorded on a tax roll',
+      'All adult residents of the city',
     ],
     answer: 1,
+    hints: {
+      '0': 'That would measure support among eligible citizens. Which people actually cast a vote?',
+      '2': 'This larger group matters when discussing exclusion. How does it differ from the group whose decision is recorded?',
+    },
     reason:
       'The denominator must match the question. A different denominator can illuminate exclusion without changing the recorded result.',
     sources: [
@@ -95,13 +105,17 @@ export const studies: Study[] = [
       'Design a field survey to test whether a proclamation could reach travellers. Pick two observations about location and one about language.',
     sample:
       'Record distance to a route and visibility from it. Compare the script with other local writing. Even a prominent, legible message gives no direct count of those who agreed.',
-    question: 'Which evidence would most strengthen a claim about reception of an edict?',
+    question: 'Which evidence would best show how people received one of Ashoka’s edicts?',
     options: [
-      'A second copy ordered by the same court',
+      'Another copy commissioned by the court',
       'A local letter describing how people responded',
-      'A measurement of the pillar’s height',
+      'A survey of the traffic past a pillar',
     ],
     answer: 1,
+    hints: {
+      '0': 'A new copy traces the reach of an order. Does it record what anyone made of it?',
+      '2': 'Traffic estimates how many might encounter the message. Look for evidence of interpretation or action.',
+    },
     reason:
       'A response records a reader’s action or view. More official copies strengthen evidence of distribution.',
     sources: [
@@ -133,13 +147,17 @@ export const studies: Study[] = [
       'A new unit equals 1.05 old units. A ledger says 200 units with no date. Give both possible quantities in old units and design a safer record.',
     sample:
       'The entry could mean 200 or 210 old units. Keep the original quantity, unit version, place, date and conversion used. Mark the version unknown until evidence resolves it.',
-    question: 'What would best establish that a measurement reform reached distant markets?',
+    question: 'What would best establish that Qin measurement reforms reached distant markets?',
     options: [
       'Compare dated market weights across provinces',
-      'Read the text of the decree twice',
-      'Count coins in the capital alone',
+      'Read the imperial order specifying the new units',
+      'Examine the standards stored in the capital',
     ],
     answer: 0,
+    hints: {
+      '1': 'An order tells you the official goal. How could you test compliance outside the court?',
+      '2': 'Central standards give you a reference value. Where must you look to see how far it travelled?',
+    },
     reason:
       'Distributed artefacts can show the degree of adoption. A decree alone records an intention.',
     sources: [
@@ -171,13 +189,17 @@ export const studies: Study[] = [
       'Estimate the fall per kilometre from 12 metres over 50 kilometres. If a 200-metre reach used that average, how much height would it lose? Explain one reason to survey it separately.',
     sample:
       'The mean is 0.24 metres per kilometre. A fifth of a kilometre would lose 0.048 metres, or 4.8 centimetres. A bend, local gradient or obstruction could make that estimate misleading.',
-    question: 'What was the engineering purpose of the high arcade?',
+    question: 'What was the engineering purpose of the high arcade at the Pont du Gard?',
     options: [
-      'Accelerate water by dropping it into the river',
-      'Lift water back to the spring with each arch',
+      'Build water pressure by dropping to the riverbed',
+      'Store a reserve of water above the river',
       'Preserve the channel’s elevation across a valley',
     ],
     answer: 2,
+    hints: {
+      '0': 'Look at where the water travelled on the bridge. Would a deep dip require an open channel or a closed pipe?',
+      '1': 'A reservoir needs capacity and a way to hold back the flow. Trace the long, narrow channel across the structure.',
+    },
     reason:
       'The bridge supports a gently descending channel. The river below is a geographical obstacle along this route.',
     sources: [
@@ -211,11 +233,15 @@ export const studies: Study[] = [
       'The donor and architect are named. Quarrying, carriage and construction required other workers. Roman building drew on several labour arrangements, but this inscription does not establish the status of these crews.',
     question: 'Which statement is safest about an unnamed worker in a Roman workshop?',
     options: [
-      'Skilled work proves the person was free',
+      'A skilled artisan was legally free',
       'Occupation alone cannot determine legal status',
-      'All urban workers were enslaved',
+      'Working for a workshop owner meant enslavement',
     ],
     answer: 1,
+    hints: {
+      '0': 'Training and ownership could coexist. What record might name both a craft and a legal relationship?',
+      '2': 'A person working for someone else might also have been hired. What evidence distinguishes the arrangements?',
+    },
     reason:
       'Enslaved and free people performed overlapping kinds of work. A claim about an individual needs more specific evidence.',
     sources: [
@@ -249,11 +275,15 @@ export const studies: Study[] = [
       'Two times 360 plus three times 20 plus four gives 784. Treating a tun as 400 days produces 864, an error of 80 days.',
     question: 'Why does one tun differ from a group of 400 days?',
     options: [
-      'Each winal has eighteen days and there are eighteen of them',
-      'It represents one complete 365-day cycle',
+      'It groups twenty winals of eighteen days',
+      'It counts one full 365-day calendar cycle',
       'It groups eighteen periods of twenty days',
     ],
     answer: 2,
+    hints: {
+      '0': 'That product is 360, but the unit boundaries matter. How many days are in one winal?',
+      '1': 'The Long Count and the calendar cycle served different purposes. Rebuild a tun from winals.',
+    },
     reason:
       'The multiplier from winal to tun is eighteen. The Long Count unit should also be distinguished from the 365-day calendar.',
     sources: [
@@ -285,13 +315,18 @@ export const studies: Study[] = [
       'Two ports yield 40 and 10 coins. Excavators sampled 200 and 20 square metres respectively. Calculate densities. Give one reason the higher density need not mean greater trade.',
     sample:
       'The densities are 0.2 and 0.5 per square metre. The smaller trench could intersect a single hoard or a different occupation period, so it may overrepresent routine circulation.',
-    question: 'What can a change in the symbols issued by a ruler establish most directly?',
+    question:
+      'What does a change in the symbols on coins issued by an Aksumite ruler show most directly?',
     options: [
       'A change in official public imagery',
-      'Every subject converted on the same date',
-      'Each coin travelled directly from the mint to its findspot',
+      'When most inhabitants adopted a new faith',
+      'How far merchants could travel in a season',
     ],
     answer: 0,
+    hints: {
+      '1': 'A ruler can decide on a design without surveying subjects. Which people controlled the image?',
+      '2': 'A coin could pass through many hands over a long period. Which event can its design document directly?',
+    },
     reason:
       'The issuing authority controlled the design. Its survival says much less about private belief or the route the coin took.',
     sources: [

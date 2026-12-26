@@ -22,10 +22,14 @@ export const studies: Study[] = [
     question: 'What does the 1377 Jikji demonstrate?',
     options: [
       'Metal movable type was in use in Korea before Gutenberg’s European work',
-      'European workshops invented all forms of printing',
-      'Block printing ended everywhere in 1377',
+      'European printers learned the technique directly from Korean workshops',
+      'Metal type had displaced woodblocks throughout East Asia',
     ],
     answer: 0,
+    hints: {
+      '1': 'An earlier date establishes sequence. What evidence would show contact and transfer between the workshops?',
+      '2': 'One surviving volume can establish the use of a technique. What would you need to estimate its share of production?',
+    },
     reason:
       'The dated surviving volume establishes use in a particular time and place. It cannot establish a single route of invention.',
     sources: [
@@ -60,10 +64,14 @@ export const studies: Study[] = [
     question: 'Why did capturing Melaka fail to give one power complete control of exchange?',
     options: [
       'Merchants and neighbouring rulers could develop alternative routes',
-      'All ships had a fixed legal obligation to stop there',
-      'The strait had no connection to Asian markets',
+      'The strait carried mostly local fishing traffic',
+      'Control of a port depended on owning the goods in transit',
     ],
     answer: 0,
+    hints: {
+      '1': 'The port’s role in long-distance trade attracted the conquerors. How could traders respond to unwelcome terms?',
+      '2': 'A port could tax or regulate other people’s goods. Consider a merchant deciding where to sail.',
+    },
     reason:
       'Control of infrastructure creates leverage. The choices available to its users determine how far that leverage extends.',
     sources: [
@@ -95,13 +103,17 @@ export const studies: Study[] = [
       'Classify the causes of the siege outcome under environment, alliances and infrastructure. Write one sentence connecting two of them without treating victory as inevitable.',
     sample:
       'The lake constrained movement and the causeways concentrated traffic. Allied forces enabled a sustained challenge to those routes. Geography shaped what was possible, while political choices determined who could exploit it.',
-    question: 'What most undermines a weapons-only account of the conquest?',
+    question: 'What most undermines a weapons-only account of the conquest of Tenochtitlan?',
     options: [
       'The scale and political aims of Indigenous alliances',
-      'The existence of European weapons',
-      'The date of a later European painting',
+      'An inventory of European siege equipment',
+      'A comparison of the range of opposing weapons',
     ],
     answer: 0,
+    hints: {
+      '1': 'Equipment helps test what weapons could do. What would account for decisions about how and where to use them?',
+      '2': 'This refines the weapons comparison. Which observation introduces a distinct political explanation for the outcome?',
+    },
     reason:
       'Many local actors made consequential decisions. A weapons comparison alone cannot explain who joined the siege or how it was sustained.',
     sources: [
@@ -135,11 +147,15 @@ export const studies: Study[] = [
       'The origin needs generations of Indigenous seed selection. Farmers elsewhere had to match varieties to rainfall and season. A shipping record can show transport, while a local farming account gives stronger evidence of cultivation.',
     question: 'Which trace most directly supports lasting adoption of a crop?',
     options: [
-      'Its appearance on one outbound cargo list',
+      'The crop appears on a departing ship’s manifest',
       'Repeated local evidence of planting and harvesting',
-      'A traveller’s prediction that it would sell',
+      'A visitor predicts high demand at the destination',
     ],
     answer: 1,
+    hints: {
+      '0': 'A list of cargo shows that someone planned to move a crop. Did it take root at the destination?',
+      '2': 'A prediction records expectations. What would show that the practice continued over several seasons?',
+    },
     reason: 'Repeated cultivation shows a change in practice. Shipment by itself demonstrates movement.',
     sources: [
       {
@@ -170,13 +186,17 @@ export const studies: Study[] = [
       'Compare the scope of a voyage record and a first-person account. Write one question each can answer better, and one ethical rule for joining them.',
     sample:
       'A voyage record can help reconstruct a route. A survivor’s account can describe separation and resistance. A shared port and year do not justify assigning an unnamed person to a particular ship.',
-    question: 'Why separate documented totals from historical estimates?',
+    question: 'Why separate documented counts from estimates of the transatlantic slave trade?',
     options: [
-      'Every voyage has a complete passenger list',
+      'Estimates count only people identified by name',
       'The surviving records omit voyages and fields',
-      'An estimate identifies each individual by name',
+      'A recorded total already includes missing voyages',
     ],
     answer: 1,
+    hints: {
+      '0': 'Requiring names would exclude many people from the total. What can an estimate do when names are missing?',
+      '2': 'An observed entry and an allowance for a gap have different origins. Where would information about a lost voyage enter a count?',
+    },
     reason:
       'Estimation can address gaps in scale. It cannot restore the identity or testimony of every person whose experience was omitted.',
     sources: [
@@ -208,13 +228,17 @@ export const studies: Study[] = [
       'Model three cords with values 21, 34 and 55. Give two explanations for the third cord. What additional feature would help distinguish them?',
     sample:
       'It might be a subtotal of the first two or an independent quantity that happens to match. Repeating the same arrangement across several groups, with corresponding colours or attachment patterns, would strengthen the subtotal reading.',
-    question: 'What can often be read more securely than the name of a commodity?',
+    question: 'What can often be read on a khipu more securely than the name of a commodity?',
     options: [
       'A numerical relationship among grouped knots',
-      'An exact sentence once spoken by a keeper',
-      'The intended destination of every cord',
+      'The words spoken when a cord was presented',
+      'The identity of the official who ordered the record',
     ],
     answer: 0,
+    hints: {
+      '1': 'An oral explanation could add context beyond physical features. Which pattern can you still inspect?',
+      '2': 'A name might depend on associated records. What can be tested by comparing knots on adjacent cords?',
+    },
     reason:
       'Physical position and knot conventions support numerical readings. A category label may require context now missing.',
     sources: [
@@ -248,11 +272,15 @@ export const studies: Study[] = [
       'Potosí and Mexican mining districts feed different routes into a trading network. A mint mark may locate where a coin was struck. Its metal may have been mixed or recycled before minting.',
     question: 'Why is a coin found in Manila insufficient to prove a direct voyage from Potosí?',
     options: [
-      'All silver was mined in the Philippines',
+      'The discovery site identifies the mint more reliably than the route',
       'Silver moved through several intermediaries and supply regions',
-      'A mint mark records each owner in sequence',
+      'A mint mark specifies the port where the coin was shipped',
     ],
     answer: 1,
+    hints: {
+      '0': 'A findspot records where the coin ended up. What identifies the mining region or mint?',
+      '2': 'A mark can identify where a coin was produced. Think about the stops it might make after leaving that place.',
+    },
     reason:
       'Location of discovery describes one point in a chain. A direct route requires evidence of the intermediate steps.',
     sources: [
@@ -288,13 +316,17 @@ export const studies: Study[] = [
       'Inspect a chart in the Library of Congress guide. Pick a dense and a sparse area. Propose a user task that explains the difference and evidence that would challenge your reading.',
     sample:
       'A coastal sequence of names helps a pilot identify landfalls. Sparse inland names suit that task. Instructions for inland administration or evidence that the chart was primarily a presentation gift would complicate the interpretation.',
-    question: 'What can an empty inland area establish by itself?',
+    question: 'What can a blank inland area on a coastal navigation chart establish by itself?',
     options: [
       'Few inland features were shown at that scale',
-      'No people lived inland',
-      'The chart maker had crossed every valley',
+      'The interior was sparsely settled',
+      'The mapmaker had no inland information',
     ],
     answer: 0,
+    hints: {
+      '1': 'A chart designed for sailing may omit a populous interior. Which observation holds regardless of settlement density?',
+      '2': 'A maker can possess information and still choose to leave it out. Separate that decision from what the chart actually shows.',
+    },
     reason:
       'An omission belongs first to the representation. Explaining the landscape requires more evidence.',
     sources: [

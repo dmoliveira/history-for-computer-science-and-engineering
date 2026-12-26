@@ -37,12 +37,18 @@ test('Every era contains five core and three advanced studies with exercises and
     assert.ok(l.sources.length >= 2)
     assert.equal(new Set(l.options).size, 3)
     assert.ok(l.options[l.answer])
+    assert.deepEqual(
+      Object.keys(l.hints).map(Number),
+      [0, 1, 2].filter((i) => i !== l.answer),
+    )
+    assert.ok(Object.values(l.hints).every((h) => h.length > 42))
     assert.ok(l.reason && l.sample && l.prompt && l.lens)
     for (const s of l.sources) {
       assert.equal(new URL(s.url).protocol, 'https:')
       assert.ok(s.name)
     }
   })
+  assert.equal(new Set(lessons.flatMap((l) => Object.values(l.hints))).size, 128)
   assert.ok(terms.every((t) => getLesson(t[2])))
   assert.ok(ordered.every((l, i) => !i || l.year >= ordered[i - 1].year))
 })

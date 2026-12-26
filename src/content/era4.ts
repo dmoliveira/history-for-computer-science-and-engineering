@@ -19,13 +19,17 @@ export const studies: Study[] = [
       'Give two meanings of the word “root” to a reader translating a mathematical text. Invent a test sentence that distinguishes them.',
     sample:
       'A root could be part of a plant or a value that solves a problem. In “the root multiplied by itself gives nine”, the operation makes a mathematical reading plausible. Context still matters for which values are allowed.',
-    question: 'Why might two translations of the same work differ?',
+    question: 'How might the process of translating a work into Arabic produce different versions?',
     options: [
-      'Every work had one fixed route into Arabic',
+      'Both translators used the same technical vocabulary',
       'Translators chose terms and sometimes added interpretations',
-      'Copying always erased the earlier argument',
+      'The two copies survive in different libraries',
     ],
     answer: 1,
+    hints: {
+      '0': 'Shared terminology would reduce one source of difference. Where can a translator exercise judgment?',
+      '2': 'Present location describes a manuscript’s later history. What could change meaning as a text was made?',
+    },
     reason:
       'Texts circulated through many hands. Compare wording, examples and commentary before treating a version as a transparent copy.',
     sources: [
@@ -60,10 +64,14 @@ export const studies: Study[] = [
     question: 'What extra field does a map need to model seasonal sailing opportunities?',
     options: [
       'A departure window for each direction',
-      'A single distance between ports',
-      'The modern population of each city',
+      'The distance along each sailing route',
+      'The average annual speed of the wind',
     ],
     answer: 0,
+    hints: {
+      '1': 'Distance stays the same when the wind changes. Which variable can represent a reversal?',
+      '2': 'An annual mean hides the months in which a ship can take advantage of wind from a given direction.',
+    },
     reason: 'Even the same pair of ports can offer very different travel times when the wind reverses.',
     sources: [
       {
@@ -94,13 +102,17 @@ export const studies: Study[] = [
       'Design a note accepted in two markets. List the promises needed at issue, exchange and withdrawal. Then close one market and reconsider its value.',
     sample:
       'Merchants need an identifiable issuer, agreed denomination and a place or obligation where the note is accepted. Closing a market increases travel costs and may reduce what a distant holder will offer.',
-    question: 'What explains why printing alone could not guarantee acceptance?',
+    question: 'Why could printing a paper note in Song China fail to secure its acceptance?',
     options: [
       'Recipients needed confidence that others would honour the claim',
-      'A paper note must weigh as much as the coin it replaces',
-      'Printing presses could never repeat a design',
+      'The paper had to equal the metal’s material value',
+      'Copying a design gave each note a different value',
     ],
     answer: 0,
+    hints: {
+      '1': 'Consider why someone might accept a claim with little intrinsic value. What would they expect to do with it?',
+      '2': 'Repeated printing can reproduce a denomination. What makes anyone willing to accept it in exchange?',
+    },
     reason:
       'Portability solves a transport problem. Acceptance depends on expectations, rules and practice.',
     sources: [
@@ -132,13 +144,17 @@ export const studies: Study[] = [
       'Sketch two mining areas feeding one market and two routes from there to a northern buyer. Which single closure breaks every path? Propose a more resilient layout.',
     sample:
       'The shared market is a bottleneck. A second market connected to one mine and a northern route preserves some exchange. It also requires guides, storage and political agreements of its own.',
-    question: 'What would a report of a lavish royal pilgrimage reveal most directly?',
+    question: 'What would an account of Mansa Musa’s lavish pilgrimage show most directly?',
     options: [
       'How a ruler projected wealth and religious commitment',
-      'The median wealth of families in Mali',
-      'Annual production at every goldfield',
+      'How much gold a typical household held',
+      'The annual output of the region’s goldfields',
     ],
     answer: 0,
+    hints: {
+      '1': 'A royal procession selects a highly unusual household. Which audience and purpose shaped the display?',
+      '2': 'Accumulated wealth may come from several years and places. What does its public display tell you more directly?',
+    },
     reason: 'Scale and audience matter. A ceremonial event was selected to be conspicuous.',
     sources: [
       {
@@ -169,13 +185,18 @@ export const studies: Study[] = [
       'Design a log with one column for observations and one for inferred direction. What would you do if clouds covered the stars and two waves appeared to disagree?',
     sample:
       'Record both swell directions, the last reliable heading and the time since it was observed. Seek a persistent swell and corroborating cues. Mark confidence lower until a star becomes visible again.',
-    question: 'What does a successful modern reconstruction establish by itself?',
+    question:
+      'What can a successful reconstruction of a Pacific voyaging canoe’s journey establish on its own?',
     options: [
-      'That every early navigator used this exact route',
-      'The departure year of the first canoe',
+      'Which route the first settlers actually chose',
+      'The earliest date on which a voyage occurred',
       'That the route is possible with the demonstrated skills',
     ],
     answer: 2,
+    hints: {
+      '0': 'Success on one track leaves other tracks open. What traces might discriminate among past voyages?',
+      '1': 'Modern crews show what can be done. Which evidence could place a past landing on a calendar?',
+    },
     reason:
       'A feasibility demonstration answers whether something can work. Attribution and chronology are separate claims.',
     sources: [
@@ -207,13 +228,18 @@ export const studies: Study[] = [
       'Draw a square with side x. Place strips of width five on two adjacent sides. Label the missing corner and use the drawing to explain the addition of 25.',
     sample:
       'The strips add 10x to the original area. The missing corner is five by five. Filling it makes a square with side x + 5 and area 64, so a positive length x is 3.',
-    question: 'What does the extra 25 represent in this construction?',
+    question:
+      'Two strips of width five extend adjacent sides of a square. What does the extra 25 represent?',
     options: [
-      'The length of the plot’s perimeter',
+      'The area of the original plot',
       'The area needed to complete the larger square',
-      'A correction for a negative area',
+      'The combined area of both strips',
     ],
     answer: 1,
+    hints: {
+      '0': 'The plot’s area is the square of the unknown side. Which part of the new diagram is five units by five?',
+      '2': 'Each strip has area five times the unknown side. Find the fixed area left between their ends.',
+    },
     reason:
       'The two equal strips leave a square corner. Its area is the square of half the coefficient of the side.',
     sources: [
@@ -245,13 +271,17 @@ export const studies: Study[] = [
       'Write three catalogue fields for an imported bead. Then specify an independent line of evidence about the stonework.',
     sample:
       'Record likely production area, find context and evidence for dating. Compare construction stages with local settlement and pottery sequences. A distant glass source cannot identify a mason.',
-    question: 'What does an imported bead in a secure layer show most directly?',
+    question: 'What does an imported bead in a secure layer at Great Zimbabwe show most directly?',
     options: [
-      'Its maker designed the enclosing wall',
-      'A single ship travelled directly to this inland site',
+      'Merchants from the bead’s place of origin visited the site',
+      'The wall builders learned masonry overseas',
       'An object from elsewhere reached the settlement',
     ],
     answer: 2,
+    hints: {
+      '0': 'A bead can change hands at several stops. Which journey is certain, the maker’s or the object’s?',
+      '1': 'A portable ornament and a building technique leave different traces. Which one was actually found?',
+    },
     reason:
       'The movement of goods is evidence for connections. It does not specify every intermediary or the origins of a building tradition.',
     sources: [
@@ -283,13 +313,17 @@ export const studies: Study[] = [
       'A list falls from 800 households to 480. A boundary change removed 80 previously counted households. Compute the raw decline and the decline relative to the revised starting area.',
     sample:
       'The raw drop is 320 of 800, or 40%. With 720 households as the comparable starting point the drop is 240 of 720, about 33%. Neither rate alone measures deaths.',
-    question: 'Which comparison would most improve the interpretation of a declining tax roll?',
+    question: 'Which comparison would best test whether deaths contributed to a shrinking tax roll?',
     options: [
-      'A later copy of the same roll',
-      'A total for a different century and larger region',
+      'Another copy of the same tax roll',
+      'A regional death count for the previous century',
       'Burial records for the same area and dates',
     ],
     answer: 2,
+    hints: {
+      '0': 'This would help catch a copying error. What evidence comes from an independent activity?',
+      '1': 'Place and date are both different. Which record would cover the population during the decline?',
+    },
     reason:
       'A separate source with matched time and geography can distinguish some competing explanations. Coverage still needs investigation.',
     sources: [
