@@ -431,7 +431,7 @@ export function Media() {
                 {ordinal(i + 1)} · {e.title} <ArrowUpRight size={16} />
               </h3>
             </a>
-            <AudioIntro id={e.id} />
+            <AudioIntro id={e.id} preview />
           </section>
         ))}
       </div>

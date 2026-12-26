@@ -245,13 +245,18 @@ export function Notes({
     </div>
   )
 }
-export function AudioIntro({ id }: { id: string }) {
+export function AudioIntro({ id, preview = false }: { id: string; preview?: boolean }) {
   return (
     <div className="audio-box">
       <span className="inline">
         <Headphones size={19} /> Listen to the introduction
       </span>
-      <audio controls preload="none" aria-label="Era introduction" src={'./media/' + id + '.mp3'} />
+      <audio
+        controls
+        preload={preview ? 'none' : 'metadata'}
+        aria-label={eras.find((e) => e.id === id)?.title + ' introduction'}
+        src={'./media/' + id + '.mp3'}
+      />
       <details>
         <summary>Transcript</summary>
         <p>{transcripts[id]}</p>
@@ -284,7 +289,7 @@ export function ReadAloud({ lesson }: { lesson: Lesson }) {
       return
     }
     const parts = [lesson.title, lesson.lead, ...lesson.story, lesson.lens, lesson.prompt].flatMap(
-      (text) => text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [text],
+      (text) => text.split(/(?<=[.!?])\s+/),
     )
     live.current = true
     set('playing')
