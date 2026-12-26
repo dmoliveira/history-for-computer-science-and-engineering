@@ -163,7 +163,7 @@ export const fieldwork: Record<string, Assignment> = {
     'Translation and commentary may require choices that change how a reader can use an idea. Identify one such choice without claiming that every later use came from one intermediary.',
   ],
   monsoon: [
-    'Read lines 7–9 in the English translation of T-S 12.320. Draw one arrow for goods and another for news of a loss. Add a wind direction from the regional reading. Which part of your diagram is an inference about the season?',
+    'Read lines 7–9 in the English translation of T-S 12.320. Draw one arrow for goods and another for news of a loss. Mark the seasonal wait described in the regional reading. Which part of your diagram is an inference about the season?',
     'steam',
     'Replan the same imaginary voyage for a sail route and an engine-driven route. Treat wind, fuel stops and delays as separate constraints. Draw a case where a faster crossing still gives a later arrival.',
     'A late departure, refuelling stop or missing berth can erase a speed advantage. Identify which constraint changes and which supporting infrastructure remains necessary.',

@@ -122,7 +122,7 @@ export const studies: Study[] = [
     lead: 'A family hears a concert in a sitting room while distant neighbours hear the same performance. Who decides what comes after it?',
     story: [
       'On 14 November 1922 the British Broadcasting Company began regular broadcasts from London’s 2LO transmitter. A group of radio manufacturers had founded the company. Interesting programmes gave customers a reason to buy receivers. In 1927 a Royal Charter made the BBC a public corporation. Technical reach and the rules governing a broadcaster could change independently.',
-      'The National Science and Media Museum reports 19,594 radio licences in Britain at the end of 1922 and more than five million ten years later. What increased? A licence count cannot tell us who listened to a particular programme. Families and neighbours could gather around a shared set. Reception varied. A receiver might sit unused.',
+      'The National Science and Media Museum reports 19,594 radio licences in Britain at the end of 1922 and 5,262,850 ten years later. What increased? A licence count cannot tell us who listened to a particular programme. Families and neighbours could gather around a shared set. Reception varied. A receiver might sit unused.',
       'Letters to a station reveal what some listeners chose to tell it. Comparing the letters with schedules and household surveys could help identify whose responses are missing.',
     ],
     lens: 'One-to-many distribution can scale rapidly while feedback remains scarce. The design of a return channel affects whose experience reaches the people making decisions.',
@@ -280,14 +280,14 @@ export const studies: Study[] = [
     lead: 'A clerk transfers a household’s answers to a punched card. At which stage did someone decide what could be counted?',
     story: [
       'The United States used Herman Hollerith’s electrical tabulating system for the 1890 census. Operators punched information into cards. In a reader, holes allowed electrical contacts to close circuits and advance counters. Sorting and retabulating made it easier to produce combinations of categories for a growing population.',
-      'Look one step earlier. The instructions to enumerators distinguish a dwelling from the families living inside it. For a dwelling with several families, the answer to inquiry B was entered on the first family’s schedule and omitted on the others. A blank could mean “recorded elsewhere”. Treating every blank as a mistake would damage the record.',
+      'Start with the form. Inquiry B asked for the number of families in a dwelling. For a house shared by several families, enumerators had to write the total on the first schedule and an X on the others. The X meant the question did not apply there. A blank would lose that distinction.',
       'Officials also defined categories for race that reflected the politics of their time. An electrical counter could repeat a classification consistently without establishing that it represented a person’s own description. Careful interpretation starts with the form and its instructions.',
     ],
     lens: 'Validation has several layers. A circuit can count a hole correctly even if the wrong position was punched. A correctly punched response can still be an inadequate description of someone’s circumstances.',
     prompt:
-      'Three families live in one dwelling. Under inquiry B, what should the three schedules contain? Design a check that distinguishes an expected blank from a missing response on the first schedule.',
+      'Three families live in one dwelling. What belongs in inquiry B on each schedule? Design a check that distinguishes an entry marked inapplicable from missing data.',
     sample:
-      'Record 3 on the first schedule and leave the next two entries blank. Group by dwelling and preserve family order. Flag a missing first value, a second stated total or a disagreement between the stated total and the number of family schedules.',
+      'The entries should be 3, X, X. Group by dwelling and preserve the order of the schedules. Compare the first total with the number of families. Flag a repeated total, an unexpected blank or an X in the first position.',
     question: 'Which census error can persist even if a machine reads every punched hole correctly?',
     options: [
       'A form forces multiple roles into one category',
@@ -313,7 +313,7 @@ export const studies: Study[] = [
         url: 'https://www.census.gov/programs-surveys/decennial-census/technical-documentation/questionnaires/1890/1890-instructions.html',
         kind: 'Document',
         supports: [2, 3],
-        note: 'Find B, the number of families in a dwelling, then C, the number of people. Compare the directions for the first and subsequent schedules. Inquiry 4 contains offensive historical terms. Who was instructed to assign a category?',
+        note: 'Compare the instructions for B and C. Which one explicitly specifies an X? Inquiry 4 contains offensive historical terms. Who was told to assign a category?',
       },
     ],
   },
