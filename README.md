@@ -46,7 +46,7 @@ Allow about an hour a week, including independent reading, experiments, drafting
 
 ## 🎬 Watch, listen and explore
 
-* [Audio and video](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/media) includes eight narrated era introductions and three short animated films, with transcripts and English film captions. Browser narration can read individual studies aloud where available.
+* [Audio and video](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/media) includes eight narrated era introductions and three short animated films, with transcripts and English film captions. Use **English captions** below a film or the player’s caption menu. Browser narration can read individual studies aloud where available.
 * [Inspect nine collection photographs](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive) through 24 guided details. Zoom into a [clay account](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/clay-accounts), trace the cords on an [Inka khipu](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/khipu) or compare [two exposures by Dorothea Lange](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/photograph). The [collection credits](docs/archive.md) distinguish the evidence from our interpretive paintings.
 * [Compare moments](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/timeline/aqueduct) on the rotating globe. Move by lesson, filter by era, or put two places side by side. The coastlines are modern and the dates and pins are reference points.
 * Open the [glossary](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/glossary) or press **/** or **⌘/Ctrl + K** to find a topic, place, experiment or project.
@@ -69,6 +69,10 @@ The reader and workbook have 73 A4 pages each. The picture sheets have a cover a
 Mark a lesson complete when you can explain it. Each of the 64 knowledge checks has two tailored hints. A missed choice gives you a clue before you retry or open the explanation. Missed items return immediately. Correct answers move through intervals of 1, 3, 7, 21, 60 and 120 days. Early practice never fast-forwards that schedule.
 
 **[My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library)** keeps bookmarks, weekly progress, completed labs, project tasks, responses and review dates in this browser. No course account or tracking service is required. Clearing browser data removes the record. Use **Export backup** before changing browsers or computers. **Import backup** validates the file and asks before replacing current data. **Download notes** saves a readable text copy. Backups contain plain text. Keep them private.
+
+**Protect a long-running notebook.** Export a copy at the end of each term and before clearing site data. People who share a browser profile share its notebook. Give each learner a separate profile on a classroom computer. Open two lessons side by side to compare them, but edit a given response in one tab at a time.
+
+If the course reports an unreadable record, choose **Download original data** to keep a copy. Use **Export backup** separately to save new work from the temporary session. Restore a known-good backup only after saving what you need. If storage is blocked, the page warns you and the imported record lasts for that session.
 
 ## 🤝 Learn in public
 
@@ -99,7 +103,7 @@ npm run preview
 
 To build the download links for a fork, set `EPOCH_PRINT_URL` to the HTTPS Pages root with a trailing slash when running `npm run pdf`.
 
-The site is built with TypeScript, React and Vite. SVG and Web Audio power the 2D experiments. D3 and TopoJSON draw the globe. Three.js loads on demand in the aqueduct lab. The [publication workflow](.github/workflows/pages.yml) checks pull requests and deploys the built site from `main`.
+The site is built with TypeScript, React and Vite. SVG and Web Audio power the 2D experiments. D3 and TopoJSON draw the globe. Three.js loads on demand in the aqueduct lab. The [publication workflow](.github/workflows/pages.yml) checks pull requests and tests Chromium, Firefox and WebKit before publishing from `main`. The local commands above use Chromium for a quicker first pass.
 
 * [Curriculum and sources](src/content) · [Experiments](src/labs) · [Progress model](src/progress.ts) · [Tests](tests)
 * [Teaching approach](docs/design.md) · [Media, code and credits](docs/credits.md) · [Illustration prompts](docs/illustrations.md)
