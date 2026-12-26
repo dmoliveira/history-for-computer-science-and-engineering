@@ -31,6 +31,7 @@ import {
   Heading,
   LessonRow,
 } from '../common.tsx'
+import { terms, weekHref } from '../content/schedule.ts'
 import { Film } from './Explore.tsx'
 
 export function Checkpoint({
@@ -114,6 +115,9 @@ export function Study({ l }: { l: Lesson }) {
   const next = lessons[l.number],
     prev = lessons[l.number - 2]
   const isEnd = l.index === 7
+  const inquiry = terms[l.era][l.index * 2]
+  const partner = terms[l.era][l.index * 2 + 1]
+  const which = p.lastWeek === partner.key || p.weeks.includes(inquiry.key) ? partner : inquiry
   useEffect(() => {
     update((s) => (s.last === l.id ? s : { ...s, last: l.id }))
   }, [l.id, update])
@@ -259,6 +263,13 @@ export function Study({ l }: { l: Lesson }) {
               ))}
             </nav>
           </div>
+          <a className="link field-link" href={weekHref(which)}>
+            <small>
+              Workbook · Weeks {inquiry.termWeek}–{partner.termWeek}
+            </small>
+            <strong>{which.phase === 'field' ? 'Investigate the source' : 'Compare two cases'}</strong>
+            <ArrowRight />
+          </a>
           <a className="link" href={'#/lab/' + e.id}>
             <FlaskConical size={17} />
             {e.lab}

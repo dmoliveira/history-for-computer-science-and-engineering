@@ -1239,3 +1239,106 @@ textarea {
     break-inside: avoid;
   }
 }
+.activity-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 15px;
+  margin: -7px 0 25px;
+}
+.activity-links a {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 15px;
+  background: var(--sheet);
+}
+.activity-links a:hover {
+  border-color: #ba9675;
+}
+.activity-links strong {
+  color: var(--accent);
+}
+.week-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px 24px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: #eee9dc;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 27px 0;
+}
+.week-banner h2 {
+  margin-top: 6px;
+}
+.week-banner .btn {
+  gap: 16px;
+}
+.week-banner a.link {
+  margin-top: 11px;
+}
+.term details .week-entry {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  align-items: baseline;
+  margin: 0;
+  border-bottom: 1px solid var(--edge);
+}
+.term details .week-entry:last-child {
+  border-bottom: 0;
+}
+.week-entry > span:first-child {
+  font-weight: 650;
+  color: var(--accent);
+}
+.week-entry span small {
+  display: block;
+  font-size: 13px;
+}
+.term details summary {
+  padding-bottom: 2px;
+}
+.side .field-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+  align-items: center;
+  padding: 17px 19px;
+  border-radius: 11px;
+  background: var(--warm);
+  color: var(--ink);
+  margin-left: 0;
+}
+.field-link small {
+  grid-column: 1/-1;
+  font-size: 12px;
+  font-weight: 730;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.field-link strong {
+  font: 540 23px/1.15 var(--serif);
+  letter-spacing: -0.025em;
+}
+.field-link svg {
+  width: 18px;
+  color: var(--accent);
+}
+@media (max-width: 750px) {
+  .activity-links {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .week-banner {
+    padding: 19px 18px;
+  }
+}

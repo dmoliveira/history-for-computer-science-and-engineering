@@ -11,6 +11,7 @@ import {
   PencilLine,
 } from 'lucide-react'
 import { eras, getLesson, inEra, art, ordinal, discussion } from '../content/index.ts'
+import { terms, phases, nextWeek, weekHref, weeks } from '../content/schedule.ts'
 import { toggle } from '../progress.ts'
 import { useStudent } from '../state.tsx'
 import { Breadcrumbs, Heading, LessonRow, Notes, Outside, eraPath } from '../common.tsx'
@@ -104,6 +105,7 @@ export const paths = [
 export function Plan() {
   const [path, setPath] = useState(-1)
   const { p } = useStudent()
+  const resume = nextWeek(p.weeks, p.lastWeek)
   return (
     <div className="shell plan">
       <Heading eyebrow="Study plan" title="Choose a route">
@@ -133,12 +135,29 @@ export function Plan() {
         </div>
       ) : (
         <>
+          <div className="week-banner">
+            <div>
+              <small>
+                Weekly workbook · {p.weeks.length} of {weeks.length} complete
+              </small>
+              <h2>{resume ? 'Week ' + resume.number + ' · ' + resume.title : 'Workbook complete'}</h2>
+              <a className="link" href="./workbook.html">
+                Print the weekly assignments <ArrowRight />
+              </a>
+            </div>
+            {resume && (
+              <a className="btn primary" href={weekHref(resume)}>
+                {p.lastWeek ? 'Resume workbook' : 'Start workbook'}
+                <ArrowRight />
+              </a>
+            )}
+          </div>
           <div className="route">
             <h2>Two eras per year</h2>
             <p>
               Allow 18 study weeks per era. Spend the first week of each pair reading a lesson and
-              investigating a linked source. The next week, try the exercise from memory, compare your
-              answer and revise it. Use the era lab to test a prediction. Spend weeks 17 and 18
+              investigating a linked source. The next week, recall the argument, compare it with a second
+              case and revise your answer. Use the era lab to test a prediction. Spend weeks 17 and 18
               developing and presenting the capstone.
             </p>
             <p>
@@ -175,13 +194,23 @@ export function Plan() {
                       </a>
                       <details>
                         <summary>See 18-week schedule</summary>
-                        {inEra(i).map((l, j) => (
-                          <a href={'#/lesson/' + l.id} key={l.id}>
-                            Weeks {j * 2 + 1}–{j * 2 + 2} · {l.title}{' '}
-                            {p.done.includes(l.id) && <Check size={15} />}
+                        {terms[i].map((w) => (
+                          <a className="week-entry" href={weekHref(w)} key={w.key}>
+                            <span>
+                              {p.weeks.includes(w.key) ? (
+                                <Check size={16} aria-label="Complete" />
+                              ) : (
+                                ordinal(w.termWeek)
+                              )}
+                            </span>
+                            <span>
+                              {w.title}
+                              <small>
+                                {phases[w.phase]} · Course week {w.number}
+                              </small>
+                            </span>
                           </a>
                         ))}
-                        <a href={'#/project/' + e.id}>Weeks 17–18 · {e.project}</a>
                       </details>
                       <a className="link" href={'#/lab/' + e.id}>
                         <FlaskConical />
@@ -216,6 +245,15 @@ export function Project({ i }: { i: number }) {
       <Heading eyebrow={'Era ' + ordinal(i + 1) + ' · Capstone'} title={e.project}>
         {e.brief}
       </Heading>
+      <div className="return-strip">
+        <span>Project workbook</span>
+        <a href={weekHref(terms[i][16])}>
+          Week 17 · Draft <ArrowRight size={15} />
+        </a>
+        <a href={weekHref(terms[i][17])}>
+          Week 18 · Revise <ArrowRight size={15} />
+        </a>
+      </div>
       <section className="steps">
         <h2>Project checklist</h2>
         {e.tasks.map((task, j) => {

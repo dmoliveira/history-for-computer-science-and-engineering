@@ -12,6 +12,7 @@ import {
   Upload,
 } from 'lucide-react'
 import { art, eras, getLesson, inEra, lessons, ordinal } from '../content/index.ts'
+import { weekFromKey, weekHref, phases, nextWeek, weeks } from '../content/schedule.ts'
 import { due, fresh, nextStudy, parseProgress } from '../progress.ts'
 import type { Progress } from '../progress.ts'
 import { useStudent } from '../state.tsx'
@@ -28,6 +29,9 @@ function download(content: string, name: string, type: string) {
 function noteInfo(key: string) {
   const study = getLesson(key)
   if (study) return { title: study.title, path: '#/lesson/' + key }
+  const w = weekFromKey(key)
+  if (w)
+    return { title: 'Week ' + w.number + ' · ' + phases[w.phase] + ' · ' + w.title, path: weekHref(w) }
   const [kind, id] = key.split('-')
   const era = eras.find((e) => e.id === id)!
   return { title: kind === 'lab' ? era.lab : era.project, path: '#/' + kind + '/' + id }
@@ -56,7 +60,7 @@ function Backup() {
     if (!file) return
     setError('')
     try {
-      if (file.size > 3000000) throw Error()
+      if (file.size > 6000000) throw Error()
       setAction(parseProgress(await file.text()))
     } catch {
       setError('This file is not a valid Epoch backup. Your records have not changed.')
@@ -108,7 +112,11 @@ function Backup() {
                 action.done.length +
                 ' completed lessons, ' +
                 action.saved.length +
-                ' bookmarks and ' +
+                ' bookmarks, ' +
+                action.weeks.length +
+                ' study weeks, ' +
+                action.labs.length +
+                ' labs and ' +
                 Object.keys(action.notes).length +
                 ' notes.'}
           </p>
@@ -140,6 +148,7 @@ export function Library({ section }: { section: string }) {
   const { p } = useStudent()
   const n = nextStudy(p)
   const count = due(p).length
+  const week = nextWeek(p.weeks, p.lastWeek)
   const tab = ['saved', 'notes', 'done'].includes(section) ? section : 'progress'
   const rows = lessons.filter((l) => (tab === 'saved' ? p.saved : p.done).includes(l.id))
   const notes = Object.entries(p.notes)
@@ -189,6 +198,24 @@ export function Library({ section }: { section: string }) {
           Review queue <ArrowRight size={16} />
         </a>
       </div>
+      <div className="activity-links">
+        <a href={week ? weekHref(week) : '#/plan'}>
+          <span>
+            {week
+              ? 'Study week ' + week.number + ' · ' + phases[week.phase]
+              : 'All study weeks finished'}
+          </span>
+          <strong>
+            {p.weeks.length} / {weeks.length} weeks <ArrowRight size={16} />
+          </strong>
+        </a>
+        <a href="#/labs">
+          <span>Interactive labs</span>
+          <strong>
+            {p.labs.length} / {eras.length} finished <ArrowRight size={16} />
+          </strong>
+        </a>
+      </div>
       <nav aria-label="Your records" className="tabs">
         {[
           ['progress', 'Eras'],
@@ -232,7 +259,7 @@ export function Library({ section }: { section: string }) {
             </a>
           ))
         ) : (
-          <p>Write a response in any lesson, lab or project to begin your notebook.</p>
+          <p>Write a response in any lesson, study week, lab or project to begin your notebook.</p>
         )
       ) : rows.length ? (
         rows.map((l) => <LessonRow key={l.id} lesson={l} withArt />)

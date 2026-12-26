@@ -1,0 +1,256 @@
+.workbook-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(295px, 31%);
+  gap: clamp(36px, 6vw, 97px);
+  align-items: start;
+}
+.workbook h1 {
+  font-size: clamp(46px, 4.5vw, 70px);
+}
+.workbook .lede {
+  margin-block: 18px;
+}
+.workbook .metadata strong {
+  color: var(--green);
+}
+.workbook article {
+  min-width: 0;
+}
+.work-steps {
+  counter-reset: step;
+  margin-block: 34px;
+  border-block: 1px solid var(--edge);
+}
+.work-steps section {
+  counter-increment: step;
+  padding: 27px 0 27px 57px;
+  position: relative;
+}
+.work-steps section:before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: 25px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f2e8d8;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 690;
+}
+.work-steps section + section {
+  border-top: 1px solid var(--edge);
+}
+.work-steps h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 9px 15px;
+  flex-wrap: wrap;
+  font-size: clamp(25px, 2.2vw, 33px);
+  line-height: 1.17;
+}
+.work-steps h2 small {
+  font:
+    560 13px 'DM Sans Variable',
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.work-steps section > p {
+  font: 420 19px/1.67 var(--serif);
+  font-variation-settings: 'opsz' 16;
+  margin-top: 12px;
+}
+.work-steps section > .link {
+  margin-top: 13px;
+}
+.work-steps ul,
+.work-steps .example {
+  margin-bottom: 0;
+}
+.earlier p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.week-hint {
+  margin: -10px 0 22px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.week-side {
+  gap: 17px;
+}
+@media (min-width: 920px) and (min-height: 810px) {
+  .week-side {
+    position: sticky;
+    top: 30px;
+  }
+}
+.term-progress {
+  background: var(--sheet);
+  border-radius: 15px;
+  border: 1px solid var(--edge);
+  overflow: hidden;
+  min-width: 0;
+}
+.term-progress > img {
+  width: 100%;
+  height: clamp(120px, 12vw, 179px);
+  object-fit: cover;
+}
+.term-progress > div {
+  padding: 21px 22px 22px;
+}
+.term-progress h2 {
+  font-size: 28px;
+  margin: 6px 0 8px;
+}
+.term-progress p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.term-progress .select {
+  width: 100%;
+  font-weight: 580;
+}
+.term-progress select {
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  height: 44px;
+}
+.week-dots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 17px auto 20px;
+}
+.week-dots a {
+  display: grid;
+  place-content: center;
+  min-width: 32px;
+  height: 37px;
+  font-size: 14px;
+  font-weight: 590;
+  border-radius: 7px;
+  background: #f4f2ea;
+  font-variant-numeric: tabular-nums;
+}
+.week-dots a.success {
+  background: #dbeee5;
+  color: var(--green);
+}
+.week-dots a[aria-current],
+.week-dots a:hover {
+  color: #fff;
+  background: var(--rust);
+}
+.compare-pair {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+}
+.compare-pair a {
+  background: var(--sheet);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.compare-pair a:hover {
+  border-color: #a4886d;
+  transform: translateY(-2px);
+}
+.compare-pair img {
+  height: 112px;
+  width: 100%;
+  object-fit: cover;
+}
+.compare-pair span {
+  display: block;
+  padding: 14px 16px 16px;
+}
+.compare-pair strong {
+  display: block;
+  font: 550 22px/1.17 var(--serif);
+  letter-spacing: -0.03em;
+  margin-top: 4px;
+}
+.compare-pair small {
+  font-size: 13px;
+}
+.compare-pair svg {
+  color: var(--accent);
+}
+@media (max-width: 865px) {
+  .workbook-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .week-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .term-progress {
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+  }
+  .term-progress > img {
+    height: 100%;
+  }
+  .term-progress .select {
+    max-width: none;
+  }
+}
+@media (max-width: 610px) {
+  .workbook h1 {
+    font-size: 40px;
+  }
+  .work-steps section {
+    padding: 22px 0;
+  }
+  .work-steps section:before {
+    top: 21px;
+    width: 31px;
+    height: 31px;
+    font-size: 13px;
+  }
+  .work-steps h2 {
+    padding-left: 41px;
+    min-height: 30px;
+  }
+  .work-steps section > p {
+    font-size: 18px;
+  }
+  .term-progress {
+    display: block;
+  }
+  .term-progress > div {
+    padding: 17px 14px;
+  }
+  .term-progress > img {
+    height: 146px;
+  }
+  .compare-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compare-pair a {
+    display: grid;
+    grid-template-columns: 31% minmax(0, 1fr);
+  }
+  .compare-pair img {
+    height: 100%;
+  }
+  .compare-pair span {
+    padding: 12px;
+  }
+  .compare-pair strong {
+    font-size: 20px;
+  }
+  .week-dots a {
+    min-width: 0;
+  }
+}
