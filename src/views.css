@@ -771,6 +771,12 @@ textarea {
 .backup p {
   max-width: 75ch;
 }
+.backup-recovery {
+  margin-top: 20px;
+  border-left: 3px solid var(--accent);
+  padding: 2px 16px 16px;
+  background: var(--paper);
+}
 .backup .actions {
   margin-top: 20px;
 }

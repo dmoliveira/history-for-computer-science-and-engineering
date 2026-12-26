@@ -43,7 +43,7 @@ function noteInfo(key: string) {
   return { title: kind === 'lab' ? era.lab : era.project, path: '#/' + kind + '/' + id }
 }
 function Backup() {
-  const { p, update, notice, writable } = useStudent()
+  const { p, replace, notice, writable, original } = useStudent()
   const [action, setAction] = useState<Progress | 'reset' | null>(null)
   const [error, setError] = useState('')
   const stamp = new Date().toISOString().slice(0, 10)
@@ -81,6 +81,20 @@ function Backup() {
           : 'This session could not be saved in the browser.'}{' '}
         Download a private backup before changing devices. Notes are included as plain text.
       </p>
+      {original !== undefined && (
+        <div className="backup-recovery">
+          <p>
+            The original record could not be read. Save a private copy before restoring a backup or
+            clearing data. Export backup saves your work from this temporary session separately.
+          </p>
+          <button
+            className="btn soft"
+            onClick={() => download(original, 'epoch-original-' + stamp + '.txt', 'text/plain')}
+          >
+            <Download /> Download original data
+          </button>
+        </div>
+      )}
       <div className="actions">
         <button className="btn soft" onClick={save}>
           <Download />
@@ -126,6 +140,11 @@ function Backup() {
                 Object.keys(action.notes).length +
                 ' notes.'}
           </p>
+          {original !== undefined && (
+            <p>
+              This will overwrite the unreadable record too. Cancel to download the original data first.
+            </p>
+          )}
           <button className="link" onClick={save}>
             Back up current records first
           </button>
@@ -136,8 +155,9 @@ function Backup() {
             <button
               className="btn primary"
               onClick={() => {
-                update(action === 'reset' ? fresh() : action)
-                notice(action === 'reset' ? 'Data cleared' : 'Backup restored')
+                const saved = replace(action === 'reset' ? fresh() : action)
+                const result = action === 'reset' ? 'Data cleared' : 'Backup restored'
+                notice(saved ? result : result + ' for this session only')
                 setAction(null)
               }}
             >
