@@ -22,6 +22,6 @@ A more precise title, an accessible figure or a better question is a useful cont
 
 Fork and create a branch from `main`. Use Node.js 24 or 26 and run the commands in the [README](README.md#-run-locally). The curriculum lives in [src/content](src/content). Lesson IDs are stable references used in bookmarks, notes, reviews, links and backups. If a change to a key or the storage format is unavoidable, include a migration and an old-backup test.
 
-Run `npm run check` and `npm run test:browser`. For interface changes try keyboard navigation and a 360 px viewport. For revised content, open the generated print edition. Include screenshots when helpful. State any gaps in verification.
+Run `npm run check`, `npm run pdf`, `npm run offline` and `npm run test:browser` in that order. For interface changes try keyboard navigation and a 360 px viewport. For revised content, open the generated print edition. Include screenshots when helpful. State any gaps in verification.
 
 Keep history, visuals, software changes and publication settings in separate commits when possible. In the pull request, explain what a learner can do differently and link the supporting source. Submit material you have the right to contribute under the [project licence](LICENSE).

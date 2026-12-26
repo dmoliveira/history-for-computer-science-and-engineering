@@ -54,6 +54,12 @@ Allow about an hour a week, including independent reading, experiments, drafting
 
 ## 🖨️ Classroom and offline editions
 
+**[Download the entire interactive course · ZIP, about 38 MB](https://dmoliveira.github.io/history-for-computer-science-and-engineering/epoch-offline.zip)**
+
+Extract the whole folder and open `Epoch/index.html` in a desktop browser. Keep the folder together. The globe, labs, lessons, archive, weekly activities, videos, captions, audio and print editions work without a server. External readings and discussions need a connection.
+
+The offline copy keeps a separate notebook. Some browsers limit storage for local files. Use **My learning → Export backup** after each session, then **Import backup** to carry the record to the website or another computer. **Copy link** in the offline copy shares the corresponding public lesson address.
+
 The [teaching guide](docs/teaching.md) includes a 50-minute first class, a worked revision, suggested term plans and a feedback rubric for all eight projects.
 
 | Edition | Self-contained HTML | Printable PDF |
@@ -62,7 +68,7 @@ The [teaching guide](docs/teaching.md) includes a 50-minute first class, a worke
 | Weekly workbook | [Source investigations and comparisons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/workbook.html) | [Download workbook](https://dmoliveira.github.io/history-for-computer-science-and-engineering/workbook.pdf) |
 | Visual archive | [Nine photographs and 24 prompts](https://dmoliveira.github.io/history-for-computer-science-and-engineering/atlas.html) | [Download picture sheets](https://dmoliveira.github.io/history-for-computer-science-and-engineering/atlas.pdf) |
 
-The reader and workbook have 73 A4 pages each. The picture sheets have a cover and eight one-page activities. The screen edition includes suggested interpretations. For US Letter, print the HTML edition. Save the three HTML pages together as `reader.html`, `workbook.html` and `atlas.html` to follow links between them offline. External sources and web labs require an internet connection.
+The reader and workbook have 73 A4 pages each. The picture sheets have a cover and eight one-page activities. The screen edition includes suggested interpretations. For US Letter, print the HTML edition. Save the three HTML pages together as `reader.html`, `workbook.html` and `atlas.html` to follow links between them offline. To use the interactive labs offline, download the full ZIP above.
 
 ## 📖 Your notebook and review queue
 
@@ -91,17 +97,18 @@ npm ci
 npm run dev
 ```
 
-For a production build and browser checks at the same subpath as GitHub Pages, run the following commands.
+The development server previews the interactive pages. For a production build with the classroom downloads and browser checks at the GitHub Pages path, run the following commands.
 
 ```sh
 npm run check
 npx playwright install chromium
 npm run pdf
+npm run offline
 npm run test:browser
 npm run preview
 ```
 
-To build the download links for a fork, set `EPOCH_PRINT_URL` to the HTTPS Pages root with a trailing slash when running `npm run pdf`.
+To build the download links for a fork, set `EPOCH_PRINT_URL` to the HTTPS Pages root with a trailing slash for both `npm run pdf` and `npm run offline`.
 
 The site is built with TypeScript, React and Vite. SVG and Web Audio power the 2D experiments. D3 and TopoJSON draw the globe. Three.js loads on demand in the aqueduct lab. The [publication workflow](.github/workflows/pages.yml) checks pull requests and tests Chromium, Firefox and WebKit before publishing from `main`. The local commands above use Chromium for a quicker first pass.
 
