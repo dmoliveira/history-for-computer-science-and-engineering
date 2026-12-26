@@ -1,5 +1,6 @@
 import { writeFileSync } from 'node:fs'
 import { eras, getLesson, labLessons } from '../src/content/index.ts'
+import { exhibitFor, archivePath } from '../src/content/archive.ts'
 import { fieldwork } from '../src/content/fieldwork.ts'
 import { phases, terms } from '../src/content/schedule.ts'
 
@@ -22,11 +23,13 @@ function sheet(w, later) {
   if (l) {
     const [source, id, question, hint] = fieldwork[l.id]
     const paired = getLesson(id)
+    const item = exhibitFor(l.id)
     out +=
       '<p class="links">' +
       link('./reader.html#' + l.id, 'Reader · ' + l.number) +
       ' · ' +
       link('./#/lesson/' + l.id, 'Online lesson') +
+      (item ? ' · ' + link('./' + archivePath(item), 'Visual archive') : '') +
       '</p>'
     out += '<p><em>' + text(l.lead) + '</em></p>' + header(w) + '<p>' + text(source) + '</p>'
     out +=

@@ -20,6 +20,7 @@ import './styles.css'
 import './views.css'
 import { eras, getLesson, lessons, repo, donate } from './content/index.ts'
 import { terms } from './content/glossary.ts'
+import { exhibits, exhibitFor } from './content/archive.ts'
 import { weekFromId } from './content/schedule.ts'
 import { StudentProvider, useStudent } from './state.tsx'
 import { Brand, Modal, Next, Outside } from './common.tsx'
@@ -29,6 +30,7 @@ import { Plan, Project } from './views/Plan.tsx'
 import { Library } from './views/Library.tsx'
 import { Community, Glossary } from './views/Reference.tsx'
 
+const Archive = lazy(() => import('./views/Archive.tsx'))
 const Workbook = lazy(() => import('./views/Week.tsx'))
 const Timeline = lazy(() => import('./views/Timeline.tsx'))
 const Labs = lazy(() => import('./labs/Labs.tsx'))
@@ -42,6 +44,7 @@ const nav = [
 const other = [
   ['lessons', 'All lessons'],
   ['media', 'Audio & video'],
+  ['archive', 'Visual archive'],
   ['glossary', 'Glossary'],
   ['library', 'My learning'],
   ['review', 'Review queue'],
@@ -58,6 +61,12 @@ const searchLinks = [
     href: 'lesson/' + l.id,
     kind: l.level + ' · ' + l.place,
     details: [l.topic, l.place, l.date, l.lead, l.story.join(' '), l.lens].join(' '),
+  })),
+  ...exhibits.map((item) => ({
+    label: item.title,
+    href: 'archive/' + item.lesson,
+    kind: 'Visual archive',
+    details: [item.where, item.date, item.medium, item.source, item.scope].join(' '),
   })),
   ...eras.flatMap((e) => [
     { label: e.title, href: 'era/' + e.id, kind: 'Era', details: e.intro },
@@ -100,6 +109,7 @@ function Finder({ close }: { close: () => void }) {
           'timeline',
           'lesson/loom',
           'media',
+          'archive',
           'glossary',
         ].includes(row.href),
       )
@@ -148,7 +158,7 @@ function Header({ page }: { page: string }) {
   const [search, showSearch] = useState(false)
   const [menu, showMenu] = useState(false)
   const { p } = useStudent()
-  const current = ['era', 'lesson', 'lessons'].includes(page)
+  const current = ['era', 'lesson', 'lessons', 'archive'].includes(page)
     ? ''
     : page === 'lab'
       ? 'labs'
@@ -297,6 +307,7 @@ function Footer() {
           <div>
             <strong>Resources</strong>
             <a href="#/media">Audio & video</a>
+            <a href="#/archive">Visual archive</a>
             <a href="#/glossary">Glossary</a>
             <a href="./reader.html">Print edition</a>
           </div>
@@ -315,7 +326,7 @@ function Footer() {
             © 2026 dmoliveira · Free and open source · <a href="./licenses.txt">Licences</a>
           </span>
           <span>
-            Illustrations are artistic interpretations.{' '}
+            Cover and era artwork are interpretations.{' '}
             <a href={repo + '/blob/main/docs/illustrations.md'}>Art credits</a>
           </span>
         </div>
@@ -335,6 +346,7 @@ function Page({ page, id }: Route) {
   if (page === 'lessons') return <Explore list />
   if (page === 'era' && i !== -1) return <Era i={i} />
   if (page === 'lesson' && lesson) return <Study l={lesson} />
+  if (page === 'archive' && (!id || exhibitFor(id))) return <Archive item={exhibitFor(id)} />
   if (page === 'timeline') return <Timeline initial={id} />
   if (page === 'labs' || (page === 'lab' && i !== -1)) return <Labs i={page === 'lab' ? i : -1} />
   if (page === 'plan') return <Plan />
@@ -390,17 +402,19 @@ function App() {
     const { page, id } = current
     const e = eras.find((e) => e.id === id)
     const name =
-      page === 'week' && weekFromId(id)
-        ? 'Week ' + id + ' · ' + weekFromId(id)!.title
-        : page === 'lesson'
-          ? getLesson(id)?.title
-          : page === 'era'
-            ? e?.title
-            : page === 'project'
-              ? e?.project
-              : page === 'lab'
-                ? e?.lab
-                : [...nav, ...other].find(([path]) => path === page)?.[1]
+      page === 'archive' && id
+        ? exhibitFor(id)?.title
+        : page === 'week' && weekFromId(id)
+          ? 'Week ' + id + ' · ' + weekFromId(id)!.title
+          : page === 'lesson'
+            ? getLesson(id)?.title
+            : page === 'era'
+              ? e?.title
+              : page === 'project'
+                ? e?.project
+                : page === 'lab'
+                  ? e?.lab
+                  : [...nav, ...other].find(([path]) => path === page)?.[1]
     document.title = page
       ? (name ?? 'Explore') + ' · Epoch'
       : 'Epoch · World history for CS and engineering'

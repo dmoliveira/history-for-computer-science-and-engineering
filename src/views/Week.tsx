@@ -12,6 +12,7 @@ import {
   Printer,
 } from 'lucide-react'
 import { art, eras, getLesson, labLessons, ordinal } from '../content/index.ts'
+import { exhibitFor, archivePath } from '../content/archive.ts'
 import { fieldwork } from '../content/fieldwork.ts'
 import { phases, terms, weekHref, weeks } from '../content/schedule.ts'
 import type { Week } from '../content/schedule.ts'
@@ -99,6 +100,7 @@ function Studio({ w }: { w: Week }) {
     )
   const [inquiry, related, comparison, reflection] = fieldwork[l.id]
   const pair = getLesson(related)!
+  const item = exhibitFor(l.id)
   return w.phase === 'field' ? (
     <>
       <section>
@@ -116,6 +118,11 @@ function Studio({ w }: { w: Week }) {
           Investigate <small>30 min</small>
         </h2>
         <p>{inquiry}</p>
+        {item && (
+          <a className="link" href={archivePath(item)}>
+            Inspect the visual source · {item.title} <ArrowRight />
+          </a>
+        )}
         <ul>
           {l.sources.map((s) => (
             <li key={s.url}>

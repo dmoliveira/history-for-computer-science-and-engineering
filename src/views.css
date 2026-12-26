@@ -1382,3 +1382,76 @@ textarea {
 .locate:focus-visible > span {
   background: #8c3215;
 }
+
+.archive-jump {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 23px 13px 13px;
+  border: 1px solid var(--edge);
+  background: var(--sheet);
+  border-radius: 14px;
+}
+.reader .archive-jump {
+  margin-block: 24px;
+}
+.archive-jump:hover {
+  border-color: #aa9d85;
+  box-shadow: 0 4px 14px #3724190d;
+}
+.archive-jump img {
+  flex: none;
+  width: 100px;
+  height: 91px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.archive-jump span {
+  display: grid;
+  gap: 7px;
+}
+.archive-jump strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 530;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.archive-jump small {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 650;
+}
+.archive-jump svg {
+  margin-left: auto;
+  color: var(--accent);
+}
+.side .archive-jump {
+  gap: 13px;
+  padding: 10px 15px 10px 10px;
+}
+.side .archive-jump img {
+  width: 66px;
+  height: 81px;
+}
+.side .archive-jump strong {
+  font-size: 20px;
+}
+@media (max-width: 560px) {
+  .reader .archive-jump {
+    gap: 12px;
+    padding: 10px 13px 10px 10px;
+  }
+  .reader .archive-jump img {
+    width: 68px;
+    height: 82px;
+  }
+  .reader .archive-jump strong {
+    font-size: 20px;
+  }
+  .reader .archive-jump small {
+    font-size: 11px;
+  }
+}

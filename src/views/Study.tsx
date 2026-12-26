@@ -16,6 +16,7 @@ import {
   TriangleAlert,
 } from 'lucide-react'
 import { eras, lessons, films, inEra, ordinal, discussion } from '../content/index.ts'
+import { exhibitFor, archivePath, archiveImage } from '../content/archive.ts'
 import type { Lesson } from '../content/types.ts'
 import { answerCheck, due, toggle } from '../progress.ts'
 import { useStudent } from '../state.tsx'
@@ -118,6 +119,7 @@ export function Study({ l }: { l: Lesson }) {
   const { p, update, notice } = useStudent()
   const [watch, setWatch] = useState(false)
   const e = eras[l.era]
+  const exhibit = exhibitFor(l.id)
   const film = films.find((v) => v.lesson === l.id)
   const done = p.done.includes(l.id)
   const next = lessons[l.number],
@@ -189,6 +191,16 @@ export function Study({ l }: { l: Lesson }) {
             <Modal title={film.title} close={() => setWatch(false)} large>
               <Film id={film.id} auto />
             </Modal>
+          )}
+          {exhibit && (
+            <a className="archive-jump" href={archivePath(exhibit)}>
+              <img loading="lazy" alt="" src={archiveImage(exhibit.images[0], true)} />
+              <span>
+                <small>Visual archive · Inspect the evidence</small>
+                <strong>{exhibit.title}</strong>
+              </span>
+              <ArrowRight size={19} />
+            </a>
           )}
           <section className="sources">
             <h2>Read the evidence</h2>

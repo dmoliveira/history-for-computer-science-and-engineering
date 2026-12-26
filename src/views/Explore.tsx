@@ -17,9 +17,11 @@ import {
   Plus,
   RotateCcw,
   Search,
+  ScanSearch,
   X,
 } from 'lucide-react'
 import { art, eras, films, inEra, lessons, ordinal, transcripts } from '../content/index.ts'
+import { exhibits, archivePath, archiveImage } from '../content/archive.ts'
 import { due, nextStudy } from '../progress.ts'
 import { useStudent } from '../state.tsx'
 import { AudioIntro, Breadcrumbs, Heading, LessonRow, Meter, Modal, Next, eraPath } from '../common.tsx'
@@ -291,6 +293,12 @@ export function Explore({ list }: { list: boolean }) {
               'Listen to each era and watch three animated explanations.',
               'media',
             ],
+            [
+              ScanSearch,
+              'Visual archive',
+              'Examine photographs of tools, records and people at work.',
+              'archive',
+            ],
           ].map(([Icon, title, description, path]) => {
             const Symbol = Icon as typeof Compass
             return (
@@ -348,6 +356,14 @@ export function Era({ i }: { i: number }) {
         </section>
         <aside className="side">
           <AudioIntro id={e.id} />
+          <a className="archive-jump" href={archivePath(exhibits[i])}>
+            <img loading="lazy" alt="" src={archiveImage(exhibits[i].images[0], true)} />
+            <span>
+              <small>Visual archive</small>
+              <strong>{exhibits[i].title}</strong>
+            </span>
+            <ArrowRight size={17} />
+          </a>
           <a className="feature" href={'#/lab/' + e.id}>
             <FlaskConical />
             <small>Interactive lab</small>
