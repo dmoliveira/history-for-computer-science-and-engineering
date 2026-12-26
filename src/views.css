@@ -840,6 +840,18 @@ textarea {
   line-height: 1.73;
   margin: 12px 0;
 }
+.take-home {
+  margin-top: 18px;
+  max-width: 75ch;
+}
+.take-home[open] {
+  padding: 18px 22px;
+  background: #eee9dc;
+  border-radius: 12px;
+}
+.take-home .link {
+  line-height: 1.45;
+}
 .year {
   padding-top: 37px;
   margin-top: 36px;

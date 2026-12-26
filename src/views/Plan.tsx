@@ -4,6 +4,7 @@ import {
   Check,
   Code2,
   Compass,
+  Download,
   FlaskConical,
   Layers3,
   MessagesSquare,
@@ -12,6 +13,7 @@ import {
 import { eras, getLesson, inEra, art, ordinal, discussion } from '../content/index.ts'
 import { terms, phases, nextWeek, weekHref, weeks } from '../content/schedule.ts'
 import { toggle } from '../progress.ts'
+import { courseHome } from '../edition.ts'
 import { useStudent } from '../state.tsx'
 import { Breadcrumbs, Heading, LessonRow, Notes, Outside, eraPath, Meter, Next } from '../common.tsx'
 import { themes, levels, studyPath, resumeIn } from '../content/tracks.ts'
@@ -107,6 +109,31 @@ export function Plan({ track }: { track?: Track }) {
               covers the short on-site activity. For a faster start, take the five core lessons in each
               era first.
             </p>
+            {courseHome ? (
+              <p>
+                You're using the offline course. Save a backup in{' '}
+                <a className="link" href="#/library">
+                  My learning
+                </a>{' '}
+                before changing folders.
+              </p>
+            ) : (
+              <details className="take-home">
+                <summary>Study without a connection</summary>
+                <p>
+                  Extract the ZIP and open <strong>index.html</strong> in a desktop browser. Keep the
+                  folder together. All labs, recordings and print editions are included. Reading links
+                  and community discussions need internet access.
+                </p>
+                <p>
+                  The offline course has its own notebook. Export a backup from My learning to move
+                  progress between copies.
+                </p>
+                <a className="link" href="./epoch-offline.zip" download>
+                  <Download size={18} /> Download course · ZIP, 38 MB
+                </a>
+              </details>
+            )}
           </div>
           {[
             'Evidence & early cities',

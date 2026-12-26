@@ -19,6 +19,7 @@ import '@fontsource-variable/source-serif-4/standard-italic.css'
 import './styles.css'
 import './views.css'
 import { eras, getLesson, lessons, repo, donate } from './content/index.ts'
+import { courseHome } from './edition.ts'
 import { terms } from './content/glossary.ts'
 import { exhibits, exhibitFor } from './content/archive.ts'
 import { getTrack, trackFor, tracks } from './content/tracks.ts'
@@ -317,6 +318,13 @@ function Footer() {
             <a href="#/archive">Visual archive</a>
             <a href="#/glossary">Glossary</a>
             <a href="./reader.html">Print edition</a>
+            {courseHome ? (
+              <Outside href={courseHome}>Online course</Outside>
+            ) : (
+              <a href="./epoch-offline.zip" download>
+                Offline course · ZIP
+              </a>
+            )}
           </div>
           <div>
             <strong>Participate</strong>
