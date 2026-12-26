@@ -1,3 +1,4 @@
+import { lessons } from '../../src/content/index.ts'
 import { test, expect, goto, button, fit } from './fixtures.mjs'
 import { weeks, weekHref } from '../../src/content/schedule.ts'
 
@@ -68,4 +69,40 @@ test('All 144 sessions and 72 printable sheets have stable destinations', async 
   await page.goto('./reader.html')
   await expect(page.locator('img')).toHaveCount(9)
   await fit(page)
+})
+
+test('All paper references work without scripts and each reader marker targets the right item', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
+  const notes = lessons.flatMap((l) => l.sources.map((r) => r.note))
+  const citations = lessons.flatMap((l) =>
+    l.story.flatMap((_, i) =>
+      l.sources.flatMap((s, j) => (s.supports?.includes(i + 1) ? ['#ref-' + l.id + '-' + (j + 1)] : [])),
+    ),
+  )
+  try {
+    await page.goto('./reader.html')
+    expect(await page.locator('article .ref-note').allTextContents()).toEqual(notes)
+    expect(
+      await page
+        .locator('article sup a')
+        .evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+    ).toEqual(citations)
+    expect(
+      await page
+        .locator('article sup a')
+        .evaluateAll((links) =>
+          links.every((a) => a.closest('article').contains(document.querySelector(a.hash))),
+        ),
+    ).toBe(true)
+    await page.locator('#chips sup a').last().click()
+    await expect(page).toHaveURL(/reader\.html#ref-chips-3$/)
+    await expect(page.locator('li:target')).toContainText('Costs and curves')
+    await page.goto('./workbook.html')
+    expect(await page.locator('.worksheet .ref-note').allTextContents()).toEqual(notes)
+  } finally {
+    await page.close()
+  }
 })

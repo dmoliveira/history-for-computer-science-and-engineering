@@ -4,7 +4,7 @@ import { exhibitFor, archivePath } from '../src/content/archive.ts'
 import { fieldwork } from '../src/content/fieldwork.ts'
 import { phases, terms } from '../src/content/schedule.ts'
 
-import { text, link, paper } from './paper.mjs'
+import { text, link, paper, readings } from './paper.mjs'
 function header(w) {
   return '<h3 id="week-' + w.number + '">Week ' + w.number + ' · ' + phases[w.phase] + '</h3>'
 }
@@ -28,14 +28,11 @@ function sheet(w, later) {
       '<p class="links">' +
       link('./reader.html#' + l.id, 'Reader · ' + l.number) +
       ' · ' +
-      link('./#/lesson/' + l.id, 'Online lesson') +
+      link('./#/lesson/' + l.id, 'Interactive lesson') +
       (item ? ' · ' + link('./' + archivePath(item), 'Visual archive') : '') +
       '</p>'
     out += '<p><em>' + text(l.lead) + '</em></p>' + header(w) + '<p>' + text(source) + '</p>'
-    out +=
-      '<ul class="sources">' +
-      l.sources.map((r) => '<li>' + link(r.url, r.name) + '</li>').join('') +
-      '</ul>'
+    out += readings(l)
     out +=
       '<p class="cue">Record an observation, your interpretation, the source and a question it leaves open.</p>'
     out += header(later) + '<p><strong>Recall.</strong> ' + text(l.question) + '</p>'
@@ -56,7 +53,7 @@ function sheet(w, later) {
       text(hint) +
       '</p>'
   } else {
-    out += '<p class="links">' + link('./#/project/' + era.id, 'Online project checklist') + '</p>'
+    out += '<p class="links">' + link('./#/project/' + era.id, 'Project checklist') + '</p>'
     out +=
       '<p><em>' +
       text(era.brief) +
@@ -79,7 +76,7 @@ function sheet(w, later) {
     '<p class="back">' +
     link('#contents', '↑ Contents') +
     ' · ' +
-    link('./#/week/' + w.number, 'Open this pair online') +
+    link('./#/week/' + w.number, 'Open interactive weeks') +
     '</p></section>'
   )
 }
@@ -104,7 +101,7 @@ const html = paper({
   heading: 'Weekly workbook',
   home: './#/plan',
   back: 'Study plan',
-  description: `<p>144 guided weeks across four years. Each sheet pairs two sessions of about an hour each. Save the <a href="./reader.html">lesson reader</a> as <strong>reader.html</strong> alongside this file to work offline. Labs and external readings require a connection.</p>
+  description: `<p>144 guided weeks across four years. Each sheet pairs two sessions of about an hour each. Save the <a href="./reader.html">lesson reader</a> as <strong>reader.html</strong> alongside this file to work offline. The offline course ZIP includes the labs. External readings need internet access.</p>
 <p><strong>First session.</strong> Investigate a source. Record its author, title, date, page or catalogue number and a link. Separate observations from interpretations.</p>
 <p><strong>Return session.</strong> Try the question from memory. Compare cases, then read the feedback. Revise one sentence and explain what changed. Finish each term with a project.</p>`,
   contents,

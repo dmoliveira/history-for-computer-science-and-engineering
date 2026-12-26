@@ -7,6 +7,47 @@ export const text = (value) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
 export const link = (url, label) => '<a href="' + text(url) + '">' + text(label) + '</a>'
+const refId = (lesson, i) => 'ref-' + lesson.id + '-' + (i + 1)
+
+export function citations(lesson, paragraph) {
+  return lesson.sources
+    .map((r, i) =>
+      r.supports?.includes(paragraph)
+        ? '<sup><a href="#' +
+          refId(lesson, i) +
+          '" aria-label="Source ' +
+          (i + 1) +
+          ' · ' +
+          text(r.name) +
+          '">[' +
+          (i + 1) +
+          ']</a></sup>'
+        : '',
+    )
+    .join('')
+}
+
+export function readings(lesson) {
+  return (
+    '<ol class="sources">' +
+    lesson.sources
+      .map(
+        (r, i) =>
+          '<li id="' +
+          refId(lesson, i) +
+          '"><strong>' +
+          text(r.kind) +
+          '</strong> · ' +
+          link(r.url, r.name) +
+          '<span class="ref-note">' +
+          text(r.note) +
+          '</span></li>',
+      )
+      .join('') +
+    '</ol>'
+  )
+}
+
 export const image = (path, alt, kind = 'webp') =>
   '<img alt="' +
   text(alt) +
@@ -66,7 +107,17 @@ details,.cue,.answer{border-left:3px solid #bf704e;padding:.86rem 1.1rem;backgro
 .publication{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 .publication a{display:inline-flex;align-items:center}
 .credit{color:var(--muted)}
-@media screen{.answer,.key,.rule{display:none}}
+sup{font:650 .68em/0 var(--sans);margin-left:.23em}
+.ref-note{display:block}
+.sources{font:450 1rem/1.5 var(--sans)}
+.sources li{margin-bottom:1em;scroll-margin-top:1.5rem}
+.sources li::marker,.sources strong{color:#1b6458}
+.sources li::marker{font-weight:680}
+@media screen{
+  .answer,.key,.rule{display:none}
+  .sources li:target{background:#f4eee1;outline:5px solid #f4eee1}
+  .ref-note{margin-top:.25em}
+}
 @media print{
   @page{margin:15mm 16mm 16mm;
     @bottom-left{content:'Epoch   /   BOOK_LABEL';font:600 8pt dm-sans,sans-serif;color:#536263}
@@ -92,11 +143,24 @@ details,.cue,.answer{border-left:3px solid #bf704e;padding:.86rem 1.1rem;backgro
   .cue,.answer{padding:1.4mm 3.4mm;border-left-width:2px;background:transparent}
   .answer{margin-top:3mm}.answer p{margin:1.4mm 0}.answer h3{margin-top:0}
   .rule{height:7.2mm;border-bottom:1px solid #bfbab0}
-  ul.sources{font:425 8.6pt/1.25 var(--sans);color:#344b4e}
-  ul.sources a:after{content:" (" attr(href) ")";color:#506465;overflow-wrap:anywhere}
+  ol.sources{font:425 8.6pt/1.23 var(--sans);color:#344b4e}
+  ol.sources li{font:inherit;margin:1.6mm 0}
+  .ref-note{margin-top:.5mm}
+  ol.sources a:after{content:" (" attr(href) ")";color:#506465;overflow-wrap:anywhere}
+  /* Leave room for every printed URL and prompt on a single sheet. */
+  article:has(.sources li:nth-child(3)){
+    p{margin:1.75mm 0}
+    h2{margin:2mm 0}
+    h3{margin:2mm 0 1mm}
+    .answer{margin-top:2mm;padding-block:1mm}
+    .answer h3{margin-top:0}
+    .answer p{margin:1mm 0}
+    ol.sources li{margin:1mm 0}
+    .ref-note{margin-top:0}
+  }
   .key{margin-top:5mm}
-  .worksheet p{margin:3.2mm 0;line-height:1.38}
-  .worksheet h3{margin:5mm 0 2mm;font-size:14pt}
+  .worksheet p{margin:2.6mm 0;line-height:1.32}
+  .worksheet h3{margin:3mm 0 1.5mm;font-size:14pt}
   .worksheet h2{font-size:22pt}
   section.worksheet{min-height:0}
 }
