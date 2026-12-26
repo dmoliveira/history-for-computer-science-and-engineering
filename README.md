@@ -25,7 +25,7 @@ Epoch is a **free, self-paced world history course**. Begin with a stone flake a
 
 ## 🧭 A course you can return to
 
-The [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan) pairs two 18-week terms each year. The **40 core lessons** form a shorter route. **24 advanced lessons** invite closer work with sources, models and competing explanations. You can also follow historical method, computing and information, engineering and infrastructure, or power and society.
+The [weekly workbook](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/1) guides you through **144 sessions**. Each pair starts with a source investigation and returns to the question through a second case. The final two weeks of each term are for a project draft and review. The [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan) pairs two 18-week terms each year. The **40 core lessons** form a shorter route. **24 advanced lessons** invite closer work with sources, models and competing explanations. You can also follow historical method, computing and information, engineering and infrastructure, or power and society.
 
 | Year | Two eras | Experiments | Projects |
 | --- | --- | --- | --- |
@@ -43,11 +43,20 @@ Allow about an hour a week, including independent reading, experiments, drafting
 * Open the [glossary](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/glossary) or press **/** or **⌘/Ctrl + K** to find a topic, place, experiment or project.
 * Save the [single-file reader](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html) for offline use. It includes the lessons, exercises, answers, projects and reading links. Print it for a classroom without JavaScript.
 
+## 🖨️ Classroom and offline editions
+
+| Edition | Self-contained HTML | Printable PDF |
+| --- | --- | --- |
+| Course reader | [64 lessons and eight projects](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html) | [Download reader](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.pdf) |
+| Weekly workbook | [Source investigations and comparisons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/workbook.html) | [Download workbook](https://dmoliveira.github.io/history-for-computer-science-and-engineering/workbook.pdf) |
+
+Each PDF has 73 A4 pages. For US Letter, print the HTML edition. Save both HTML pages in the same folder as `reader.html` and `workbook.html` to follow links between them offline. External sources and web labs require an internet connection.
+
 ## 📖 Your notebook and review queue
 
 Mark a lesson complete when you can explain it. Each knowledge check gives a reason for the answer. Missed items return immediately. Correct answers move through intervals of 1, 3, 7, 21, 60 and 120 days. Early practice never fast-forwards that schedule.
 
-**[My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library)** keeps bookmarks, project tasks, responses and review dates in this browser. No course account or tracking service is required. Clearing browser data removes the record. Use **Export backup** before changing browsers or computers. **Import backup** validates the file and asks before replacing current data. **Download notes** saves a readable text copy. Backups contain plain text. Keep them private.
+**[My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library)** keeps bookmarks, weekly progress, completed labs, project tasks, responses and review dates in this browser. No course account or tracking service is required. Clearing browser data removes the record. Use **Export backup** before changing browsers or computers. **Import backup** validates the file and asks before replacing current data. **Download notes** saves a readable text copy. Backups contain plain text. Keep them private.
 
 ## 🤝 Learn in public
 
@@ -71,9 +80,12 @@ For a production build and browser checks at the same subpath as GitHub Pages, r
 ```sh
 npm run check
 npx playwright install chromium
+npm run pdf
 npm run test:browser
 npm run preview
 ```
+
+To build the download links for a fork, set `EPOCH_PRINT_URL` to the HTTPS Pages root with a trailing slash when running `npm run pdf`.
 
 The site is built with TypeScript, React and Vite. SVG and Web Audio power the 2D experiments. D3 and TopoJSON draw the globe. Three.js loads on demand in the aqueduct lab. The [publication workflow](.github/workflows/pages.yml) checks pull requests and deploys the built site from `main`.
 

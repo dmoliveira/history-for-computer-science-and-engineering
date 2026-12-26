@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npx playwright install --with-deps chromium
+      - run: npm run pdf
       - run: npm run test:browser
       - name: Upload the static course
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

@@ -7,11 +7,12 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node --experimental-strip-types scripts/reader.mjs",
+    "build": "tsc --noEmit && vite build && node --experimental-strip-types scripts/reader.mjs && node --experimental-strip-types scripts/workbook.mjs",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "check": "npm test && npm run build",
+    "pdf": "node scripts/pdf.mjs",
     "films": "node scripts/films.mjs"
   },
   "engines": {

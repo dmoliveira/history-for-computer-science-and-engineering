@@ -1,0 +1,110 @@
+import { writeFileSync } from 'node:fs'
+import { eras, getLesson, labLessons } from '../src/content/index.ts'
+import { fieldwork } from '../src/content/fieldwork.ts'
+import { phases, terms } from '../src/content/schedule.ts'
+
+import { text, link, paper } from './paper.mjs'
+function header(w) {
+  return '<h3 id="week-' + w.number + '">Week ' + w.number + ' · ' + phases[w.phase] + '</h3>'
+}
+function sheet(w, later) {
+  const era = eras[w.era]
+  const l = w.lesson
+  let out =
+    '<section class="worksheet"><div class="over">Year ' +
+    w.year +
+    ' · Term ' +
+    w.term +
+    ' · ' +
+    text(era.title) +
+    '</div>'
+  out += '<h2>' + text(w.title) + '</h2>'
+  if (l) {
+    const [source, id, question, hint] = fieldwork[l.id]
+    const paired = getLesson(id)
+    out +=
+      '<p class="links">' +
+      link('./reader.html#' + l.id, 'Reader · ' + l.number) +
+      ' · ' +
+      link('./#/lesson/' + l.id, 'Online lesson') +
+      '</p>'
+    out += '<p><em>' + text(l.lead) + '</em></p>' + header(w) + '<p>' + text(source) + '</p>'
+    out +=
+      '<ul class="sources">' +
+      l.sources.map((r) => '<li>' + link(r.url, r.name) + '</li>').join('') +
+      '</ul>'
+    out +=
+      '<p class="cue">Record an observation, your interpretation, the source and a question it leaves open.</p>'
+    out += header(later) + '<p><strong>Recall.</strong> ' + text(l.question) + '</p>'
+    out +=
+      '<p>Pair this case with ' +
+      link('./reader.html#' + id, paired.title) +
+      ' (lesson ' +
+      paired.number +
+      '). ' +
+      text(question) +
+      '</p>'
+    if (l.id === labLessons[l.era])
+      out += '<p class="links">' + link('./#/lab/' + era.id, 'Experiment · ' + era.lab) + '</p>'
+    out +=
+      '<details><summary>Check your comparison</summary><p>' +
+      text(hint) +
+      '</p></details><p class="key"><strong>After your draft.</strong> ' +
+      text(hint) +
+      '</p>'
+  } else {
+    out += '<p class="links">' + link('./#/project/' + era.id, 'Online project checklist') + '</p>'
+    out +=
+      '<p><em>' +
+      text(era.brief) +
+      '</em></p>' +
+      header(w) +
+      '<p>' +
+      text(era.tasks[0]) +
+      '</p><p>' +
+      text(era.tasks[1]) +
+      '</p>'
+    out +=
+      '<p class="cue">Keep your first attempt. Identify the specific claim you want someone else to challenge.</p>'
+    out += header(later) + '<p>' + text(era.tasks[2]) + '</p><p>' + text(era.bridge) + '</p>'
+    out +=
+      '<p class="cue">Explain one change you made, the evidence behind it and one uncertainty that remains.</p>'
+  }
+  return (
+    out +
+    '<div class="rule"></div>'.repeat(6) +
+    '<p class="back">' +
+    link('#contents', '↑ Contents') +
+    ' · ' +
+    link('./#/week/' + w.number, 'Open this pair online') +
+    '</p></section>'
+  )
+}
+const contents = terms
+  .map((list, i) =>
+    link(
+      '#week-' + list[0].number,
+      'Weeks ' + list[0].number + '–' + list.at(-1).number + ' · ' + eras[i].title,
+    ),
+  )
+  .join('')
+const pairs = terms
+  .map((list) =>
+    list
+      .filter((_, i) => i % 2 === 0)
+      .map((w, i) => sheet(w, list[2 * i + 1]))
+      .join(''),
+  )
+  .join('')
+const html = paper({
+  name: 'Weekly workbook',
+  heading: 'Weekly workbook',
+  home: './#/plan',
+  back: 'Study plan',
+  description: `<p>144 guided weeks across four years. Each sheet pairs two sessions of about an hour each. Save the <a href="./reader.html">lesson reader</a> as <strong>reader.html</strong> alongside this file to work offline. Labs and external readings require a connection.</p>
+<p><strong>First session.</strong> Investigate a source. Record its author, title, date, page or catalogue number and a link. Separate observations from interpretations.</p>
+<p><strong>Return session.</strong> Try the question from memory. Compare cases, then read the feedback. Revise one sentence and explain what changed. Finish each term with a project.</p>`,
+  contents,
+  body: pairs,
+})
+writeFileSync('dist/workbook.html', html)

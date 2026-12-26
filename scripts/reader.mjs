@@ -1,33 +1,53 @@
 import { writeFileSync } from 'node:fs'
-import { eras, inEra } from '../src/content/index.ts'
-const h = (t) =>
-  t.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
-const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Epoch • Printable course</title>
-<style>
-body{font:1.15rem/1.6 Georgia,serif;color:#1e333c;max-width:42rem;margin:3rem auto;padding:0 1rem}a{color:#91401d}h1,h2,h3{line-height:1.15;text-wrap:balance}h2{font-size:2rem}article,section{break-before:page;border-top:1px solid #aaa;margin-top:2rem}
-summary{cursor:pointer;font-weight:bold}
-@media print{body{margin:0;font-size:11pt}nav,a.back,details{display:none}.answer{display:block}article,section{border:0}ul a:after{content:" (" attr(href) ")";overflow-wrap:anywhere}li{break-inside:avoid}}
-@media screen{.answer{display:none}}</style></head><body><header id="top"><a class="back" href="./">← Interactive course</a><h1>Epoch · World history</h1><p>Eight eras for computer science and engineering. Save this single HTML file for offline reading. Print to include the worked examples. Website progress stays separate.</p><nav><ol>${eras.map((e, i) => `<li><a href="#era-${i}">${h(e.title)}</a></li>`).join('')}</ol></nav></header>
-${eras
-  .map(
-    (e, i) => `<section id="era-${i}"><h2>${i + 1}. ${h(e.title)}</h2><p>${h(e.intro)}</p><ol>${inEra(i)
-      .map((l) => `<li><a href="#${l.id}">${h(l.title)}</a></li>`)
-      .join(
-        '',
-      )}</ol><h3>Project · ${h(e.project)}</h3><p>${h(e.brief)}</p><ol>${e.tasks.map((s) => '<li>' + h(s) + '</li>').join('')}</ol></section>
-${inEra(i)
-  .map((l) => {
-    const answers =
-      '<p>' +
-      h(l.sample) +
-      '</p><p><strong>' +
-      h(l.options[l.answer]) +
-      '</strong> ' +
-      h(l.reason) +
-      '</p>'
-    return `<article id="${l.id}"><a class="back" href="#era-${i}">↑ ${h(e.title)}</a><h2>${l.number}. ${h(l.title)}</h2><p>${h(l.place)} · ${h(l.date)} · ${l.level}</p><p><em>${h(l.lead)}</em></p>${l.story.map((s) => '<p>' + h(s) + '</p>').join('')}<h3>Engineering perspective</h3><p>${h(l.lens)}</p><h3>Try it</h3><p>${h(l.prompt)}</p><p>${h(l.question)}</p><ol type="A">${l.options.map((o) => '<li>' + h(o) + '</li>').join('')}</ol><details><summary>Compare answers</summary>${answers}</details><div class="answer">${answers}</div><h3>Further reading</h3><ul>${l.sources.map((r) => `<li><a href="${h(r.url)}">${h(r.name)}</a></li>`).join('')}</ul><a class="back" href="#top">Back to contents</a></article>`
-  })
-  .join('')}`,
-  )
-  .join('')}</body></html>`
-writeFileSync('dist/reader.html', page)
+import { eras, inEra, ordinal } from '../src/content/index.ts'
+import { paper, text, link, image } from './paper.mjs'
+
+function lesson(l) {
+  const reason =
+    '<p><strong>' +
+    text(l.options[l.answer].replace(/[.!?]$/, '')) +
+    '.</strong> ' +
+    text(l.reason) +
+    '</p>'
+  const answers = '<p>' + text(l.sample) + '</p>' + reason
+  const readings = l.sources.map((r) => '<li>' + link(r.url, r.name) + '</li>').join('')
+  return `<article id="${l.id}"><p class="back">${link('#era-' + l.era, '↑ ' + eras[l.era].title)}</p>
+ <div class="over">Lesson ${ordinal(l.number)} · ${l.level} · ${text(l.topic)}</div>
+ <h2>${text(l.title)}</h2>
+ <p class="credit">${text(l.place)} · ${text(l.date)}</p>
+ <p><em>${text(l.lead)}</em></p>
+ ${l.story.map((s) => '<p>' + text(s) + '</p>').join('')}
+ <h3>Engineering perspective</h3><p>${text(l.lens)}</p>
+ <h3>Try it yourself</h3><p>${text(l.prompt)}</p>
+ <p><strong>${text(l.question)}</strong></p>
+ <ol type="A">${l.options.map((o) => '<li>' + text(o) + '</li>').join('')}</ol>
+ <details><summary>Compare your answer</summary>${answers}</details>
+ <div class="answer"><h3>Check your work</h3>${answers}</div>
+ <h3>Further reading</h3><ul class="sources">${readings}</ul>
+ <p class="back">${link('#contents', 'Back to contents')} · ${link('./#/lesson/' + l.id, 'Online lesson')} · ${link('./workbook.html#week-' + (l.era * 18 + 2 * l.index + 1), 'Workbook')}</p>
+ </article>`
+}
+function chapter(e, i) {
+  const list = inEra(i)
+  return `<section id="era-${i}">${image('public/art/era-' + (i + 1) + '.webp', e.alt)}
+ <div class="over">Era ${ordinal(i + 1)} · ${text(e.span)}</div>
+ <h2>${text(e.title)}</h2><p>${text(e.intro)}</p>
+ <h3>Studies</h3><ol class="studies" start="${list[0].number}">${list.map((l) => '<li>' + link('#' + l.id, l.title) + '</li>').join('')}</ol>
+ <h3>Project · ${text(e.project)}</h3><p>${text(e.brief)}</p><ol>${e.tasks.map((s) => '<li>' + text(s) + '</li>').join('')}</ol>
+ <p class="cue"><strong>Looking ahead.</strong> ${text(e.bridge)}</p></section>
+ ${list.map(lesson).join('')}`
+}
+const html = paper({
+  name: 'Course reader',
+  heading: 'World history · Course reader',
+  home: './',
+  back: 'Interactive course',
+  description: `<p>Study eight eras through 64 cases. Begin by looking closely at the evidence. Make a prediction, explain your reasoning and try the exercise before reading the worked answer. Each era ends with a project.</p>
+ <p>For a longer route, pair this reader with the <a href="./workbook.html">weekly workbook</a>. The first five studies of each era form the core course. The last three explore more advanced problems.</p>
+ <p>Save this page as <strong>reader.html</strong> for offline study. Print to include worked examples. The interactive website tracks progress separately. External readings require an internet connection.</p>`,
+  contents: eras
+    .map((e, i) => link('#era-' + i, ordinal(i + 1) + ' · ' + e.title + ' · ' + e.span))
+    .join(''),
+  body: eras.map(chapter).join(''),
+})
+writeFileSync('dist/reader.html', html)
