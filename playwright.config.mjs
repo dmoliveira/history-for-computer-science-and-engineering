@@ -8,6 +8,7 @@ export default defineConfig({
   timeout: 60000,
   expect: { timeout: 8000 },
   reporter: 'list',
+  preserveOutput: 'failures-only',
   workers: 2,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

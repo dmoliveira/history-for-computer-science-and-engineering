@@ -19,6 +19,7 @@ test('Reader and teacher links point to existing files, editions and course acti
   const routes = new Set([
     '',
     'licenses.txt',
+    'epoch-offline.zip',
     ...['reader', 'workbook', 'atlas'].flatMap((key) => [key + '.html', key + '.pdf']),
     ...[
       '',
