@@ -26,6 +26,7 @@ test('Every era contains five core and three advanced studies with exercises and
     assert.equal(e.tasks.length, 3)
     assert.ok(transcripts[e.id].length > 100)
     assert.ok(readFileSync('public/art/era-' + (i + 1) + '.webp').length > 30000)
+    assert.ok(readFileSync('public/labs/' + e.id + '.jpg').length > 5000)
     assert.ok(readFileSync('public/media/' + e.id + '.mp3').length > 80000)
   })
   lessons.forEach((l) => {

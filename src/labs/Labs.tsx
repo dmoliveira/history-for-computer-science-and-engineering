@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import type { ComponentType } from 'react'
 import { ArrowRight, Box, Check, CheckCircle2, FlaskConical, RotateCcw } from 'lucide-react'
-import { art, eras, getLesson, labLessons, ordinal } from '../content/index.ts'
+import { eras, getLesson, labLessons, ordinal } from '../content/index.ts'
 import { Breadcrumbs, Heading, Next, Notes } from '../common.tsx'
 import { useStudent } from '../state.tsx'
 import { toggle } from '../progress.ts'
@@ -64,7 +64,7 @@ export default function Labs({ i }: { i: number }) {
         <div className="labs-grid">
           {eras.map((e, j) => (
             <a className="lab-card" href={'#/lab/' + e.id} key={e.id}>
-              <img src={art(j)} alt="" loading="lazy" />
+              <img src={'./labs/' + e.id + '.jpg'} alt="" loading="lazy" className={'preview-' + e.id} />
               <div>
                 <small>
                   {j === 2 ? <Box size={16} /> : <FlaskConical size={16} />} Era {ordinal(j + 1)} ·{' '}

@@ -3,7 +3,7 @@ import { geoAzimuthalEqualArea, geoPath } from 'd3-geo'
 import type { Lesson } from '../content/types.ts'
 import { land, grid } from './geography.ts'
 
-// Reference places are approximate. This even-area projection and the globe
+// Reference places are approximate. This equal-area projection and the globe
 // share the same present-day coastline data. Neither draws historical borders.
 const paths = new Map<string, { coast: string; lines: string }>()
 function regional(l: Lesson) {

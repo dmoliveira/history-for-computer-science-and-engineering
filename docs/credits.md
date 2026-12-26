@@ -14,6 +14,8 @@ The course draws on the two volumes of [OpenStax World History](https://openstax
 
 The nine original era and cover illustrations were generated with OpenAI ImageGen. The website uses locally served WebP editions. [The cover generator](../scripts/banner.mjs) sets the title, icon and a colour wash over the aqueduct image. Rebuild it using `node scripts/banner.mjs` after installing Chromium through Playwright.
 
+The [lab previews](../public/labs) show the actual interactive models. After building the site, use [the capture script](../scripts/lab-plates.mjs) with `node --experimental-strip-types scripts/lab-plates.mjs` to regenerate all eight. Append an era ID such as `industry` to capture just that lab. The aqueduct image also illustrates the survey if the 3D view is unavailable.
+
 All nine voice recordings are synthetic narrations of the scripts in [audio.ts](../src/content/audio.ts), created with OpenAI Sound. The eight era introductions and the opening film use those original recordings. The loom and Web films also use the associated era narration. The interface offers optional browser speech synthesis for lesson prose. Voice availability and whether speech is processed locally depend on the browser and chosen voice.
 
 The [film renderer](../scripts/films.mjs) draws the motion graphics programmatically using Canvas 2D and combines the frames and MP3 files with FFmpeg. The caption files are WebVTT. Regenerate the films with `npm run films` using an FFmpeg build with H.264, AAC and WebP support. Inspect all captions if a recording changes. The telegraph lab synthesises tones only when you press Play.

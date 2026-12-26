@@ -117,4 +117,4 @@ export default function Aqueduct() {
     </div>
   )
 }
-const artwork = './art/aqueduct.webp'
+const artwork = './labs/empires.jpg'

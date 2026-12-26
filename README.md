@@ -23,6 +23,10 @@ Epoch is a **free, self-paced world history course**. Begin with a stone flake a
 3. **Test** your estimate in the [3D aqueduct lab](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/empires). Turn the model, separate the stones and find the keystone. Change the length while holding the fall steady.
 4. **Revise** your answer. What would a surveyor need to know about the ground between the two endpoints? Save your response, try the knowledge check and bookmark the study.
 
+| [Survey an aqueduct](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/empires) | [Program a loom](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/industry) | [Route a packet](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/digital) |
+| :---: | :---: | :---: |
+| [![Stone piers and arched spans](public/labs/empires.jpg)](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/empires) | [![Warp threads form a repeating diagonal](public/labs/industry.jpg)](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/industry) | [![Messages on fast and slow paths](public/labs/digital.jpg)](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/digital) |
+
 ## 🧭 A course you can return to
 
 The [weekly workbook](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/1) guides you through **144 sessions**. Each pair starts with a source investigation and returns to the question through a second case. The final two weeks of each term are for a project draft and review. The [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan) pairs two 18-week terms each year. The **40 core lessons** form a shorter route. **24 advanced lessons** invite closer work with sources, models and competing explanations. You can also follow historical method, computing and information, engineering and infrastructure, or power and society.
