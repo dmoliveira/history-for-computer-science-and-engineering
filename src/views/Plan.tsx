@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   ArrowRight,
   BookOpen,
@@ -14,98 +13,15 @@ import { eras, getLesson, inEra, art, ordinal, discussion } from '../content/ind
 import { terms, phases, nextWeek, weekHref, weeks } from '../content/schedule.ts'
 import { toggle } from '../progress.ts'
 import { useStudent } from '../state.tsx'
-import { Breadcrumbs, Heading, LessonRow, Notes, Outside, eraPath } from '../common.tsx'
-export const paths = [
-  {
-    name: 'How to study history',
-    icon: BookOpen,
-    intro:
-      'Start with evidence, dating and historical argument. Practise comparing sources before working on a museum case.',
-    ids: [
-      'reading-traces',
-      'deep-time',
-      'mobility',
-      'foragers',
-      'ochre',
-      'settlement',
-      'judgment',
-      'photograph',
-    ],
-  },
-  {
-    name: 'Computing & information',
-    icon: Code2,
-    intro:
-      'Compare physical marks, mathematical procedures, punched cards and packets. Identify which conventions make a record readable.',
-    ids: [
-      'ochre',
-      'clay-accounts',
-      'sixty',
-      'maya-time',
-      'algebra',
-      'khipu',
-      'printing',
-      'loom',
-      'lovelace',
-      'telegraph',
-      'census',
-      'programming',
-      'internet',
-      'web',
-      'evaluation',
-    ],
-  },
-  {
-    name: 'Engineering & infrastructure',
-    icon: FlaskConical,
-    intro:
-      'Follow resources through supply chains and public works. Bring a sketchbook for assumptions, bottlenecks and units.',
-    ids: [
-      'farming',
-      'rooftops',
-      'nile',
-      'giza',
-      'indus',
-      'royal-road',
-      'aqueduct',
-      'monsoon',
-      'pacific',
-      'steam',
-      'railway-time',
-      'rail-workers',
-      'chips',
-      'apollo',
-      'energy',
-    ],
-  },
-  {
-    name: 'Power & society',
-    icon: Compass,
-    intro:
-      'Ask how people challenged the categories and institutions around them. Read at least one account from outside the authority in each case.',
-    ids: [
-      'oracle-bones',
-      'athens',
-      'rome-labour',
-      'sahel',
-      'zimbabwe',
-      'tenochtitlan',
-      'atlantic',
-      'haiti',
-      'frontier',
-      'cotton',
-      'voting',
-      'salt-march',
-      'deportations',
-      'bandung',
-      'evaluation',
-    ],
-  },
-]
-export function Plan() {
-  const [path, setPath] = useState(-1)
+import { Breadcrumbs, Heading, LessonRow, Notes, Outside, eraPath, Meter, Next } from '../common.tsx'
+import { themes, levels, studyPath, resumeIn } from '../content/tracks.ts'
+import type { Track } from '../content/tracks.ts'
+const icons = [BookOpen, Code2, FlaskConical, Compass]
+export function Plan({ track }: { track?: Track }) {
   const { p } = useStudent()
   const resume = nextWeek(p.weeks, p.lastWeek)
+  const remaining = track && resumeIn(track, p.track === track.id ? p.last : '', p.done)
+  const done = track?.ids.filter((id) => p.done.includes(id)).length ?? 0
   return (
     <div className="shell plan">
       <Heading eyebrow="Study plan" title="Choose a route">
@@ -113,24 +29,50 @@ export function Plan() {
         share one progress record.
       </Heading>
       <nav className="path-cards" aria-label="Study routes">
-        <button aria-pressed={path === -1} onClick={() => setPath(-1)}>
+        <a href="#/plan" aria-current={!track ? 'page' : undefined}>
           <Layers3 />
           Four-year plan<small>64 studies · 8 projects</small>
-        </button>
-        {paths.map((r, i) => (
-          <button key={r.name} aria-pressed={path === i} onClick={() => setPath(i)}>
-            <r.icon />
-            {r.name}
-            <small>{r.ids.length} studies</small>
-          </button>
+        </a>
+        {themes.map((r, i) => {
+          const Icon = icons[i]
+          return (
+            <a key={r.id} href={'#/plan/' + r.id} aria-current={track === r ? 'page' : undefined}>
+              <Icon />
+              {r.name}
+              <small>{r.ids.length} studies</small>
+            </a>
+          )
+        })}
+      </nav>
+      <nav className="level-routes" aria-label="Choose a level">
+        <span>By level</span>
+        {levels.map((r) => (
+          <a key={r.id} href={'#/plan/' + r.id} aria-current={track === r ? 'page' : undefined}>
+            {r.name} · {r.ids.length}
+          </a>
         ))}
       </nav>
-      {path >= 0 ? (
+      {track ? (
         <div className="route">
-          <h2>{paths[path].name}</h2>
-          <p>{paths[path].intro}</p>
-          {paths[path].ids.map((id) => (
-            <LessonRow withArt key={id} lesson={getLesson(id)!} />
+          <h2>{track.name}</h2>
+          <p>{track.intro}</p>
+          <div className="route-summary">
+            <div>
+              <strong>
+                {done} of {track.ids.length} complete
+              </strong>
+              <Meter value={done} total={track.ids.length} />
+            </div>
+            {remaining ? (
+              <Next path={studyPath(remaining, track.id)}>
+                {done || p.track === track.id ? 'Resume route' : 'Start route'}
+              </Next>
+            ) : (
+              <Next path="review">Review lessons</Next>
+            )}
+          </div>
+          {track.ids.map((id) => (
+            <LessonRow withArt key={id} track={track.id} lesson={getLesson(id)!} />
           ))}
         </div>
       ) : (

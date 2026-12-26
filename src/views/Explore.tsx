@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import { art, eras, films, inEra, lessons, ordinal, transcripts } from '../content/index.ts'
 import { exhibits, archivePath, archiveImage } from '../content/archive.ts'
+import { studyPath } from '../content/tracks.ts'
 import { due, nextStudy } from '../progress.ts'
 import { useStudent } from '../state.tsx'
 import { AudioIntro, Breadcrumbs, Heading, LessonRow, Meter, Modal, Next, eraPath } from '../common.tsx'
@@ -108,7 +109,7 @@ function Cover() {
           world.
         </p>
         <div className="actions">
-          <Next path={next ? 'lesson/' + next.id : 'review'}>
+          <Next path={next ? studyPath(next.id, p.track) : 'review'}>
             {next ? (hasStarted ? 'Continue learning' : 'Start learning') : 'Review lessons'}
           </Next>
           <button className="watch" onClick={() => showVideo(true)}>
@@ -183,7 +184,7 @@ function Results({ filter, query }: { filter: string; query: string }) {
               </a>
             </h2>
             {group.map((l) => (
-              <LessonRow key={l.id} lesson={l} />
+              <LessonRow key={l.id} track={filter.toLowerCase()} lesson={l} />
             ))}
           </section>
         )
@@ -209,7 +210,7 @@ export function Explore({ list }: { list: boolean }) {
             <span>
               <History size={19} /> {current ? 'Up next' : 'Course complete'}
             </span>
-            <a href={current ? '#/lesson/' + current.id : '#/library'}>
+            <a href={current ? '#/' + studyPath(current.id, p.track) : '#/library'}>
               {current?.title ?? 'See your progress'}
               <ArrowRight size={17} />
             </a>

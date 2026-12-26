@@ -14,6 +14,7 @@ import {
 import { art, eras, getLesson, inEra, lessons, ordinal } from '../content/index.ts'
 import { exhibitFor, archivePath } from '../content/archive.ts'
 import { weekFromKey, weekHref, phases, nextWeek, weeks } from '../content/schedule.ts'
+import { studyPath, trackFor } from '../content/tracks.ts'
 import { due, fresh, nextStudy, parseProgress } from '../progress.ts'
 import type { Progress } from '../progress.ts'
 import { useStudent } from '../state.tsx'
@@ -190,8 +191,10 @@ export function Library({ section }: { section: string }) {
       <div className="return-strip">
         {n ? (
           <>
-            <span>{p.last ? 'Continue learning' : 'First lesson'}</span>
-            <a href={'#/lesson/' + n.id}>
+            <span>
+              {trackFor(n.id, p.track)?.name ?? (p.last ? 'Continue learning' : 'First lesson')}
+            </span>
+            <a href={'#/' + studyPath(n.id, p.track)}>
               {n.title}
               <ArrowRight size={17} />
             </a>

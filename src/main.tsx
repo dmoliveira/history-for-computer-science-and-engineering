@@ -21,6 +21,7 @@ import './views.css'
 import { eras, getLesson, lessons, repo, donate } from './content/index.ts'
 import { terms } from './content/glossary.ts'
 import { exhibits, exhibitFor } from './content/archive.ts'
+import { getTrack, trackFor, tracks } from './content/tracks.ts'
 import { weekFromId } from './content/schedule.ts'
 import { StudentProvider, useStudent } from './state.tsx'
 import { Brand, Modal, Next, Outside } from './common.tsx'
@@ -61,6 +62,12 @@ const searchLinks = [
     href: 'lesson/' + l.id,
     kind: l.level + ' · ' + l.place,
     details: [l.topic, l.place, l.date, l.lead, l.story.join(' '), l.lens].join(' '),
+  })),
+  ...tracks.map((track) => ({
+    label: track.name,
+    href: 'plan/' + track.id,
+    kind: 'Study route',
+    details: track.intro,
   })),
   ...exhibits.map((item) => ({
     label: item.title,
@@ -335,21 +342,21 @@ function Footer() {
   )
 }
 function route() {
-  const [page = '', id = ''] = window.location.hash.replace(/^#\/?/, '').split('/')
-  return { page, id, routeKey: page + '/' + id }
+  const [page = '', id = '', slug = ''] = window.location.hash.replace(/^#\/?/, '').split('/')
+  return { page, id, slug, routeKey: page + '/' + id + '/' + slug }
 }
 type Route = ReturnType<typeof route>
-function Page({ page, id }: Route) {
+function Page({ page, id, slug }: Route) {
   const i = eras.findIndex((e) => e.id === id)
   const lesson = getLesson(id)
   if (page === '') return <Explore list={false} />
   if (page === 'lessons') return <Explore list />
   if (page === 'era' && i !== -1) return <Era i={i} />
-  if (page === 'lesson' && lesson) return <Study l={lesson} />
+  if (page === 'lesson' && lesson) return <Study l={lesson} track={trackFor(id, slug)} />
   if (page === 'archive' && (!id || exhibitFor(id))) return <Archive item={exhibitFor(id)} />
   if (page === 'timeline') return <Timeline initial={id} />
   if (page === 'labs' || (page === 'lab' && i !== -1)) return <Labs i={page === 'lab' ? i : -1} />
-  if (page === 'plan') return <Plan />
+  if (page === 'plan' && (!id || getTrack(id))) return <Plan track={getTrack(id)} />
   if (page === 'week' && weekFromId(id)) return <Workbook w={weekFromId(id)!} />
   if (page === 'project' && i !== -1) return <Project i={i} />
   if (page === 'community') return <Community />
@@ -402,19 +409,21 @@ function App() {
     const { page, id } = current
     const e = eras.find((e) => e.id === id)
     const name =
-      page === 'archive' && id
-        ? exhibitFor(id)?.title
-        : page === 'week' && weekFromId(id)
-          ? 'Week ' + id + ' · ' + weekFromId(id)!.title
-          : page === 'lesson'
-            ? getLesson(id)?.title
-            : page === 'era'
-              ? e?.title
-              : page === 'project'
-                ? e?.project
-                : page === 'lab'
-                  ? e?.lab
-                  : [...nav, ...other].find(([path]) => path === page)?.[1]
+      page === 'plan' && id
+        ? getTrack(id)?.name
+        : page === 'archive' && id
+          ? exhibitFor(id)?.title
+          : page === 'week' && weekFromId(id)
+            ? 'Week ' + id + ' · ' + weekFromId(id)!.title
+            : page === 'lesson'
+              ? getLesson(id)?.title
+              : page === 'era'
+                ? e?.title
+                : page === 'project'
+                  ? e?.project
+                  : page === 'lab'
+                    ? e?.lab
+                    : [...nav, ...other].find(([path]) => path === page)?.[1]
     document.title = page
       ? (name ?? 'Explore') + ' · Epoch'
       : 'Epoch · World history for CS and engineering'

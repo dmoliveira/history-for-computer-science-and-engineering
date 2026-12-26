@@ -134,7 +134,7 @@ test('Each era, thematic path and public discussion destination can be reached',
   await expect(page.locator('.term')).toHaveCount(8)
   for (const [i, num] of [8, 15, 15, 15].entries()) {
     await page
-      .locator('.path-cards button')
+      .locator('.path-cards a')
       .nth(i + 1)
       .click()
     await expect(page.locator('.lesson-row')).toHaveCount(num)

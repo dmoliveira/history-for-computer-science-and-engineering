@@ -29,7 +29,11 @@ Epoch is a **free, self-paced world history course**. Begin with a stone flake a
 
 ## 🧭 A course you can return to
 
-The [weekly workbook](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/1) guides you through **144 sessions**. Each pair starts with a source investigation and returns to the question through a second case. The final two weeks of each term are for a project draft and review. The [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan) pairs two 18-week terms each year. The **40 core lessons** form a shorter route. **24 advanced lessons** invite closer work with sources, models and competing explanations. You can also follow historical method, computing and information, engineering and infrastructure, or power and society.
+The [weekly workbook](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/1) guides you through **144 sessions**. Each pair starts with a source investigation and returns to the question through a second case. The final two weeks of each term are for a project draft and review. The [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan) pairs two 18-week terms each year. The [40 core lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/core) form a shorter route. The [24 advanced lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/advanced) invite closer work with sources, models and competing explanations.
+
+Pick a theme and use **Next in route** to follow it across eras. Your progress counts wherever a lesson appears.
+
+[Historical method](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/method) · [Computing and information](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/computing) · [Engineering and infrastructure](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/engineering) · [Power and society](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/society)
 
 | Year | Two eras | Experiments | Projects |
 | --- | --- | --- | --- |

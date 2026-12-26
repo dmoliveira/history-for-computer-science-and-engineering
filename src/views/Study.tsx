@@ -15,8 +15,10 @@ import {
   RotateCcw,
   TriangleAlert,
 } from 'lucide-react'
-import { eras, lessons, films, inEra, ordinal, discussion } from '../content/index.ts'
+import { eras, lessons, getLesson, films, inEra, ordinal, discussion } from '../content/index.ts'
 import { exhibitFor, archivePath, archiveImage } from '../content/archive.ts'
+import { studyPath } from '../content/tracks.ts'
+import type { Track } from '../content/tracks.ts'
 import type { Lesson } from '../content/types.ts'
 import { answerCheck, due, toggle } from '../progress.ts'
 import { useStudent } from '../state.tsx'
@@ -115,22 +117,30 @@ export function Checkpoint({
     </section>
   )
 }
-export function Study({ l }: { l: Lesson }) {
+export function Study({ l, track }: { l: Lesson; track?: Track }) {
   const { p, update, notice } = useStudent()
   const [watch, setWatch] = useState(false)
   const e = eras[l.era]
   const exhibit = exhibitFor(l.id)
   const film = films.find((v) => v.lesson === l.id)
   const done = p.done.includes(l.id)
-  const next = lessons[l.number],
-    prev = lessons[l.number - 2]
-  const isEnd = l.index === 7
+  const pos = track ? track.ids.indexOf(l.id) : l.number - 1
+  const next = track ? getLesson(track.ids[pos + 1]) : lessons[pos + 1],
+    prev = track ? getLesson(track.ids[pos - 1]) : lessons[pos - 1]
+  const isEnd = !track && l.index === 7
+  const pathTo = (id: string) => '#/' + studyPath(id, track?.id)
   const inquiry = terms[l.era][l.index * 2]
   const partner = terms[l.era][l.index * 2 + 1]
   const which = p.lastWeek === partner.key || p.weeks.includes(inquiry.key) ? partner : inquiry
   useEffect(() => {
-    update((s) => (s.last === l.id ? s : { ...s, last: l.id }))
-  }, [l.id, update])
+    update((s) => {
+      if (s.last === l.id && s.track === track?.id) return s
+      const current = { ...s, last: l.id }
+      if (track) current.track = track.id
+      else delete current.track
+      return current
+    })
+  }, [l.id, track, update])
   function mark() {
     update((s) => ({ ...s, done: toggle(s.done, l.id) }))
     notice(done ? 'Lesson reopened' : 'Lesson complete')
@@ -138,10 +148,17 @@ export function Study({ l }: { l: Lesson }) {
   return (
     <div className="shell reading">
       <Breadcrumbs
-        items={[
-          [e.title, 'era/' + e.id],
-          ['Lesson ' + (l.index + 1), ''],
-        ]}
+        items={
+          track
+            ? [
+                [track.name, 'plan/' + track.id],
+                ['Lesson ' + (pos + 1) + ' of ' + track.ids.length, ''],
+              ]
+            : [
+                [e.title, 'era/' + e.id],
+                ['Lesson ' + (l.index + 1), ''],
+              ]
+        }
       />
       <div className="columns reader">
         <article>
@@ -239,23 +256,27 @@ export function Study({ l }: { l: Lesson }) {
               {done ? <CheckCircle2 /> : <Check />}
               {done ? 'Completed · undo' : 'Mark complete'}
             </button>
-            {isEnd ? (
+            {track && !next ? (
+              <Next path={'plan/' + track.id}>Return to route</Next>
+            ) : isEnd ? (
               <Next path={'project/' + e.id}>Era project</Next>
             ) : (
-              <a className="btn soft" href={'#/lesson/' + next.id}>
-                Next lesson <ArrowRight />
-              </a>
+              next && (
+                <a className="btn soft" href={pathTo(next.id)}>
+                  {track ? 'Next in route' : 'Next lesson'} <ArrowRight />
+                </a>
+              )
             )}
           </div>
           <div className="split-links">
             {prev && (
-              <a href={'#/lesson/' + prev.id}>
+              <a href={pathTo(prev.id)}>
                 <ArrowLeft size={16} />
                 {prev.title}
               </a>
             )}
             {next && (
-              <a href={'#/lesson/' + next.id}>
+              <a href={pathTo(next.id)}>
                 {next.title}
                 <ArrowRight size={16} />
               </a>
@@ -281,11 +302,7 @@ export function Study({ l }: { l: Lesson }) {
             </a>
             <nav aria-label="Lessons in this era">
               {inEra(l.era).map((s) => (
-                <a
-                  key={s.id}
-                  aria-current={s.id === l.id ? 'page' : undefined}
-                  href={'#/lesson/' + s.id}
-                >
+                <a key={s.id} aria-current={s.id === l.id ? 'page' : undefined} href={pathTo(s.id)}>
                   <span>{p.done.includes(s.id) ? <Check size={14} /> : ordinal(s.index + 1)}</span>
                   {s.title}
                 </a>

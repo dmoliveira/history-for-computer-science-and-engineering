@@ -1,3 +1,4 @@
+import { studyPath } from './content/tracks.ts'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
@@ -184,12 +185,21 @@ export function CopyLink() {
 export function Meter({ value, total = 8 }: { value: number; total?: number }) {
   return <progress max={total} value={value} aria-label={value + ' of ' + total + ' lessons complete'} />
 }
-export function LessonRow({ lesson: l, withArt = false }: { lesson: Lesson; withArt?: boolean }) {
+export function LessonRow({
+  lesson: l,
+  withArt = false,
+  track,
+}: {
+  lesson: Lesson
+  withArt?: boolean
+  track?: string
+}) {
+  const to = '#/' + studyPath(l.id, track)
   const { p } = useStudent()
   const done = p.done.includes(l.id)
   return (
     <div className="lesson-row">
-      <a href={'#/lesson/' + l.id}>
+      <a href={to}>
         {withArt ? (
           <LocationMap lesson={l} />
         ) : (
@@ -213,7 +223,7 @@ export function LessonRow({ lesson: l, withArt = false }: { lesson: Lesson; with
         </div>
       </a>
       <Save lesson={l} />
-      <a className="row-arrow" href={'#/lesson/' + l.id} aria-label={'Open ' + l.title} tabIndex={-1}>
+      <a className="row-arrow" href={to} aria-label={'Open ' + l.title} tabIndex={-1}>
         <ChevronRight size={18} />
       </a>
     </div>

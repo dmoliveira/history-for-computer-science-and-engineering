@@ -694,7 +694,7 @@ textarea {
   font-size: 15px;
 }
 .stats a:hover,
-.path-cards button:hover {
+.path-cards a:hover {
   border-color: #a6907b;
 }
 .stats strong {
@@ -788,7 +788,7 @@ textarea {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
 }
-.path-cards button {
+.path-cards a {
   border-radius: 12px;
   border: 1px solid var(--edge);
   padding: 20px;
@@ -801,19 +801,19 @@ textarea {
   font-size: 17px;
   font-weight: 650;
 }
-.path-cards button[aria-pressed='true'] {
+.path-cards a[aria-current] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-.path-cards button svg {
+.path-cards a svg {
   color: var(--accent);
 }
 .path-cards small {
   margin-top: auto;
   font-weight: 420;
 }
-.path-cards button[aria-pressed='true'] :is(small, svg) {
+.path-cards a[aria-current] :is(small, svg) {
   color: #efdbc3;
 }
 .route {
@@ -924,7 +924,7 @@ textarea {
   .path-cards {
     gap: 8px;
   }
-  .path-cards button {
+  .path-cards a {
     padding: 15px;
     font-size: 16px;
   }
@@ -1158,18 +1158,18 @@ textarea {
   .path-cards {
     grid-template-columns: 1fr 1fr;
   }
-  .path-cards button {
+  .path-cards a {
     font-size: 15px;
     padding: 15px;
     gap: 9px;
   }
-  .path-cards button:first-child {
+  .path-cards a:first-child {
     grid-column: 1/-1;
     flex-direction: row;
     align-items: center;
     flex-wrap: wrap;
   }
-  .path-cards button:first-child small {
+  .path-cards a:first-child small {
     margin: 0 0 0 auto;
   }
   .route {
@@ -1453,5 +1453,58 @@ textarea {
   }
   .reader .archive-jump small {
     font-size: 11px;
+  }
+}
+
+.level-routes,
+.route-summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.level-routes {
+  font-size: 15px;
+  margin: 0 0 32px;
+}
+.level-routes span {
+  font-weight: 600;
+  color: var(--muted);
+}
+.level-routes a {
+  border: 1px solid var(--edge);
+  border-radius: 40px;
+  padding: 10px 16px;
+  background: var(--sheet);
+  font-weight: 600;
+}
+.level-routes a:hover {
+  border-color: #ad9880;
+}
+.level-routes a[aria-current] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #f7e8dc;
+}
+.route-summary {
+  justify-content: space-between;
+  margin: 24px 0;
+}
+.route-summary > div {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  width: min(330px, 100%);
+}
+@media (max-width: 560px) {
+  .level-routes {
+    gap: 7px;
+  }
+  .level-routes span {
+    width: 100%;
+  }
+  .level-routes a {
+    font-size: 13px;
+    padding: 10px 12px;
   }
 }
