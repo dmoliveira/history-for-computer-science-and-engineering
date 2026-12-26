@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
   ArrowRight,
@@ -172,7 +172,7 @@ function Header({ page }: { page: string }) {
       : page === 'project' || page === 'week'
         ? 'plan'
         : page
-  useEffect(() => {
+  useLayoutEffect(() => {
     function key(e: KeyboardEvent) {
       if (e.defaultPrevented) return
       if (e.key === 'Escape') showMenu(false)

@@ -71,6 +71,7 @@ test('A student can compare Lange’s exposures, keep a source note and retrieve
   page,
 }) => {
   await goto(page)
+  await expect(button(page, 'Search')).toBeVisible()
   await page.keyboard.press('/')
   await page.getByRole('searchbox').fill('two views of nipomo')
   await page.getByRole('searchbox').press('Enter')
