@@ -1,0 +1,40 @@
+export type Reading = { name: string; url: string }
+export interface Study {
+  id: string
+  title: string
+  date: string
+  year: number
+  place: string
+  coords: [number, number]
+  topic: string
+  lead: string
+  story: string[]
+  lens: string
+  prompt: string
+  sample: string
+  question: string
+  options: string[]
+  answer: number
+  reason: string
+  sources: Reading[]
+}
+export interface Lesson extends Study {
+  era: number
+  level: 'Core' | 'Advanced'
+  index: number
+  number: number
+  minutes: number
+}
+export interface Period {
+  id: string
+  title: string
+  span: string
+  alt: string
+  intro: string
+  project: string
+  brief: string
+  tasks: [string, string, string]
+  lab: string
+  labIntro: string
+  bridge: string
+}

@@ -1,0 +1,303 @@
+import type { Study } from './types.ts'
+
+export const studies: Study[] = [
+  {
+    id: 'uruk',
+    title: 'Why a city needs a memory',
+    date: 'c. 3300 BCE',
+    year: -3300,
+    place: 'Uruk',
+    coords: [45.64, 31.32],
+    topic: 'Urban life',
+    lead: 'At home you might remember who borrowed a jar. At Uruk, thousands of people relied on exchanges no one person could remember.',
+    story: [
+      'Uruk grew in the alluvial plain of southern Mesopotamia, in present-day Iraq. River channels carried water and goods. Grain was produced in surrounding fields, while timber and stone could come from far away. Large buildings, craft debris and standardised bowls survive together. Someone coordinated work across households, but the precise role of each institution remains debated.',
+      'A wall and a temple are easy to draw on a plan. Deliveries, obligations and arguments at the storehouse are harder to see. One theory links the mass-produced bevelled-rim bowls to rations. Other uses, including baking, have been proposed. A standard shape can tell us about production without settling every use.',
+    ],
+    lens: 'As a city grows, coordination can become a harder problem than construction. A shared container reduces some arguments over quantities. It cannot tell you who had the authority to fill it.',
+    prompt:
+      'Sketch three flows linking a field, a storehouse and a workshop. Mark where a physical measure helps and where a witness would still be useful.',
+    sample:
+      'Grain travels to the store, rations travel to the workshop and repaired tools return to the field. A bowl can standardise portions. A witness might confirm delivery or challenge a disputed count.',
+    question: 'What follows most securely from thousands of similar bowls?',
+    options: [
+      'Everyone received an equal ration',
+      'Each bowl belonged to the same temple',
+      'Production repeatedly followed a similar form',
+    ],
+    answer: 2,
+    reason:
+      'Repeated forms support a production pattern. The recipients and uses need independent evidence.',
+    sources: [
+      {
+        name: 'OpenStax · Ancient Mesopotamia',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/3-2-ancient-mesopotamia',
+      },
+      {
+        name: 'OpenStax · Early Civilizations',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/3-1-early-civilizations',
+      },
+    ],
+  },
+  {
+    id: 'clay-accounts',
+    title: 'Reading a clay account',
+    date: 'c. 3100 BCE',
+    year: -3100,
+    place: 'Southern Mesopotamia',
+    coords: [45.9, 31.1],
+    topic: 'Information systems',
+    lead: 'A lump of clay small enough to hold in one hand can preserve a transaction for five thousand years.',
+    story: [
+      'Look at the grain account in the Met collection. Its surface groups signs into compartments. Early writers drew shapes and impressed numerical signs in soft clay. In later cuneiform, a cut reed made characteristic wedges. Over time these writing traditions came to express names, sounds, stories and much else besides accounts.',
+      'A quantity meant little by itself. The commodity could affect the system of measures used to count it. If an account combines barley and emmer, a modern transcription needs to preserve which figure belongs to which grain and which readings are uncertain. A tidy total can erase that ambiguity.',
+    ],
+    lens: 'A table needs both values and definitions. Keep the mark you saw separate from the value you assigned it, so a later reader can correct your interpretation without destroying the evidence.',
+    prompt:
+      'Design a record for a damaged grain entry. List at least four fields and explain how you would enter an unreadable quantity.',
+    sample:
+      'Keep an image reference, commodity, original sign, proposed quantity, unit and confidence. Mark the quantity unknown with a reason. A zero would claim the store received nothing.',
+    question: 'Why is zero a poor replacement for a damaged number?',
+    options: [
+      'Early scribes recorded only names',
+      'Zero asserts a quantity the reader cannot establish',
+      'A damaged sign always means one unit',
+    ],
+    answer: 1,
+    reason:
+      'An unknown value and a measured absence answer different questions. Keep the distinction through later calculations.',
+    sources: [
+      {
+        name: 'The Met · Barley and emmer account',
+        url: 'https://www.metmuseum.org/art/collection/search/327384',
+      },
+      {
+        name: 'OpenStax · Ancient Mesopotamia',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/3-2-ancient-mesopotamia',
+      },
+    ],
+  },
+  {
+    id: 'nile',
+    title: 'Reading a floodplain',
+    date: 'c. 3000 BCE',
+    year: -3000,
+    place: 'Nile Valley',
+    coords: [31.25, 29.9],
+    topic: 'Water & power',
+    lead: 'A river can leave fertile silt on a field and erase the boundary between two farms on the same day.',
+    story: [
+      'Before modern dams, the Nile rose seasonally as rain fell upstream. As the flood withdrew, cultivators used moist soil along the valley. A low inundation could leave land dry. A very high one could damage settlements and irrigation works. Egypt’s geography concentrated many communities along a long, narrow corridor.',
+      'Boats could move heavy cargo between settlements. Administrators could estimate dues from land and expected production. Local knowledge mattered because neighbouring basins could flood differently. A kingdom’s ability to demand grain did not give it equal control over rainfall, channels and harvests.',
+    ],
+    lens: 'One gauge is a sample. Using its reading to set a tax for an entire valley assumes a relationship between water height and local output. Ask whose risk increases when the estimate is wrong.',
+    prompt:
+      'A gauge suggests a normal flood. One village reports a broken bank. Choose two independent checks before deciding how much grain to request.',
+    sample:
+      'Check the area actually inundated and compare a sample harvest with earlier local records. A second reading at the same gauge may improve precision without detecting a broken bank.',
+    question: 'What makes a single flood reading insufficient for a local harvest estimate?',
+    options: [
+      'Every high flood guarantees a poor crop',
+      'Water can reach different fields unevenly',
+      'A reliable gauge measures all harvests directly',
+    ],
+    answer: 1,
+    reason:
+      'A regional measurement must be connected to conditions at the field, including the state of local infrastructure.',
+    sources: [
+      {
+        name: 'OpenStax · Ancient Egypt',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/3-3-ancient-egypt',
+      },
+      {
+        name: 'OpenStax · Ancient Mesopotamia',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/3-2-ancient-mesopotamia',
+      },
+    ],
+  },
+  {
+    id: 'giza',
+    title: 'Building at Giza',
+    date: 'c. 2550 BCE',
+    year: -2550,
+    place: 'Giza',
+    coords: [31.13, 29.98],
+    topic: 'Project logistics',
+    lead: 'A stone at the top of a pyramid first had to arrive at the bottom. The story of that journey is a history of work.',
+    story: [
+      'The great pyramids at Giza were royal funerary monuments of Egypt’s Old Kingdom. Many blocks came from local quarries. Finer casing stone could arrive by water. The pyramid complex also included temples and causeways. Focusing only on the final height leaves out the settlements, food supply and skilled crews that made construction possible.',
+      'A surviving monument can constrain an explanation. Its stones have measurable sizes and positions. Those measurements alone do not settle which ramps builders used at every stage or the terms under which each person worked. Archaeologists bring tools, workers’ settlements and administrative records into the same argument.',
+    ],
+    lens: 'In a chain of operations the slowest sustained stage limits delivery. A hypothetical production rate can test whether a plan is internally plausible. It cannot establish that the plan was used.',
+    prompt:
+      'Suppose quarry crews prepare 90 blocks per day, boats deliver 60 and setters place 75. Estimate steady output after buffers fill. Which change would help first?',
+    sample:
+      'The chain delivers at most 60 per day. Increasing boat capacity to 80 would raise the limit to 75 at the setting stage. These teaching numbers describe no measured ancient schedule.',
+    question: 'Which evidence would most directly illuminate how crews were provisioned?',
+    options: [
+      'Food remains and accounts in a workers’ settlement',
+      'The height of the finished monument',
+      'The direction of its northern face',
+    ],
+    answer: 0,
+    reason:
+      'Food debris and ration records bear on provision. Geometry answers a different set of questions.',
+    sources: [
+      {
+        name: 'UNESCO · Memphis and its necropolis',
+        url: 'https://whc.unesco.org/en/list/86/',
+      },
+      {
+        name: 'OpenStax · Ancient Egypt',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/3-3-ancient-egypt',
+      },
+    ],
+  },
+  {
+    id: 'indus',
+    title: 'Drains beneath the streets',
+    date: 'c. 2500 BCE',
+    year: -2500,
+    place: 'Mohenjo-daro',
+    coords: [68.14, 27.33],
+    topic: 'Public infrastructure',
+    lead: 'What can a covered drain tell us about a city whose script remains undeciphered?',
+    story: [
+      'In the Indus civilisation, cities such as Mohenjo-daro used baked brick on a large scale. Many buildings had wells or bathing areas nearby. Smaller drains fed larger channels along streets. Covered sections and access points suggest that builders had to consider how water and sediment would leave a house.',
+      'Matching construction practices across many sites raise questions about shared knowledge, exchange and authority. Similar bricks could result from rules imposed by officials or habits spread by craftspeople. Without a secure reading of Indus inscriptions, naming a particular office responsible for streets would go beyond the evidence.',
+    ],
+    lens: 'A house drain works only if it meets the street channel at a compatible height. An interface can reveal coordination between builders even when the institution behind it is unknown.',
+    prompt:
+      'Draw three houses draining into a single street channel. Shade the homes affected by a blockage after the second junction and state your flow direction.',
+    sample:
+      'With flow from houses one to three, the first two risk backflow. The third joins downstream. This assumes no bypass and enough continued inflow to fill the blocked section.',
+    question: 'What is a sound inference from aligned household and street drains?',
+    options: [
+      'One named king designed the entire city',
+      'Builders coordinated water paths across properties',
+      'Every household had identical access to water',
+    ],
+    answer: 1,
+    reason:
+      'The joined channels preserve physical evidence of coordination. Their form does not identify the political arrangement.',
+    sources: [
+      {
+        name: 'UNESCO · Moenjodaro',
+        url: 'https://whc.unesco.org/en/list/138/',
+      },
+      {
+        name: 'OpenStax · The Indus Valley Civilization',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/3-4-the-indus-valley-civilization',
+      },
+    ],
+  },
+  {
+    id: 'sixty',
+    title: 'Calculating in sixties',
+    date: 'c. 1800 BCE',
+    year: -1800,
+    place: 'Old Babylonian cities',
+    coords: [44.42, 32.54],
+    topic: 'Number systems',
+    lead: 'Write the same two digits in two different positions and the quantity changes. Now remove the decimal point. What has the reader lost?',
+    story: [
+      'Mesopotamian scribes developed ways of recording place value using groups of sixty. Old Babylonian mathematical tablets preserve tables and worked problems, including exercises involving areas and shares. Regular access to a table could turn a difficult calculation into a series of familiar steps.',
+      'In a modern transcription, the pair 1,30 might be read as one sixty plus thirty units. In a different scale it could be one unit plus thirty sixtieths. Early notation did not always resolve the absolute scale on its own. Readers used the problem, its units and reasonable magnitudes to decide.',
+    ],
+    lens: 'Separating a value from its scale creates a portability problem. A number sent between programs or workshops needs a unit and a shared position for the fractional boundary.',
+    prompt:
+      'Treat 2,15 as two whole places in base sixty. Then treat the second group as a fraction. Convert both to decimal and compare their ratio.',
+    sample:
+      'Two sixties plus fifteen gives 135. Two plus fifteen sixtieths gives 2.25. Their ratio is 60. A single shift of the boundary changes the scale by one base.',
+    question: 'If the last group in 3,30 is fractional, what is the value?',
+    options: ['3.5', '3.3', '210'],
+    answer: 0,
+    reason: 'Thirty is half of sixty. The value 210 would put both groups on the whole-number side.',
+    sources: [
+      {
+        name: 'British Museum · Babylon, a teaching resource (PDF)',
+        url: 'https://www.britishmuseum.org/sites/default/files/2019-10/Babylon_Teachers_Resource.pdf',
+      },
+      {
+        name: 'OpenStax · From Old Babylon to the Medes',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/4-1-from-old-babylon-to-the-medes',
+      },
+    ],
+  },
+  {
+    id: 'judgment',
+    title: 'A king’s rules in stone',
+    date: 'c. 1750 BCE',
+    year: -1750,
+    place: 'Babylon',
+    coords: [44.42, 32.54],
+    topic: 'Law & authority',
+    lead: 'A tall stone shows a king facing a seated god. Below the image are lines of decisions. How much can they tell us about a day in court?',
+    story: [
+      'Hammurabi ruled Babylon in the eighteenth century BCE. The monument associated with him presents cases involving households, property, injuries and work. Penalties could depend on a person’s status. The image and royal framing make a public claim about the ruler’s relationship to justice.',
+      'Some cases describe what should happen if a builder’s house collapses. That makes the monument valuable for studying ideas about responsibility. A case collection cannot tell us how often houses collapsed or how judges handled every dispute. For practice we would seek trial records, contracts or letters about particular conflicts.',
+    ],
+    lens: 'An if–then rule hides choices about whose losses count and how facts are established. Translating a rule into a decision tree can reveal its assumptions. It does not turn a royal ideal into an observed outcome.',
+    prompt:
+      'Draw a builder-liability rule with three inputs. Name one input a court would have to investigate and a document that could help.',
+    sample:
+      'Use responsibility for construction, kind of damage and identity of the injured person. A contract could help establish who built the house, while witnesses might contest why it failed.',
+    question: 'What kind of claim can the monument support directly?',
+    options: [
+      'How a ruler publicly represented justice',
+      'The actual annual rate of building failures',
+      'That every local court reached the same verdict',
+    ],
+    answer: 0,
+    reason:
+      'A prescriptive monument records an ideal and categories of judgment. Counts and consistent enforcement need other records.',
+    sources: [
+      {
+        name: 'Musée du Louvre · The Code of Hammurabi',
+        url: 'https://www.louvre.fr/en/the-code-of-hammurabi',
+      },
+      {
+        name: 'OpenStax · From Old Babylon to the Medes',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/4-1-from-old-babylon-to-the-medes',
+      },
+    ],
+  },
+  {
+    id: 'oracle-bones',
+    title: 'Questions preserved in bone',
+    date: 'c. 1250 – 1046 BCE',
+    year: -1200,
+    place: 'Anyang',
+    coords: [114.32, 36.12],
+    topic: 'Archives',
+    lead: 'A ruler asks about rain. A diviner applies heat to a prepared bone. Which parts of the exchange can survive?',
+    story: [
+      'At late Shang centres in what is now northern China, specialists used animal shoulder blades and turtle shells in divination. Heat produced cracks that people interpreted. Inscriptions could record a date, a charge put to the diviner, a prediction and sometimes what followed. These objects preserve early evidence for writing in China.',
+      'The archive contains questions about harvests, warfare, illness and royal ancestors. It reflects the concerns of people with access to court ritual. Many other questions were spoken in places where no inscribed bone was made. Even among surviving examples, missing outcomes complicate a comparison of predictions.',
+    ],
+    lens: 'An archive of forecasts may record outcomes selectively. Before estimating accuracy, ask how cases entered the archive and whether verification was equally likely after a success and a failure.',
+    prompt:
+      'Of 100 fictional predictions, 30 have recorded outcomes and 24 of those agree. Give the observed agreement and extreme bounds for the complete set.',
+    sample:
+      'The verified subset agrees in 24 of 30 cases, or 80%. If all missing outcomes disagree the total is 24%. If all agree it reaches 94%. Neither extreme is an estimate of actual Shang practice.',
+    question: 'What prevents treating 80% as the accuracy of the entire set?',
+    options: [
+      'Recording an outcome might depend on the result',
+      'Thirty cases can never be divided by a hundred',
+      'An inscription guarantees verification',
+    ],
+    answer: 0,
+    reason:
+      'Selective follow-up can bias a measured rate even when every recorded case is read correctly.',
+    sources: [
+      {
+        name: 'OpenStax · Ancient China',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/5-1-ancient-china',
+      },
+      {
+        name: 'OpenStax · Primary Sources',
+        url: 'https://openstax.org/books/world-history-volume-1/pages/1-2-primary-sources',
+      },
+    ],
+  },
+]
