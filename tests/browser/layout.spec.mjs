@@ -13,6 +13,9 @@ const primary = [
   'archive/photograph',
   'archive/clay-accounts',
   'plan',
+  'plan/core',
+  'plan/computing',
+  'lesson/loom/computing',
   'project/empires',
   'week/1',
   'week/46',
@@ -49,18 +52,29 @@ test('Every lesson has the correct heading, check, reading links and bookmark co
     await fit(page)
   }
 })
-test('Accessibility scan of primary pages and labs', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'One automated accessibility pass per build')
-  test.setTimeout(120000)
-  const failures = []
-  for (const route of [...primary, ...labPages]) {
-    await goto(page, route)
-    await expect(page.locator('main h1')).toHaveCount(1)
-    if (labPages.includes(route)) await expect(page.locator('.controls')).toBeVisible()
-    await page.evaluate(() => document.fonts.ready)
-    const { violations } = await new AxeBuilder({ page }).analyze()
-    for (const v of violations)
-      failures.push([route, v.id, v.nodes[0].target, v.nodes[0].failureSummary])
-  }
-  expect(failures).toEqual([])
-})
+// Group the scans so that a slow page cannot hide failures in another section.
+for (const [section, routes] of [
+  ['reading and exploration', primary.slice(0, 8)],
+  ['study tools and reference', primary.slice(8)],
+  ['experiments', labPages],
+]) {
+  test('Accessibility scan of ' + section, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'One automated accessibility pass per build')
+    test.setTimeout(180000)
+    const failures = []
+    for (const route of routes) {
+      await test.step(route || 'home', async () => {
+        await goto(page, route)
+        await expect(page.locator('main h1')).toHaveCount(1)
+        if (labPages.includes(route)) await expect(page.locator('.controls')).toBeVisible()
+        if (route === 'lab/empires')
+          await expect(page.locator('.stone')).not.toContainText('Loading 3D view')
+        await page.evaluate(() => document.fonts.ready)
+        const { violations } = await new AxeBuilder({ page }).analyze()
+        for (const v of violations)
+          failures.push([route, v.id, v.nodes[0].target, v.nodes[0].failureSummary])
+      })
+    }
+    expect(failures).toEqual([])
+  })
+}
