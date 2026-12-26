@@ -117,7 +117,7 @@ export const eras: Period[] = [
   {
     id: 'signals',
     title: 'An age of signals',
-    span: '1900 – 1945',
+    span: '1844 – 1945',
     alt: 'A radio tower rises above a city at twilight.',
     intro:
       'Broadcasts, censuses and bureaucracies made mass coordination possible. Examine the political choices behind the messages, the categories and the silences.',
