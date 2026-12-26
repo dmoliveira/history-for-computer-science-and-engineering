@@ -1,0 +1,192 @@
+.atlas {
+  background: #eae6da;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: center;
+  margin-top: 24px;
+  overflow: hidden;
+  scroll-margin: 18px;
+}
+.globe {
+  padding: 16px 26px 24px;
+  background: radial-gradient(ellipse at center, #29474b, #122e36);
+  color: white;
+}
+.globe > svg {
+  width: 100%;
+  max-height: 430px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.globe > svg:active {
+  cursor: grabbing;
+}
+.globe .spot {
+  cursor: pointer;
+}
+.globe .spot:hover circle:last-child {
+  fill: #c64717;
+}
+.globe-bar,
+.time-slider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.globe-bar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 37px;
+  min-width: 39px;
+  padding: 4px 10px;
+  border-radius: 30px;
+  border: 1px solid #ffffff63;
+  font-size: 14px;
+}
+.globe-bar button:hover {
+  background: #ffffff20;
+}
+.globe-bar svg {
+  width: 18px;
+}
+.moment {
+  padding: clamp(24px, 4vw, 60px);
+}
+.moment .eyebrow {
+  margin: 0;
+}
+.moment h2 {
+  margin: 16px 0 14px;
+}
+.moment p {
+  font: 400 21px/1.58 var(--serif);
+  margin: 22px 0 28px;
+}
+.time-slider {
+  padding: 20px;
+  border: 1px solid var(--edge);
+  background: var(--sheet);
+  margin: 18px 0;
+  border-radius: 12px;
+}
+.time-slider input {
+  width: 100%;
+  min-width: 10px;
+  cursor: pointer;
+}
+.time-slider span {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.map-caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 16px 0 36px;
+}
+.map-caption svg {
+  margin-top: 3px;
+}
+.timeline-table button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1.6fr 1fr 24px;
+  text-align: left;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 22px;
+  border-top: 1px solid var(--edge);
+}
+.timeline-table button:hover,
+.timeline-table button[aria-current] {
+  background: #eee6d6;
+}
+.timeline-table button span:first-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+.timeline-table button strong {
+  font: 530 21px var(--serif);
+}
+.comparison {
+  padding: 24px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+}
+.comparison a {
+  display: flex;
+  gap: 20px;
+  margin: 18px 0;
+  align-items: center;
+  padding: 16px;
+  background: var(--sheet);
+  border-radius: 12px;
+}
+.comparison h3 {
+  margin: 6px 0;
+}
+.comparison img {
+  width: 25%;
+  border-radius: 9px;
+}
+@media (max-width: 780px) {
+  .atlas {
+    grid-template-columns: 1fr;
+  }
+  .globe > svg {
+    max-height: 300px;
+  }
+  .timeline-table button {
+    grid-template-columns: 1fr auto;
+    padding: 14px 10px;
+    gap: 5px;
+  }
+  .timeline-table button span {
+    font-size: 14px;
+  }
+  .timeline-table button strong {
+    grid-row: 2;
+  }
+  .timeline-table button svg {
+    grid-row: 1/3;
+    grid-column: 2;
+  }
+  .time-slider {
+    padding: 10px;
+    gap: 6px;
+  }
+  .comparison a {
+    display: block;
+    padding: 10px;
+  }
+  .comparison img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    margin-bottom: 15px;
+  }
+  .comparison {
+    padding: 12px;
+  }
+  .moment p {
+    font-size: 18px;
+    margin: 13px 0;
+  }
+  .moment h2 {
+    font-size: 29px;
+    margin: 7px 0;
+  }
+  .moment {
+    padding: 17px;
+  }
+  .moment .actions {
+    gap: 8px;
+  }
+}
