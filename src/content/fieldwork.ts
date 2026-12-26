@@ -1,403 +1,334 @@
-/** Each investigation is followed by a fresh problem linking two studies.
+/** Each investigation leads to a return visit with a second lesson.
  * The final entry gives a check for the student's own draft. */
-export type Assignment = [
-  investigation: string,
-  relatedLesson: string,
-  comparison: string,
-  reflection: string,
-]
+export type Assignment = [investigation: string, relatedLesson: string, reflection: string]
 
 export const fieldwork: Record<string, Assignment> = {
   // 1 · Human origins
   'reading-traces': [
     'Choose one object pictured by the Smithsonian. Sketch its outline and label three features before reading the caption. Use a second colour to add what the caption tells you. Mark the one thing the picture alone could never establish.',
     'photograph',
-    'Imagine someone crops your drawing so that only a cutting edge remains. Which claims survive? Compare that choice with selecting a single photograph from a longer sequence. Make a pair of labels for the full and cropped views.',
     'A crop can show texture more clearly while hiding scale or neighbouring evidence. A strong label identifies one specific loss and explains why the loss changes a claim.',
   ],
   'deep-time': [
     'Compare the label “about 300,000 years ago” with the flint study’s weighted average. Record the measured material, the event dated, the reported uncertainty and one condition for transferring that age to a fossil. Which of those four facts disappears on the label?',
     'maya-time',
-    'Prepare a test sheet for a museum that wants to sort fossil ages, BCE dates and counts of Maya days. Give one example in each format. Which two operations should the software refuse until someone supplies a reference point?',
     'A duration of 360 days gives no starting date. “Years ago” also needs a reference year. Preserve the original expression even after conversion so another reader can check it.',
   ],
   mobility: [
     'Plot Al Wusta and a second find named in the migration reading. Use dots for reported finds, dashes for possible routes and a different symbol for evidence of water. Which part of your route could change without contradicting either find?',
     'pacific',
-    'Design two separate legends, one for evidence that travellers reached a place and one for evidence of how they navigated. Test both on a proposed crossing. What would be misleading about a single solid arrow?',
     'An object at the destination supports contact more readily than it identifies a route, crew, direction or technique. Give an example of independent evidence for one of those extra claims.',
   ],
   foragers: [
     'Read how the Border Cave team identified the plant remains. Make a table with separate rows for gathering, carrying, heating and eating. Match each activity to a trace in the report or mark it as inferred. Where might a stone-tool inventory miss a step?',
     'rome-labour',
-    'Write two short museum captions about work. One must rely on preserved materials and the other on a public monument. Identify one missing worker in each case as a possibility. Explain why each absence arose differently.',
     'Decay is a physical filter. A dedication also reflects a choice about whom to credit. A missing name or fibre leaves uncertainty about participation.',
   ],
   farming: [
     'Use the study’s abstract to compare two regions of Southwest Asia. Record the evidence for cultivating wild cereals separately from the evidence for domesticated plants. Where would a single “start of farming” date hide a difference?',
     'clay-accounts',
-    'Design a record that distinguishes seed from food when both look identical. Test the record with one spoiled delivery and a second delivery that changes its intended use. Who can authorise the correction?',
     'Counting a seed allocation as an ordinary meal can make today’s ledger balance while placing next season at risk. Show the old entry, reason, authority and revised balance.',
   ],
   ochre: [
     'Look at the Blombos object before reading its interpretation. Trace a small cluster of marks, record where lines intersect and write one question about their sequence. Does the catalogue settle it?',
     'khipu',
-    'Hand a reader a drawing of a marked object without its key. Ask for a description. Then provide a proposed key and ask what would disprove it. Compare which features of a cord and of an engraved surface are easy to lose in a flat drawing.',
     'A drawing can lose depth, colour, twist, spacing or damage. A pattern can be intentional even when its meaning remains open.',
   ],
   rooftops: [
     'Use the excavation team’s guide to draw a row of adjacent houses and a side view of one entry route. Distinguish traces of the outer walls from the reconstructed path of a person. Where would you look for evidence that a route was shared?',
     'indus',
-    'Compare a roof crossing with a shared drain. Draw a failing link in each and show who would need to cooperate to restore service. Could the physical layout tell you how an argument about repairs was settled?',
     'The plan constrains access and flow. Rules for paying, entering or scheduling repairs require additional evidence. A shared structure can work under more than one arrangement.',
   ],
   settlement: [
     'Read “The First Urban Societies”. Apply two definitions of city to one named settlement. Classify the proposed causes as background conditions, immediate triggers or reinforcing effects. Use the causation diagrams to question one arrow.',
     'uruk',
-    'Suppose a new excavation dates a large workshop to a century before a proposed central store. Revise two causal explanations for specialisation in Uruk. Which part of the old explanation could still be true?',
     'The later building cannot cause the earlier workshop to open. It might help an existing craft expand, or it might replace an older store that left fewer traces.',
   ],
   // 2 · The first cities
   uruk: [
     'Compare the explanation of work at Uruk with the residue study from Shakhi Kora. Put site, object, surviving trace and proposed use in separate columns. Which inference could travel between the two sites and which needs a local test?',
     'giza',
-    'Compare supplying an ordinary workshop with supplying a monument. Draw a line for daily demand and another for peak demand. Which evidence could distinguish a seasonal surge in workers from a permanently larger population?',
     'Storage capacity, occupation layers and short-lived camps answer different questions. Explain which proposed trace could be produced by either pattern.',
   ],
   'clay-accounts': [
     'Read the Met catalogue and inspect the tablet in the visual archive. Separate visible marks from the suggested commodities and the direction of transfer. Now design a spreadsheet that preserves a confident reading of one field and uncertainty in another.',
     'census',
-    'An ancient commodity entry and a census field both appear blank. Give each blank three possible meanings. Write an import rule that preserves the difference between zero, an unreadable mark and a category that was never offered.',
     'Store the value separately from the reason it is missing. Keep a link to the original record. Counts by category depend on which reasons enter the denominator.',
   ],
   nile: [
     'Find the discussion of the measurements on the Palermo Stone. Make two columns for what survives and what the author proposes it means. Then use the Nile map to mark two locations where you would want a local observation before estimating a harvest.',
     'monsoon',
-    'A local gauge is reliable but an upstream report is late. Compare the choice of releasing grain with that of dispatching a vessel on seasonal winds. Propose one reversible action and one deadline for each.',
     'A reserve can buy time. Waiting for a report can also cost a sailing season. Explain how the cost of delay depends on the next opportunity to act.',
   ],
   giza: [
     'Trace the journey of a cargo in Merer’s journal. Mark the papyrus findspot with a different symbol. Compare this journey with the excavators’ plan of the settlement at Giza. Where does evidence about transport end and a reconstruction of on-site work begin?',
     'rail-workers',
-    'A manager claims that moving more stone per day means working conditions improved. Test the claim against a railway project. Make a two-column report showing one production measure and one source about labour conditions for each project.',
     'Throughput could rise with additional crews, equipment or longer shifts. A source about workloads or injuries bears on a different claim. State where a comparison across centuries breaks down.',
   ],
   indus: [
     'Inspect the street drain in the photograph. Sketch one course of bricks and use the description to reconstruct what once lay above it. Draw an arrow for the flow you predict. What measurements could test that direction? Which repairs might change it?',
     'aqueduct',
-    'Compare moving water into a city and removing it from a household. Sketch one block at which each depends on an upstream neighbour. Which maintenance tasks can remain local and which require coordination beyond the block?',
     'Slope must be tested along the route. A working house outlet can still fail at a downstream obstruction. An inlet can fail before water reaches the neighbourhood.',
   ],
   sixty: [
     'Sketch the square on YBC 7289. Use the transcription to locate the factor 1;24,51,10. Evaluate 1 + 24/60 + 51/3600 + 10/216000, square the result and compare it with 2. Label the punctuation you supplied.',
     'maya-time',
-    'Design three conversion tests that would catch a programmer using the same multiplier at every step of both systems. Include a carry, an ambiguous group and a value one step below a boundary.',
     'A test around 18 winals exposes an assumption that every Maya unit uses a factor of twenty. For base sixty, test both a carry and the location of the fractional boundary.',
   ],
   judgment: [
     'Compare the image at the top of the Louvre stele with provisions 229 and 232 in translation. Describe a form of authority communicated by the image and a distinction made by the provisions. What evidence could show how a court acted in practice?',
     'ashoka',
-    'Compare two public statements of royal authority. Write a viewing guide that asks about placement, intended audience, language and enforcement. Point to one kind of everyday record that could challenge the public message.',
     'A proclamation can show what a ruler wished to communicate. Disputes, correspondence or local practice are needed to study who followed the message.',
   ],
   'oracle-bones': [
     'In the translated inscription 15A about Lady Hao, label the charge, the king’s prediction and the reported outcome. Separate the description of the birth from its evaluation. Whose voice is missing? Identify one label the modern editors have supplied.',
     'evaluation',
-    'Imagine 40 preserved predictions with 10 recorded outcomes. Compare observed accuracy with testing a classifier on a selected group. What two tables would a reader need before trusting a single percentage?',
     'One table describes who enters the sample and who is missing. The second gives outcomes within each observed group. An accurate calculation on recorded cases can still hide selection.',
   ],
   // 3 · Classical empires
   'royal-road': [
     'Read Herodotus 5.52 and 8.98. List what comes from the route description and what comes from the courier story. Sketch two handovers and a river crossing. Why do two passages here still count as one author’s testimony?',
     'internet',
-    'Send two messages across four relays. Delay the first one at the second stop. Compare a courier carrying both letters with two packets routed independently. Give a case where earlier delivery and correctly ordered delivery conflict.',
     'A fast second message may need to wait for a missing instruction. Sequence numbers can help a receiver recognise the gap. A historical relay requires its own evidence about identification and ordering.',
   ],
   athens: [
     'Find the passage on Pericles and jury pay in part 27 of the Athenian Constitution. Which institution is being described? Compare the textbook account of the Assembly. Separate eligibility, actual participation and what this later author thought motivated the change.',
     'voting',
-    'Make a three-row chart for two political settings with categories for residents, eligible participants and actual voters. Report one ratio that can be compared and one that cannot. Explain what would make an apparent increase ambiguous.',
     'A rising share among eligible participants can coincide with fewer people being eligible. Keep the year, place, eligibility rule and denominator beside the percentage.',
   ],
   ashoka: [
     'Read edict XIII, especially the passages on Kalinga and the forest communities. Paraphrase an expression of remorse and a warning. How might each sound to a court official and to a community facing conquest? Keep your imagined responses separate from the text.',
     'broadcast',
-    'Design a test for whether a proclamation and a radio message actually reached an intended audience. Separate physical availability, understanding and agreement. Which of the three is hardest to reconstruct in each period?',
     'An inscription surviving or a signal reaching a district establishes a possibility. Responses from listeners or local changes can add evidence, though neither proves universal agreement.',
   ],
   qin: [
     'Read the translated inscription on the Han ladle. Give the object’s dynasty, the authority named and what the measure was supposed to do. Draft a second label explaining which evidence you would still need from a Qin market in 221 BCE.',
     'railway-time',
-    'Make a transition plan for towns using different weights and stations keeping different times. Give each entry a date, place and convention. How would you recover a transaction dated during the overlap?',
     'An older convention may persist locally after a decree. A record with a unit, location, date and stated version allows more reliable comparison than a number plus a national date.',
   ],
   aqueduct: [
     'Find the endpoints and mean gradient on the monument page. Sketch a river crossing in profile. Label the whole route and the shorter bridge separately. Compare the implied total drop with the rounded 12 m used in the lab. Which inputs limit your precision?',
     'indus',
-    'Use the survey lab to halve the fall while keeping distance constant. Compare the remaining margin for a local rise with that of a short urban drain. Design a list of three field measurements that a reconstruction would need.',
     'Halving the fall halves the mean grade. Endpoint heights alone hide local rises, silt and changes of section. Measure intermediate elevations against the same datum and state the units.',
   ],
   'rome-labour': [
     'Read the edition of Regina’s inscription, RIB 1065. List what the Latin text tells you about Regina and Barates. Compare it with the shorter Palmyrene text. Write a caption that leaves room for the perspectives of Regina and the unnamed maker.',
     'cotton',
-    'Compare the public face of a monument with a finished textile. Trace each backwards through three steps. Write one label identifying a connection to coerced work and another explaining exactly where the evidence stops.',
     'Name the documented labour relationship and its location. A general history of coercion cannot identify the legal status of every person who handled a particular object.',
   ],
   'maya-time': [
     'Compare two consecutive Long Count dates in the Smithsonian converter or work on paper from 0.0.0.17.19 to the following day. Transcribe the fields that change. Which rule triggers the second carry? What extra information would turn the result into a CE date?',
     'railway-time',
-    'Propose a database for dated inscriptions and railway logs. Include the original expression, conversion rule and uncertainty. Give an example in which sorting by the printed first number would put events in the wrong order.',
     'An original sequence or local clock reading can depend on a convention. A conversion should be reversible enough to audit, including the reference used and its limits.',
   ],
   aksum: [
     'Compare two coin illustrations and record the metal, date, ruler where identified and symbols. Mark the mint and the port of Adulis separately on a sketch. Which part of a proposed journey could a findspot establish? What would still be uncertain?',
     'zimbabwe',
-    'Compare a coin and an imported bead as evidence of exchange. Write three increasingly ambitious claims about contact, route and control. Name the extra evidence needed for each step up.',
     'Local discovery supports the movement of an object. Identifying the specific route, intermediaries or political control needs additional finds, dates or records.',
   ],
   // 4 · Medieval networks
   baghdad: [
     'In section 4 of the Stanford essay, find De Interpretatione and the Prior Analytics. Build separate records for work, translator, language and uncertainty. Compare your records with an account focused on the House of Wisdom. Which connections disappear?',
     'lovelace',
-    'Compare a translator who chooses new mathematical vocabulary with an annotator who adds a worked algorithm. Write a credit line for each contribution. What would disappear if the catalogue listed only the original author?',
     'Translation and commentary may require choices that change how a reader can use an idea. Identify one such choice without claiming that every later use came from one intermediary.',
   ],
   monsoon: [
     'Read lines 7–9 in the English translation of T-S 12.320. Draw one arrow for goods and another for news of a loss. Mark the seasonal wait described in the regional reading. Which part of your diagram is an inference about the season?',
     'steam',
-    'Replan the same imaginary voyage for a sail route and an engine-driven route. Treat wind, fuel stops and delays as separate constraints. Draw a case where a faster crossing still gives a later arrival.',
     'A late departure, refuelling stop or missing berth can erase a speed advantage. Identify which constraint changes and which supporting infrastructure remains necessary.',
   ],
   song: [
     'Copy the date and the action described by each author for the move to state issue. Create a two-entry timeline that preserves both claims. What contemporary record would distinguish authorisation from circulation? Label any proposed reconciliation as a hypothesis.',
     'silver',
-    'Compare a worn coin with a paper promise after the issuer loses authority. List the cost of checking each object, the evidence for its value and the effect of distance from the place of issue.',
     'A coin may retain valued material but still require testing. A paper claim may depend on redemption or continued acceptance. State whose confidence matters in each step.',
   ],
   sahel: [
     'Read the opening of al-Umari’s account. Diagram the chain from the Cairo visit to an informant, the author, the translators and you. Compare one claim with a trade map. Which detail depends most on what an informant remembered?',
     'royal-road',
-    'Use the caravan model to create a tie between two routes. Choose one for a ruler carrying a command and another for a merchant carrying fragile goods. What missing information could reverse your choices?',
     'A three-day delay at the well can produce a tie. Cost, safety, load, relay support and the chance of a closure can differentiate routes with the same travel time.',
   ],
   pacific: [
     'Compare one heading cue in Finney’s voyage account with the way Nainoa Thompson describes learning to navigate. Make a diagram and then give an oral explanation without the diagram. What would need demonstration aboard a canoe?',
     'charts',
-    'Design an exhibit pairing a star reference with a coastal chart. Give each a favourable situation and one situation in which information is missing. Include the training a person would need to use either safely.',
     'Both representations depend on observation and learned conventions. A diagram may preserve a bearing while omitting the timing, viewpoint and local experience needed to apply it.',
   ],
   algebra: [
     'Find the four strips in the translated proof or in figures 1–3 of the MacTutor biography. Draw the construction and compare it with the two-strip exercise. Mark which operations appear in the text, which are your drawings and which symbols you added.',
     'programming',
-    'Write a specification that two people could use to carry out the procedure independently. Give a permitted input, a boundary case and an input outside the stated domain. Compare this with making an early computer execute instructions.',
     'A procedure can be precise in prose. Machine execution additionally requires a representation, a way to supply values and a defined response when a value falls outside the allowed range.',
   ],
   zimbabwe: [
     'Compare the Great Enclosure with a piece of imported porcelain or a bead. Write one caption about masonry and one about exchange. Why would a claim about the builders need evidence beyond a traded object? Include the effect of a colonial interpretation.',
     'giza',
-    'A travel guide attributes both sets of stone structures to unknown outsiders on the strength of a distant trade connection. Write a correction. Explain how a historian could test claims about methods of construction at each place.',
     'Possessing imported goods establishes contact. Local building sequences, tool marks, material sources and settlement history bear more directly on construction.',
   ],
   plague: [
     'Read the final paragraph of Boccaccio’s plague account. Record the number, months, geographical boundary and his next question. What is this passage trying to make the reader feel? Name one independent record with a comparable unit and period.',
     'census',
-    'A tax roll loses a quarter of its entries. A census changes the definition of a household the following year. Draw three possible paths from lived events to the records. Which comparison would let you separate a rule change from a population change?',
     'A fall in entries can reflect deaths, movement, exemptions, changing boundaries or lost pages. Look for overlapping years with stable definitions and an independent series.',
   ],
   // 5 · Oceans and encounters
   printing: [
     'Use the BnF entry for Jikji. Record the date, technique and surviving portion of the 1377 and 1378 editions. Which evidence challenges a story in which movable type immediately replaces blocks? Compare the dates with the Gutenberg Bible.',
     'web',
-    'Describe the journey of one correction in a printed edition and on a website. Use the print lab to estimate the labour cost of replacing a small run. Which copies might retain the error after an editor fixes the master?',
     'An amended source file or new setting changes future copies. Existing impressions, local downloads and cached pages may persist. Describe how readers would identify the version they hold.',
   ],
   melaka: [
     'Find the shahbandars in the sultanate account. Draw one map for a merchant seeking a port official before 1511 and a second for a visitor using the heritage record. Mark the dates of two features that cannot safely be placed on both maps.',
     'monsoon',
-    'A port wins traffic even though it lengthens a voyage. Design a table comparing waiting time, repairs, markets, security and customs. Which single observation would distinguish a seasonal refuge from a preferred trading centre?',
     'Duration of a stop alone is ambiguous. Repeated exchanges, storage, repair records or descriptions of merchants staying through the season could help distinguish motives.',
   ],
   tenochtitlan: [
     'Open Book 12, folio 53r. Compare the English renderings of the Nahuatl and Spanish headings for chapter 29. Who is named and how is the illness described? Then place the epidemic on a timeline with the later siege. Keep the manuscript date distinct.',
     'rooftops',
-    'Compare a reconstructed route through a settlement with a route over a causeway. Draw the effect of one closure on movement. Write a paragraph explaining what a connectivity diagram misses about alliances and coercion during a siege.',
     'A connected path can be politically inaccessible. Control, provisions, violence and choices by local groups determine who can actually use it. The much earlier roof model illustrates a method, far removed from the events.',
   ],
   exchange: [
     'Inspect the maize woodcut in Fuchs’s herbal. Record the book’s place and date, then a detail of the plant. Use the Atlantic reading to sketch the history behind it. Mark which places are documented and which are possible stops. What would show repeated cultivation?',
     'farming',
-    'Two communities receive the same seed in the same season. Draft two plausible five-year histories in which cultivation spreads at different rates. For each, specify a trace that could survive in a store, field or account.',
     'People may adopt a crop for different purposes or combine it with local practices. Tools, labour, authority and environmental conditions affect outcomes. A first arrival supplies no adoption rate.',
   ],
   atlantic: [
     'For one region and period in SlaveVoyages, distinguish embarkations, disembarkations and estimates. If the table is unavailable, sketch those fields without filling in numbers. Read the opening of Equiano’s chapter II. What relationship does a row fail to record?',
     'photograph',
-    'Prepare editorial guidance for pairing a statistical table with a personal account. Compare the choice of a representative quotation with the choice of a frame from a photographic series. Explain how to respect a person’s agency and the limits of each source.',
     'Explain why the source was selected, keep its creator and context visible, and avoid implying that one life stands for every person in an estimate. Use only testimony with clear provenance and permission for the proposed use.',
   ],
   khipu: [
     'Use object 1940.469 to sketch attachment order and spacing. Separate visible features, information from the catalogue and proposed interpretations. If a cord disappears behind another, record the uncertainty. What would a list of numerical values lose?',
     'loom',
-    'Build two records for an arrangement of cords and for a chain of punched cards. Reverse the order in both records. Describe the evidence needed before treating a changed order as a changed instruction or meaning.',
     'For the model loom, rows have an explicit playback rule. A particular khipu can preserve several kinds of relationships. An orderly structure alone cannot establish that it ran as a mechanical program.',
   ],
   silver: [
     'Use the Potosí study to distinguish drafted and hired work. Next sketch a route from a mine to a possible market in Asia using the Manila account. Give each connection a date range and confidence level. Where does evidence for a particular shipment run out?',
     'chips',
-    'A collector has the place of minting on a coin and the place of assembly on a circuit board. Trace one material in each backwards. Which documents could establish the source of the material or the people who processed it?',
     'A final production mark can identify one stage. Mixed batches, recycling and several intermediaries weaken origin claims. Include an evidence gap alongside the route you propose.',
   ],
   charts: [
     'Open Vellum 12 or its description in the Library of Congress guide. Determine where north lies. Sketch the roses around Sicily and mark a short coastal stretch. Write separate labels for a navigator and a curator. Why might they describe different details?',
     'royal-road',
-    'Convert the coast into a list of stops connected by possible journeys. Compare your list with a road itinerary. Which questions become easier to answer, and which warnings about direction, distance or hazards disappear?',
     'A network makes connectivity easy to inspect. Its edges can suppress bearing, changing conditions and the distinction between a drawn relation and an observed journey.',
   ],
   // 6 · The industrial age
   steam: [
     'Use the museum account to draw a cycle before and after adding a separate condenser. Mark where heat enters and leaves in different colours. Explain which technical problem the design addresses and which question about factory use it leaves open.',
     'energy',
-    'Compare two claims about efficiency, one per engine and one per computing job. Give fictional figures for a more efficient device that raises total consumption. State the period, number of devices, workload and omitted costs.',
     'A 25% reduction per job combined with twice as many jobs gives 150% of the initial total under constant overhead. Explain how utilisation, manufacturing or fuel supply could change the result.',
   ],
   haiti: [
     'Read the opening and signatures in the Admiralty translation of the declaration. Identify who pledges what, to whom, and where this copy was preserved. Place the 1791 uprising and 1794 decree beside the document. Which participants are absent from the signatures?',
     'salt-march',
-    'Compare how a legal demand became collective action in two movements. For each, identify who organised, who communicated and how an authority responded. Name one feature of the struggles that would make a direct analogy misleading.',
     'Keep the agency of enslaved and formerly enslaved revolutionaries visible. Armed revolution against slavery and organised civil disobedience against colonial law occurred under distinct forms of power.',
   ],
   cotton: [
     'Read source 1 and its transcript in the National Archives packet. Draw the interval from Friday morning to Saturday afternoon. Which breaks have a known duration? Separate the boys’ reported words, the inspector’s actions and your calculation. Could one report measure national compliance?',
     'loom',
-    'A mill installs a new design mechanism. Draw a before-and-after task list for pattern preparation, machine operation and repair. Evaluate a claim that faster pattern changes reduced labour across the whole textile chain.',
     'Time saved during weaving may shift effort into card production, maintenance or increased demand for raw cotton. Keep upstream coerced labour visible when defining the boundary of a productivity measure.',
   ],
   'railway-time': [
     'Look for the 1847 recommendation and the date given for Exeter in the clock catalogue. Draw a chain from the Greenwich time ball to two watches. How could you tell whether a difference came from a rate error or an intentional local offset?',
     'telegraph',
-    'Two stations report receiving a signal before its recorded departure. List three explanations and one check for each. How would the test change if one timestamp came from a clock with a known offset?',
     'Check local standards, clock drift and transcription errors before interpreting a time difference. A shared reference reduces one ambiguity while signalling and recording delays remain.',
   ],
   frontier: [
     'Find Prospect or Toongabbie in both records. Identify one colonial description and a modern act of commemoration. Design a legend that distinguishes a place where resistance occurred from a place where it is remembered. What relationships to Country does a property map omit?',
     'rail-workers',
-    'Prepare captions for two maps showing different settler expansion projects. Identify whose movement became easier and whose access was constrained. Choose one locally grounded source that could correct each official map.',
     'A property survey and a transport map may both obscure existing relationships to land. Preserve the distinct communities, histories of resistance and legal settings in your captions.',
   ],
   loom: [
     'Compare James Heywood’s card sets with the museum explanation of the loom. Draw the path from a design to a lifted thread. Label the parts you can see on the model, the roles you infer and the features simplified in Epoch’s eight-column lab.',
     'lovelace',
-    'Punch a diagonal on the loom and make a second card sequence with the rows reversed. Explain why repeated selection can reproduce a pattern. Which extra operations would be needed to evaluate a changing numerical result?',
     'A repeating pattern can be specified in advance. Calculating with earlier results requires representing values, selecting operations and storing or transmitting intermediate values. Name one place where the analogy fails.',
   ],
   lovelace: [
     'Open Note G and find the diagram for the numbers of Bernoulli. Follow one numbered operation from its inputs to a stored result. If the image is unavailable, use the surrounding account of repeated operations. Which parts describe a plan and which would require a running machine to test?',
     'programming',
-    'Give a peer three arithmetic instructions with one ambiguity. Record two possible traces, correct the specification, then compare the work with the tasks required to prepare an early electronic computer.',
     'A trace can show that a particular interpretation computes a result. It leaves hardware timing, reliability and execution untested. Identify which line you changed and why.',
   ],
   'rail-workers': [
     'Compare the 1869 commemoration with figure 7 in Connie Young Yu’s essay. What does the family account add to the payroll? Use the park history to name one consequence for Indigenous peoples that a ceremony photograph or payroll would miss.',
     'photograph',
-    'An editor has room for one ceremonial image and one document. Choose a companion document that changes how viewers understand participation. Explain why the composition of a public photograph cannot be used as a worker census.',
     'Attendance, invitation, camera position and editorial selection all shape the frame. A payroll, letter or organised protest might tell a different story. Describe one limitation of that second source too.',
   ],
   // 7 · An age of signals
   telegraph: [
     'Use the Library of Congress item description to reconstruct the four tapes. Label direction, recording location and people involved. If the catalogue is unavailable, start with the lesson and mark which claims you still need to verify. Could a later timing standard identify the handwriting?',
     'internet',
-    'Use the signal lab to send two short words. Remove the gap between the words in a written copy. Compare this ambiguity with receiving a stream of packets without sequence information. What convention restores each missing distinction?',
     'A telegraph receiver needs the timing boundary. A receiver reconstructing a sequence needs the order and boundaries defined by the protocol. The lab uses international timing, which differs from historical American Morse practice.',
   ],
   'total-war': [
     'Find the July 1915 procession and the 1918 franchise change in the museum timeline. Compare what each event established. Which wage earners might have been eligible to work but ineligible to vote? Mark what you need to know beyond a person’s job.',
     'cotton',
-    'An industrial report treats a rise in output as evidence of improved conditions. Create a counter-reading using food, working hours, wages or caring responsibilities. Which two measures could be compared across these periods with the fewest assumptions?',
     'The same unit can conceal changes in hours, purchasing power or the definition of a worker. A strong answer explains what is counted and identifies a specific missing group.',
   ],
   broadcast: [
     'Locate the two British licence counts in the museum article. Record date, unit and location. Sketch two different listening patterns that fit the same totals. What would you ask a household about a particular programme before counting it as part of an audience?',
     'web',
-    'Plan a study of the audience for a 10-minute broadcast and a web page. Compare receiver counts, household diaries, request logs and interviews. Invent one case where reach doubles but the number of devices stays constant.',
     'A receiver may serve a group. A single page visit may trigger several requests, or a cached copy may serve a reader without a fresh request. Use a second measure to estimate people.',
   ],
   'salt-march': [
     'Use the chronology to separate arrival at Dandi from the breaking of the salt law. Compare the Dandi and Bhimrad captions in Karlekar’s essay. Add a separate location for women’s organising in Bombay. What story would a route ending at Dandi miss?',
     'ashoka',
-    'Compare a march that moves from place to place with a public statement fixed in stone. Identify two different routes by which someone far from either site could learn about it. What would be evidence of disagreement?',
     'Reception can be traced through local reporting, correspondence, criticism or changes in behaviour. The existence of a route for a message establishes neither agreement nor a single interpretation.',
   ],
   deportations: [
     'Use the opening points of the museum overview to identify who ordered and carried out deportations and what “resettlement” concealed. Write in your own words. The overview is sufficient. You may skip the testimony and all images.',
     'census',
-    'Write an archive note on the dangers of reading an imposed category as a person’s own description. Explain the distinct purpose of a routine census and a record created in the persecution and deportation of Jews during the Holocaust. Use the museum account to keep the perpetrators and victims visible.',
     'Identify who imposed the label, under what power and for what purpose. Distinguish administrative wording from lived experience. Avoid equating unlike events or inventing a survivor’s voice to fill a gap.',
   ],
   census: [
     'Read dwelling inquiries A, B and C in the enumerator instructions. Draw a dwelling with three families and seven people. Where does each total belong? Trace one number from the original schedule to a hypothetical count. Identify two ways a correct circuit could still produce a misleading table.',
     'clay-accounts',
-    'A card is torn and a tablet has a broken corner. Devise a correction log for both. Which facts can be reconstructed from a duplicate, which might be bounded by totals and which must remain unresolved?',
     'A total can constrain a missing entry when the accounting relationship is established. Mark reconstructions separately, preserve the damaged original and record who made the inference.',
   ],
   voting: [
     'Compare the amendment’s wording with the account of Bethune’s September 1920 registration drive. Name one protection in the constitutional text and one barrier in Florida. What evidence beyond a list of registered voters could reveal an unsuccessful attempt to register?',
     'athens',
-    'Explain why the proportion among people who voted can disagree with the proportion among people entitled to vote. Add a third population left out by the entitlement rule. Compare the historical reasons for exclusion with attention to time and place.',
     'Law, registration, actual access and recorded turnout answer different questions. Avoid treating ancient citizenship and modern constitutional rights as equivalent categories.',
   ],
   photograph: [
     'First compare versions 1 and 1a in the Library of Congress guide. Then compare the two exposures in the visual archive. Describe one change made after exposure and one difference in the camera’s viewpoint. Which question about sequence do the negative numbers leave open?',
     'reading-traces',
-    'Write an object label in two passes. First limit yourself to what is visible in one exposure. Then add context from the archive. Compare your revisions with the case for deliberate flaking made from a group of stone finds.',
     'A sequence can reveal selection and context. A group of flakes can support a shared origin. Neither makes every motive, experience or sequence of decisions directly observable.',
   ],
   // 8 · The digital world
   programming: [
     'Read Bartik’s interview on setting switches and fitting the trajectory problem to the machine. Compare the Manchester account of a program held in memory. Draw where the instructions resided in each example. Which decisions still required programmers?',
     'loom',
-    'Create a record of three successive changes to an instruction. Compare editing a chain of cards with changing instructions in memory. What would you preserve so that a second person could reproduce the earlier output?',
     'A version of the instructions needs its input and the conventions of the machine. The initial state, card order or setup may matter as much as the changed instruction.',
   ],
   bandung: [
     'Mark two promises in section A.2 of the Bandung communiqué. Compare the US diplomatic history and the account of non-alignment. Which promise receives less attention in the summaries? Name a record that would show implementation after the meeting.',
     'chips',
-    'A fictional government can import finished electronics or train engineers to maintain imported production equipment. Under each option, list dependencies that survive after purchase. Explain how diplomatic priorities might change the evaluation.',
     'Funding, spare parts, technical knowledge and supplier relationships can outlast an agreement. Label the procurement case as a modern exercise. It does not establish what any delegate proposed at Bandung.',
   ],
   chips: [
     'Compare Kilby’s demonstrator and Noyce’s design. Put substrate, connections, demonstration date, filing date and evidence of manufacture in separate columns. Mark unknowns. Which one-word claim of “first” would collapse two different engineering achievements?',
     'steam',
-    'Compare the cost of a redesigned engine with a redesigned circuit. Build a two-row budget with a one-off investment, running cost and production volume. Include the cost of unsuccessful units in the circuit case.',
     'A lower cost per successful unit can coexist with a higher initial outlay. Say whether you compare units fabricated, units that pass inspection or useful work delivered.',
   ],
   internet: [
     'Read the deadline and milestones in RFC 801. Compare them with the Internet Society’s retrospective account of the transition. Mark a proposed action, a reported outcome and a question requiring evidence from an individual host. Why can a deadline alone tell you little about compliance?',
     'monsoon',
-    'Run the packet lab with and without a retry. Compare waiting for a missing packet with waiting for the next suitable departure. Draw both as time diagrams. What assumption makes the network able to recover on a much shorter cycle?',
     'A model retry has a stated trigger and another transmission opportunity. A ship may wait on a seasonal constraint, crew or cargo. Use the analogy to compare delay, then name its limit.',
   ],
   web: [
     'Find the discussion of trees in the 1989 proposal. Draw one project with two collaborators, first as a tree and then as a set of links. Compare your drawing with CERN’s later history. Which problem did the link solve and which dependency did it leave?',
     'printing',
-    'Design a preservation plan for a course page and a printed pamphlet. For each, record edition, date, supporting resources and a method for detecting missing content. Test the plan by comparing this lesson with the print reader.',
     'The reader preserves prose, links and exercises while omitting the live model. File formats, outside references and unrecorded revisions create different preservation problems from a missing printed sheet.',
   ],
   apollo: [
     'Start at 102:38:26 in NASA’s transcript. Make separate columns for spoken words, later annotations and the programmer’s 1994 account. Mark the decision to continue. Which facts that explain the alarm became available only after that exchange?',
     'railway-time',
-    'Compare two records of the same event with different clock origins. Add a small reporting delay to one. Explain how a historian might align a voice transcript and a machine log without claiming false precision.',
     'Use a shared event visible in both series as a reference. Record clock offsets and reporting delays separately. If two intervals overlap, the available resolution may leave their order uncertain.',
   ],
   evaluation: [
     'In table 4, select one classifier and compare its overall and subgroup error rates. Recalculate a difference in percentage points. Then read the follow-up abstract. What would you have to hold constant to compare two releases of a service over time?',
     'oracle-bones',
-    'A curator has more outcomes for one category than another. Build a fictional table with two groups and some missing outcomes. Show how the overall result changes after reweighting. Describe one uncertainty that reweighting cannot remove.',
     'Reweighting changes the contribution of the observed groups. It cannot recover missing cases or validate the labels used. Keep the study’s task, date and choice of categories attached to the claim.',
   ],
   energy: [
     'Compare the IEA equipment chart with figure 5.5 of the US report. Label the geography, publication year, units, equipment boundary and first projected year for each. Explain why a global forecast and an earlier national estimate cannot establish a present-day share.',
     'cotton',
-    'Finish the course by drawing two supply chains, one for a metre of cloth and one for a digital request. Add a labour relationship, an energy input and an omitted cost to each. Choose a boundary and defend what it lets a reader compare.',
     'A careful comparison follows what the accounting system includes and excludes. Preserve the different historical conditions of labour. A common diagram is a tool for asking questions, without making the two systems morally or technically equivalent.',
   ],
 }

@@ -71,7 +71,7 @@ export function Citations({ lesson, paragraph }: { lesson: Lesson; paragraph: nu
   )
 }
 
-export function Readings({ lesson, returnLinks = false }: { lesson: Lesson; returnLinks?: boolean }) {
+export function Readings({ lesson }: { lesson: Lesson }) {
   return (
     <ol className="reading-list">
       {lesson.sources.map((r, i) => (
@@ -85,24 +85,23 @@ export function Readings({ lesson, returnLinks = false }: { lesson: Lesson; retu
             <p className="ref-note">{r.note}</p>
             <div className="ref-actions">
               <CopyReference work={r} />
-              {returnLinks &&
-                r.supports?.map((paragraph, _, points) => (
-                  <button
-                    key={paragraph}
-                    className="ref-action"
-                    type="button"
-                    onClick={() => focusAt('cite-' + i + '-' + paragraph)}
-                    aria-label={
-                      (points.length === 1 ? 'Back to passage · paragraph ' : 'Back to paragraph ') +
-                      paragraph +
-                      ', source ' +
-                      (i + 1)
-                    }
-                  >
-                    <ArrowUp size={14} />
-                    {points.length === 1 ? 'Back to passage' : 'Paragraph ' + paragraph}
-                  </button>
-                ))}
+              {r.supports?.map((paragraph, _, points) => (
+                <button
+                  key={paragraph}
+                  className="ref-action"
+                  type="button"
+                  onClick={() => focusAt('cite-' + i + '-' + paragraph)}
+                  aria-label={
+                    (points.length === 1 ? 'Back to passage · paragraph ' : 'Back to paragraph ') +
+                    paragraph +
+                    ', source ' +
+                    (i + 1)
+                  }
+                >
+                  <ArrowUp size={14} />
+                  {points.length === 1 ? 'Back to passage' : 'Paragraph ' + paragraph}
+                </button>
+              ))}
             </div>
           </div>
         </li>

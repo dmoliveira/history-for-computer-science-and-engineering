@@ -20,16 +20,18 @@ export function Outline({ items }: { items: Destination[] }) {
 
 export function Chapter({ lesson, weekly = false }: { lesson: Lesson; weekly?: boolean }) {
   const Heading = weekly ? 'h3' : 'h2'
-  const headings = lesson.headings ?? {}
+  const headings = lesson.headings
   const outline: Destination[] = Object.entries(headings).map(([n, name]) => ['passage-' + n, name])
-  if (outline.length) {
-    if (weekly) outline.push(['investigation', 'Investigate'], ['source-note', 'Source note'])
-    else
-      outline.push(['evidence', 'Sources'], ['practice', 'Practice'], ['checkpoint', 'Knowledge check'])
-  }
+  if (weekly)
+    outline.push(
+      ['investigation', 'Investigate'],
+      ['source-note', 'Source note'],
+      ['week-notebook', 'Notebook'],
+    )
+  else outline.push(['evidence', 'Sources'], ['practice', 'Practice'], ['checkpoint', 'Knowledge check'])
   return (
     <>
-      {outline.length > 0 && <Outline items={outline} />}
+      <Outline items={outline} />
       <div className="prose">
         <p className="lead">{lesson.lead}</p>
         {lesson.story.map((paragraph, i) => (

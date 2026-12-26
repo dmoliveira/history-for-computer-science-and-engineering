@@ -185,8 +185,15 @@ test('Navigation and the reader work on a narrow screen and with JavaScript disa
     await offline.locator('noscript a[href="./reader.html"]').click()
     await expect(offline.locator('article')).toHaveCount(64)
     await expect(offline.locator('section')).toHaveCount(8)
-    await offline.locator('article#aqueduct summary').click()
-    await expect(offline.locator('#aqueduct details strong')).toBeVisible()
+    const practice = offline.locator('#practice-aqueduct')
+    const exercise = lessons.find((l) => l.id === 'aqueduct').workshop
+    await practice.getByText('Compare your answer', { exact: true }).click()
+    await expect(practice.locator('details strong')).toBeVisible()
+    await practice.getByText('See a hint', { exact: true }).click()
+    await expect(practice.locator('details').getByText(exercise.hint)).toBeVisible()
+    await practice.getByText('Show the solution', { exact: true }).click()
+    await expect(practice.locator('details').getByText(exercise.solution)).toBeVisible()
+    await fit(offline)
   } finally {
     await offline.close()
   }

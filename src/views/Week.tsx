@@ -14,6 +14,7 @@ import {
 import { art, eras, getLesson, labLessons, ordinal } from '../content/index.ts'
 import { exhibitFor, archivePath } from '../content/archive.ts'
 import { evidence } from '../content/evidence.ts'
+import { projectGuide } from '../content/projects.ts'
 import { fieldwork } from '../content/fieldwork.ts'
 import { phases, terms, weekHref, weeks } from '../content/schedule.ts'
 import type { Week } from '../content/schedule.ts'
@@ -24,84 +25,78 @@ import { useStudent } from '../state.tsx'
 import { toggle } from '../progress.ts'
 import './week.css'
 
-function Studio({ w }: { w: Week }) {
-  const e = eras[w.era],
-    l = w.lesson
-  if (!l)
-    return w.phase === 'build' ? (
-      <>
-        <section>
-          <h2>
-            Define the question <small>15 min</small>
-          </h2>
+function ProjectWeeks({ w }: { w: Week }) {
+  const e = eras[w.era]
+  const guide = projectGuide(w.era)
+  const draft = w.phase === 'build'
+  return (
+    <>
+      <section id="project-case" tabIndex={-1}>
+        <h2>
+          {draft ? 'Define the question' : 'Return with fresh eyes'} <small>15 min</small>
+        </h2>
+        <h3>{guide.title}</h3>
+        <p>{draft ? guide.case : guide.objection}</p>
+        <ul className="note-works" aria-label="Sources for this example">
+          {guide.readings.map((work) => (
+            <li key={work.url}>
+              <Outside href={work.url}>{work.name}</Outside>
+            </li>
+          ))}
+        </ul>
+        {draft ? (
           <p>{e.tasks[0]}</p>
-          <a className="link" href={'#/era/' + e.id}>
-            Return to the era <ArrowRight />
-          </a>
-        </section>
-        <section>
-          <h2>
-            Make a first version <small>35 min</small>
-          </h2>
-          <p>{e.tasks[1]}</p>
-          <a className="link" href={'#/project/' + e.id}>
-            Open the project checklist <ArrowRight />
-          </a>
-        </section>
-        <section>
-          <h2>
-            Leave a question <small>10 min</small>
-          </h2>
-          <p>
-            Identify a decision you want a reader to challenge. Keep a dated first version with a source
-            list. Use the space below for your reasoning or a description of a drawing you made
-            elsewhere.
-          </p>
-        </section>
-      </>
-    ) : (
-      <>
-        <section>
-          <h2>
-            Return with fresh eyes <small>15 min</small>
-          </h2>
-          <p>
-            Read last week’s draft. Find a claim a reader could reasonably doubt. Trace it to the object,
-            document or calculation that supports it. If there is a gap, mark it.
-          </p>
+        ) : (
           <a className="link" href={weekHref(weeks[w.number - 2])}>
             Reopen the draft <ArrowRight />
           </a>
-        </section>
-        <section>
-          <h2>
-            Revise the project <small>30 min</small>
-          </h2>
-          <p>{e.tasks[2]}</p>
+        )}
+      </section>
+      <section id="project-work" tabIndex={-1}>
+        <h2>
+          {draft ? 'Make a first version' : 'Revise the project'} <small>30 min</small>
+        </h2>
+        <p className="case-task">{draft ? guide.task : guide.check}</p>
+        <details className="example project-sample">
+          <summary>{draft ? 'See a first draft' : 'Compare a revision'}</summary>
+          <p>{draft ? guide.draft : guide.revision}</p>
+        </details>
+        <p>{draft ? e.tasks[1] : e.tasks[2]}</p>
+        <a className="link" href={'#/project/' + e.id}>
+          Open the project checklist <ArrowRight />
+        </a>
+      </section>
+      <section>
+        <h2>
+          {draft ? 'Leave a question' : 'Make a connection'} <small>15 min</small>
+        </h2>
+        {draft ? (
           <p>
-            If you are studying alone, write the strongest objection you can think of before replying to
-            it.
+            Save a dated copy with your sources. Which claim would you most like another reader to
+            challenge? Write it in your notebook and give the evidence for it.
           </p>
-          <a className="link" href={'#/project/' + e.id}>
-            Record project milestones <ArrowRight />
-          </a>
-        </section>
-        <section>
-          <h2>
-            Make a connection <small>15 min</small>
-          </h2>
-          <p>{e.bridge}</p>
-          <p>
-            Finish with a before-and-after example of how your work changed. Keep a copy with your
-            sources. You can share a version without private notes in the community.
-          </p>
-          <a className="link" href="#/community">
-            Find the discussion rooms <ArrowRight />
-          </a>
-        </section>
-      </>
-    )
-  const [inquiry, related, comparison, reflection] = fieldwork[l.id]
+        ) : (
+          <>
+            <p>{e.bridge}</p>
+            <p>
+              Compare your two versions. Quote one sentence you changed and explain which evidence or
+              objection led you to revise it. If you share your work, leave out private notes.
+            </p>
+            <a className="link" href="#/community">
+              Find the discussion rooms <ArrowRight />
+            </a>
+          </>
+        )}
+      </section>
+    </>
+  )
+}
+
+function Studio({ w }: { w: Week }) {
+  const e = eras[w.era]
+  const l = w.lesson
+  if (!l) return <ProjectWeeks w={w} />
+  const [inquiry, related, reflection] = fieldwork[l.id]
   const pair = getLesson(related)!
   const [numbers, record, interpretation, limit] = evidence[l.id]
   const item = exhibitFor(l.id)
@@ -110,9 +105,9 @@ function Studio({ w }: { w: Week }) {
     <>
       <section>
         <h2>
-          Read the case <small>15 min</small>
+          Read the case <small>20 min</small>
         </h2>
-        {l.headings ? <Chapter lesson={l} weekly /> : <p>{l.lead}</p>}
+        <Chapter lesson={l} weekly />
         <a className="link" href={'#/lesson/' + l.id}>
           <BookOpen />
           Open the lesson and knowledge check <ArrowRight />
@@ -120,7 +115,7 @@ function Studio({ w }: { w: Week }) {
       </section>
       <section className="sources" id="investigation" tabIndex={-1}>
         <h2>
-          Investigate <small>30 min</small>
+          Investigate <small>25 min</small>
         </h2>
         <p>{inquiry}</p>
         {item && (
@@ -128,9 +123,9 @@ function Studio({ w }: { w: Week }) {
             Inspect the visual source · {item.title} <ArrowRight />
           </a>
         )}
-        <Readings lesson={l} returnLinks={!!l.headings} />
+        <Readings lesson={l} />
         <SourceLink lesson={l} />
-        {l.workshop && <Exercise problem={l.workshop} />}
+        <Exercise problem={l.workshop} />
       </section>
       <section id="source-note" tabIndex={-1}>
         <h2>
@@ -190,22 +185,16 @@ function Studio({ w }: { w: Week }) {
         <h2>
           Compare the evidence <small>35 min</small>
         </h2>
-        {visit ? (
-          <>
-            {[l, pair].map((caseStudy, i) => {
-              const note = visit.notes[i]
-              const source = caseStudy.sources[note.source - 1]
-              return (
-                <div className="case-reading" key={caseStudy.id}>
-                  <p>{note.text}</p>
-                  <Outside href={source.url}>{source.name}</Outside>
-                </div>
-              )
-            })}
-          </>
-        ) : (
-          <p>{comparison}</p>
-        )}
+        {[l, pair].map((caseStudy, i) => {
+          const note = visit.notes[i]
+          const source = caseStudy.sources[note.source - 1]
+          return (
+            <div className="case-reading" key={caseStudy.id}>
+              <p>{note.text}</p>
+              <Outside href={source.url}>{source.name}</Outside>
+            </div>
+          )
+        })}
         <div className="compare-pair">
           {[l, pair].map((s) => (
             <a key={s.id} href={'#/lesson/' + s.id}>
@@ -221,7 +210,7 @@ function Studio({ w }: { w: Week }) {
             </a>
           ))}
         </div>
-        {visit && <p className="case-task">{visit.task}</p>}
+        <p className="case-task">{visit.task}</p>
         {labLessons[w.era] === l.id && (
           <a className="link" href={'#/lab/' + e.id}>
             <FlaskConical />
@@ -241,12 +230,10 @@ function Studio({ w }: { w: Week }) {
           <summary>A point to check</summary>
           <p>{reflection}</p>
         </details>
-        {visit && (
-          <details className="example comparison-sample">
-            <summary>Compare a worked response</summary>
-            <p>{visit.example}</p>
-          </details>
-        )}
+        <details className="example comparison-sample">
+          <summary>Compare a worked response</summary>
+          <p>{visit.example}</p>
+        </details>
       </section>
     </>
   )
@@ -295,12 +282,21 @@ export default function Workbook({ w }: { w: Week }) {
             </span>
           </div>
           {!w.lesson && <p className="lede">{e.brief}</p>}
-          {w.phase === 'connect' && (
+          {w.phase !== 'field' && (
             <Outline
-              items={[
-                ['comparison', 'Compare the cases'],
-                ['revision', 'Revise your claim'],
-              ]}
+              items={
+                w.phase === 'connect'
+                  ? [
+                      ['comparison', 'Compare the cases'],
+                      ['revision', 'Revise your claim'],
+                      ['week-notebook', 'Notebook'],
+                    ]
+                  : [
+                      ['project-case', 'Read the example'],
+                      ['project-work', w.phase === 'build' ? 'Draft' : 'Revise'],
+                      ['week-notebook', 'Notebook'],
+                    ]
+              }
             />
           )}
           <div className="work-steps">
@@ -312,17 +308,19 @@ export default function Workbook({ w }: { w: Week }) {
               <p>{earlier}</p>
             </details>
           )}
-          <Notes
-            id={w.key}
-            label={'Course week ' + w.number + ' notebook'}
-            hint={
-              w.phase === 'field'
-                ? 'Source, observation, interpretation and open question…'
-                : w.phase === 'connect'
-                  ? 'First explanation, limits of the comparison and revision…'
-                  : 'Save your source list, decisions and any changes to your project…'
-            }
-          />
+          <div id="week-notebook" tabIndex={-1}>
+            <Notes
+              id={w.key}
+              label={'Course week ' + w.number + ' notebook'}
+              hint={
+                w.phase === 'field'
+                  ? 'Source, observation, interpretation and open question…'
+                  : w.phase === 'connect'
+                    ? 'First explanation, limits of the comparison and revision…'
+                    : 'Keep your sources, decisions and questions about your project…'
+              }
+            />
+          </div>
           <div className="finish">
             <button
               className={'btn ' + (done ? 'success' : 'primary')}

@@ -11,6 +11,7 @@ import {
   PencilLine,
 } from 'lucide-react'
 import { eras, getLesson, inEra, art, ordinal, discussion } from '../content/index.ts'
+import { projectGuide } from '../content/projects.ts'
 import { terms, phases, nextWeek, weekHref, weeks } from '../content/schedule.ts'
 import { toggle } from '../progress.ts'
 import { courseHome } from '../edition.ts'
@@ -99,15 +100,15 @@ export function Plan({ track }: { track?: Track }) {
           <div className="route">
             <h2>Two eras per year</h2>
             <p>
-              Allow 18 study weeks per era. Spend the first week of each pair reading a lesson and
-              investigating a linked source. The next week, recall the argument, compare it with a second
-              case and revise your answer. Use the era lab to test a prediction. Spend weeks 17 and 18
-              developing and presenting the capstone.
+              Allow 18 study weeks per era. Read the full case, investigate a source and try the guided
+              exercise in the first week. Return for a new problem that connects two histories. Try a
+              solution before opening the worked response. In weeks 17 and 18, use a sample draft and a
+              reader’s objection to develop your own project.
             </p>
             <p>
-              Plan for about an hour a week, including independent reading. The time shown on each lesson
-              covers the short on-site activity. For a faster start, take the five core lessons in each
-              era first. Use the{' '}
+              Plan for about an hour a week, including independent reading. The lesson time includes the
+              reading and practice. For a faster start, take the five core lessons in each era first. Use
+              the{' '}
               <a className="link" href="#/sources">
                 source library
               </a>{' '}
@@ -139,7 +140,7 @@ export function Plan({ track }: { track?: Track }) {
                   progress between copies.
                 </p>
                 <a className="link" href="./epoch-offline.zip" download>
-                  <Download size={18} /> Download course · ZIP, 40 MB
+                  <Download size={18} /> Download course · ZIP, 42 MB
                 </a>
               </details>
             )}
@@ -224,7 +225,7 @@ export function Project({ i }: { i: number }) {
         {e.brief}
       </Heading>
       <div className="return-strip">
-        <span>Project workbook</span>
+        <span>{projectGuide(i).title}</span>
         <a href={weekHref(terms[i][16])}>
           Week 17 · Draft <ArrowRight size={15} />
         </a>

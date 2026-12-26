@@ -211,7 +211,7 @@ export function Study({ l, track }: { l: Lesson; track?: Track }) {
           )}
           <section className="sources" id="evidence" tabIndex={-1}>
             <h2>Read the evidence</h2>
-            <Readings lesson={l} returnLinks />
+            <Readings lesson={l} />
           </section>
           <SourceLink lesson={l} />
           <section className="practice" id="practice" tabIndex={-1}>
@@ -226,7 +226,7 @@ export function Study({ l, track }: { l: Lesson; track?: Track }) {
               <summary>Compare with a worked answer</summary>
               <p>{l.sample}</p>
             </details>
-            {l.workshop && <Exercise problem={l.workshop} />}
+            <Exercise problem={l.workshop} />
           </section>
           <Checkpoint lesson={l} />
           <div className="finish">

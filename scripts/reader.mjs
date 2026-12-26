@@ -12,7 +12,7 @@ function lesson(l) {
   const answers = '<p>' + text(l.sample) + '</p>' + reason
   const body = l.story
     .map((s, i) => {
-      const heading = l.headings?.[i + 1]
+      const heading = l.headings[i + 1]
       return (
         (heading ? '<h3>' + text(heading) + '</h3>' : '') +
         '<p>' +
@@ -23,8 +23,7 @@ function lesson(l) {
     })
     .join('')
   const problem = l.workshop
-  const practice = problem
-    ? `<div class="problem">
+  const practice = `<div class="problem">
  <h3>${text(problem.title)}</h3>
  <p>${text(problem.setup)}</p>
  <p class="question">${text(problem.task)}</p>
@@ -32,16 +31,17 @@ function lesson(l) {
  <details><summary>Show the solution</summary><p>${text(problem.solution)}</p></details>
  <p class="answer"><strong>Solution.</strong> ${text(problem.solution)}</p>
  </div>`
-    : ''
-  return `<article class="${problem ? 'chapter-reading' : ''}" id="${l.id}"><p class="back">${link('#era-' + l.era, '↑ ' + eras[l.era].title)}</p>
+  return `<article class="chapter-reading" id="${l.id}"><p class="back">${link('#era-' + l.era, '↑ ' + eras[l.era].title)}</p>
  <div class="over">Lesson ${ordinal(l.number)} · ${l.level} · ${text(l.topic)}</div>
  <h2>${text(l.title)}</h2>
  <p class="credit">${text(l.place)} · ${text(l.date)}</p>
+ <p class="links">${link('#practice-' + l.id, 'Practice and sources')} · ${link('./workbook.html#week-' + (l.era * 18 + 2 * l.index + 1), 'Weekly assignment')}</p>
  <p><em>${text(l.lead)}</em></p>
  ${body}
  <h3>Engineering perspective</h3><p>${text(l.lens)}</p>
- <div class="practice-sheet">
+ <div class="practice-sheet" id="practice-${l.id}">
  <div class="practice-label">Lesson ${ordinal(l.number)} · ${text(l.title)}</div>
+ <p class="back">${link('#' + l.id, '↑ ' + l.title)}</p>
  <h3>Try it yourself</h3><p>${text(l.prompt)}</p>
  <p><strong>${text(l.question)}</strong></p>
  <ol type="A">${l.options.map((o) => '<li>' + text(o) + '</li>').join('')}</ol>
@@ -59,6 +59,7 @@ function chapter(e, i) {
  <h2>${text(e.title)}</h2><p>${text(e.intro)}</p>
  <h3>Studies</h3><ol class="studies" start="${list[0].number}">${list.map((l) => '<li>' + link('#' + l.id, l.title) + '</li>').join('')}</ol>
  <h3>Project · ${text(e.project)}</h3><p>${text(e.brief)}</p><ol>${e.tasks.map((s) => '<li>' + text(s) + '</li>').join('')}</ol>
+ <p class="links">${link('./workbook.html#week-' + (i * 18 + 17), 'Work through a project example')}</p>
  <p class="cue"><strong>Looking ahead.</strong> ${text(e.bridge)}</p></section>
  ${list.map(lesson).join('')}`
 }
@@ -76,6 +77,7 @@ const html = paper({
   body: eras.map(chapter).join(''),
   extraStyle: `
   .practice-label{display:none}
+  .chapter-reading .links{margin-top:1rem}
   .problem{margin-block:1.5rem}
   .question{font-weight:560}
   .practice-sheet{scroll-margin-top:1.5rem}

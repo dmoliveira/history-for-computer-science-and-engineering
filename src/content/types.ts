@@ -40,9 +40,9 @@ export interface Study {
   lead: string
   story: string[]
   /** A short heading above the indicated paragraph, using the same numbering as citations. */
-  headings?: Record<number, string>
-  workshop?: Workshop
-  returnVisit?: ReturnVisit
+  headings: Record<number, string>
+  workshop: Workshop
+  returnVisit: ReturnVisit
   lens: string
   prompt: string
   sample: string
