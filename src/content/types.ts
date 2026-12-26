@@ -1,4 +1,20 @@
-export type Reading = { name: string; url: string }
+export type SourceKind =
+  | 'Object'
+  | 'Document'
+  | 'Testimony'
+  | 'Data'
+  | 'Research'
+  | 'Overview'
+  | 'Method'
+
+export type Reading = {
+  name: string
+  url: string
+  kind?: SourceKind
+  /** One-based paragraph with a specific claim supported by this reading. */
+  supports?: number
+  note?: string
+}
 export interface Study {
   id: string
   title: string
