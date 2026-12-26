@@ -19,9 +19,9 @@ const exercises = [
     'The ledger uses invented whole measures. It leaves out distribution costs, changing needs and unequal access.',
   ],
   [
-    'Test a 12 m fall over 50 km. How much would a 200 m segment descend at that average gradient? Inspect the arch in exploded view.',
+    'Use a rounded 12 m fall over 50 km. How much would a 200 m segment descend at that average gradient? Inspect the arch in exploded view.',
     'The mean fall is 24 cm per kilometre. A 200 m segment at that gradient loses 4.8 cm. The keystone closes the wedge-shaped ring.',
-    'A teaching model inspired by Roman construction. The arcade and the slope diagram use different scales. Local gradients vary. Flow and structural loads are not simulated.',
+    'A teaching model inspired by Roman construction. The arcade and the slope diagram use different scales. The site guide rounds the mean to 25 cm/km. This exercise uses 24 cm/km. Local slopes vary. Flow and structural loads are not simulated.',
   ],
   [
     'Find the quickest open route. Close the central crossing. Can you keep trade moving, and how much longer does the journey take?',

@@ -32,7 +32,7 @@ import { AudioIntro, Breadcrumbs, Heading, LessonRow, Meter, Modal, Next, eraPat
 const places = [
   {
     name: 'The water channel',
-    text: 'The channel at the top carried spring water towards Nîmes by gravity. Its long route descended about 12 metres in 50 kilometres.',
+    text: 'The channel at the top carried spring water towards Nîmes by gravity. The 50-kilometre route averaged about 25 centimetres of fall per kilometre.',
     path: 'lab/empires',
     action: 'Test the slope',
   },
