@@ -30,6 +30,8 @@ test('The audit recognises fragment targets, flags an HTML substitution for a PD
   assert.equal((await inspect(sample + '#note', reply())).state, 'ok')
   assert.equal((await inspect(sample + '#missing', reply())).state, 'review')
   assert.equal((await inspect(sample + '#page=4', reply())).state, 'review')
+  assert.equal((await inspect(sample + '.pdf', reply())).state, 'review')
+  assert.equal((await inspect(sample + '.PDF?view=1', reply())).state, 'review')
   assert.equal((await inspect(sample + '#page=4', reply('%PDF', 200, 'application/pdf'))).state, 'ok')
   const moved = async () =>
     Object.defineProperties(await reply()(), {

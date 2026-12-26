@@ -8,7 +8,7 @@ const reviewTitle =
   /access denied|not found|captcha|checking your browser|^just a moment|verify (you|that)|robot check|page unavailable|security check|attention required|^error\b/i
 
 export async function inspect(url, request = fetch) {
-  const { hash, origin } = new URL(url)
+  const { hash, origin, pathname } = new URL(url)
   let response
   try {
     response = await request(url, {
@@ -24,6 +24,8 @@ export async function inspect(url, request = fetch) {
       return result('review', 'Changed origin, confirm the destination')
     const type = response.headers.get('content-type') || ''
     if (/pdf/i.test(type)) return result('ok', 'PDF response, check pages by hand')
+    if (/\.pdf$/i.test(pathname) || /^#page=/i.test(hash))
+      return result('review', 'Expected a PDF but received ' + (type || 'no content type'))
     if (!/html/i.test(type) || !response.body) return result('review', 'Unexpected content type ' + type)
     // Stop once a title and any required named fragment have been found.
     const reader = response.body.getReader()

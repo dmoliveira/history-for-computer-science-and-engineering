@@ -10,6 +10,8 @@ if (!root.startsWith('https://') || !root.endsWith('/'))
 const browser = await chromium.launch()
 try {
   const editions = { reader: 73, workbook: 73, evidence: 33, atlas: 9 }
+  const anchors = new Map()
+  const references = []
   const requested = process.argv.slice(2)
   if (requested.some((name) => !Object.hasOwn(editions, name)))
     throw Error('Choose reader, workbook, evidence or atlas')
@@ -25,6 +27,19 @@ try {
         : route.abort(),
     )
     await page.goto(documentURL)
+    // Reuse the rendered HTML. A numbered citation must lead to a unique
+    // element, even if the target lives in a different classroom edition.
+    const { ids, links } = await page.evaluate(() => ({
+      ids: Array.from(document.querySelectorAll('[id]'), (element) => element.id),
+      links: Array.from(document.links, (a) => a.getAttribute('href')),
+    }))
+    if (new Set(ids).size !== ids.length) throw Error('Duplicate anchor in ' + source)
+    anchors.set(documentURL, new Set(ids))
+    for (const href of links) {
+      if (href.startsWith('https://') || href.startsWith('./#/')) continue
+      if (href === './' + name + '.pdf') continue // Already generated on a previous build.
+      references.push({ documentURL, href })
+    }
     await page.emulateMedia({ media: 'print' })
     await page.evaluate(async () => {
       await document.fonts.ready
@@ -60,6 +75,17 @@ try {
     console.log(filename, pages + ' pages, ' + Math.round(buffer.length / 1024) + ' KiB')
     const action = '<a href="./' + name + '.pdf" download>Download PDF · A4</a>'
     writeFileSync(source, html.replace('<!-- PDF_DOWNLOAD -->', action))
+  }
+  if (anchors.size === Object.keys(editions).length) {
+    for (const { documentURL, href } of references) {
+      const target = new URL(href, documentURL)
+      const fragment = decodeURIComponent(target.hash.slice(1))
+      target.hash = ''
+      const ids = anchors.get(target.href)
+      if (!href || !ids || (fragment && !ids.has(fragment)))
+        throw Error('Broken classroom link from ' + documentURL + ' to ' + href)
+    }
+    console.log('Verified ' + references.length + ' links within and between classroom editions')
   }
 } finally {
   await browser.close()
