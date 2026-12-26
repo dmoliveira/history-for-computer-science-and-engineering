@@ -1,0 +1,89 @@
+[![Epoch — World history for students of computer science and engineering. Eight eras, 64 lessons and eight interactive labs.](public/banner.jpg)](https://dmoliveira.github.io/history-for-computer-science-and-engineering/)
+
+<p align="center">
+  <a href="https://dmoliveira.github.io/history-for-computer-science-and-engineering/"><img alt="Open Epoch on GitHub Pages" src="https://img.shields.io/badge/Open_the_course-B24520?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white"></a>
+  <a href="https://github.com/dmoliveira/history-for-computer-science-and-engineering/actions/workflows/pages.yml"><img alt="Test and deploy" src="https://github.com/dmoliveira/history-for-computer-science-and-engineering/actions/workflows/pages.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/License-MIT-21675f"></a>
+  <a href="https://github.com/dmoliveira/history-for-computer-science-and-engineering/discussions"><img alt="GitHub Discussions" src="https://img.shields.io/badge/Discussions-Join_in-213b43?logo=github"></a>
+  <a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00"><img alt="Support Epoch on Stripe" src="https://img.shields.io/badge/Support-Stripe-635bff?logo=stripe&amp;logoColor=white"></a>
+</p>
+
+# Epoch · World history for CS and engineering
+
+How could a channel that looks level carry water across a valley? Who got counted when a census became machine-readable? Why would a computer tell astronauts it was too busy to finish its work?
+
+Epoch is a **free, self-paced world history course**. Begin with a stone flake and the difference between an observation and a claim. Work forward through cities, empires, exchanges, revolutions, wars and computing. Each study pairs a historical question with a technical problem and asks you to check the evidence.
+
+**[Start the first lesson](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/reading-traces)** · [All lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lessons) · [Timeline and globe](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/timeline) · [My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library) · [Print edition](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html)
+
+## 🏛️ A first visit in 15 minutes
+
+1. **Watch** [How water crossed a valley](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/aqueduct) and read the short case about the Pont du Gard.
+2. **Predict** how far a 200 m section would descend if the full 50 km route dropped 12 m.
+3. **Test** your estimate in the [3D aqueduct lab](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/empires). Turn the model, separate the stones and find the keystone. Change the length while holding the fall steady.
+4. **Revise** your answer. What would a surveyor need to know about the ground between the two endpoints? Save your response, try the knowledge check and bookmark the study.
+
+## 🧭 A course you can return to
+
+The [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan) pairs two 18-week terms each year. The **40 core lessons** form a shorter route. **24 advanced lessons** invite closer work with sources, models and competing explanations. You can also follow historical method, computing and information, engineering and infrastructure, or power and society.
+
+| Year | Two eras | Experiments | Projects |
+| --- | --- | --- | --- |
+| 1 · Evidence | [Human origins](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/origins) and [the first cities](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/cities) | [Excavate a site](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/origins) · [Balance a granary](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/cities) | Curate a museum case and design an auditable ledger. |
+| 2 · Connections | [Classical empires](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/empires) and [medieval networks](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/networks) | [Survey an aqueduct](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/empires) · [Route a caravan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/networks) | Audit a public work and trace a travelling idea. |
+| 3 · Change | [Oceans and encounters](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/oceans) and [the industrial age](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/industry) | [Run a print shop](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/oceans) · [Program a loom](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/industry) | Publish a two-sided atlas and evaluate a factory change. |
+| 4 · Information | [An age of signals](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/signals) and [the digital world](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/digital) | [Send a telegraph](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/signals) · [Switch packets](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/digital) | Assemble a broadcast archive and write a system biography. |
+
+Allow about an hour a week, including independent reading, experiments, drafting and revision. The short lessons give you a starting point. The four-year pace includes the work you do with sources and projects. Start anywhere and move at your own speed.
+
+## 🎬 Watch, listen and explore
+
+* [Audio and video](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/media) includes eight narrated era introductions and three short animated films, with transcripts and English film captions. Browser narration can read individual studies aloud where available.
+* [Compare moments](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/timeline/aqueduct) on the rotating globe. Move by lesson, filter by era, or put two places side by side. The coastlines are modern and the dates and pins are reference points.
+* Open the [glossary](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/glossary) or press **/** or **⌘/Ctrl + K** to find a topic, place, experiment or project.
+* Save the [single-file reader](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html) for offline use. It includes the lessons, exercises, answers, projects and reading links. Print it for a classroom without JavaScript.
+
+## 📖 Your notebook and review queue
+
+Mark a lesson complete when you can explain it. Each knowledge check gives a reason for the answer. Missed items return immediately. Correct answers move through intervals of 1, 3, 7, 21, 60 and 120 days. Early practice never fast-forwards that schedule.
+
+**[My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library)** keeps bookmarks, project tasks, responses and review dates in this browser. No course account or tracking service is required. Clearing browser data removes the record. Use **Export backup** before changing browsers or computers. **Import backup** validates the file and asks before replacing current data. **Download notes** saves a readable text copy. Backups contain plain text. Keep them private.
+
+## 🤝 Learn in public
+
+[Ask a question](https://github.com/dmoliveira/history-for-computer-science-and-engineering/discussions/categories/q-a) · [Share a project](https://github.com/dmoliveira/history-for-computer-science-and-engineering/discussions/categories/show-and-tell) · [Find study partners](https://github.com/dmoliveira/history-for-computer-science-and-engineering/discussions/categories/general) · [Report a correction](https://github.com/dmoliveira/history-for-computer-science-and-engineering/issues/new?template=correction.yml)
+
+GitHub Discussions is public. Sign in to GitHub to participate. When you post, link your study, identify the source that shaped your view and ask one question another learner can help you answer. See the [community standards](CODE_OF_CONDUCT.md) and [contribution guide](CONTRIBUTING.md).
+
+## 🛠️ Run locally
+
+Use Node.js 24 or 26 and npm. The published media is included.
+
+```sh
+git clone https://github.com/dmoliveira/history-for-computer-science-and-engineering.git
+cd history-for-computer-science-and-engineering
+npm ci
+npm run dev
+```
+
+For a production build and browser checks at the same subpath as GitHub Pages, run the following commands.
+
+```sh
+npm run check
+npx playwright install chromium
+npm run test:browser
+npm run preview
+```
+
+The site is built with TypeScript, React and Vite. SVG and Web Audio power the 2D experiments. D3 and TopoJSON draw the globe. Three.js loads on demand in the aqueduct lab. The [publication workflow](.github/workflows/pages.yml) checks pull requests and deploys the built site from `main`.
+
+* [Curriculum and sources](src/content) · [Experiments](src/labs) · [Progress model](src/progress.ts) · [Tests](tests)
+* [Teaching approach](docs/design.md) · [Media, code and credits](docs/credits.md) · [Illustration prompts](docs/illustrations.md)
+
+## 💚 Support Epoch
+
+If this course has helped you teach or learn, you can support its development. Lessons, projects and study tools are free for everyone.
+
+[![Donate via Stripe](https://img.shields.io/badge/Donate_via_Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00)
+
+The project is available under the [MIT licence](LICENSE). Third-party notices and credits are listed [here](docs/credits.md).
