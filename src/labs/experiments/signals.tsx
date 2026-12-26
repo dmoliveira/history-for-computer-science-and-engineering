@@ -28,18 +28,32 @@ export default function Telegraph() {
     },
     [],
   )
-  async function play() {
-    if (player.current) {
+  function play() {
+    if (position >= 0) {
       stop()
       return
+    }
+    alert(false)
+    let phase = 0
+    let start = 0
+    let clock = 0
+    let lastTick = performance.now()
+    // Browsers without an output device can leave resume() pending. Schedule the
+    // tones while suspended, allow immediate Stop and keep a silent visual clock.
+    function silent() {
+      const stale = player.current
+      player.current = null
+      if (stale && stale.state !== 'closed') void stale.close()
+      alert(true)
+      lastTick = performance.now()
     }
     try {
       const audio = new AudioContext()
       player.current = audio
-      await audio.resume()
-      if (player.current !== audio) return
-      alert(false)
-      const start = audio.currentTime + 0.08
+      void audio.resume().catch(() => {
+        if (player.current === audio) silent()
+      })
+      start = audio.currentTime + 0.08
       const tone = audio.createOscillator(),
         volume = audio.createGain()
       tone.frequency.value = 610
@@ -56,20 +70,30 @@ export default function Telegraph() {
       })
       tone.start(start)
       tone.stop(start + (line.units * unit) / 1000)
-      function show() {
-        const phase = ((audio.currentTime - start) * 1000) / unit
-        if (phase >= line.units) {
-          stop()
-          return
-        }
-        move(Math.max(0, phase))
-        frame.current = requestAnimationFrame(show)
-      }
-      show()
     } catch {
-      alert(true)
-      stop()
+      silent()
     }
+    function show() {
+      const audio = player.current
+      const now = performance.now()
+      if (!audio) {
+        phase += (now - lastTick) / unit
+        lastTick = now
+      } else if (audio.currentTime > clock) {
+        clock = audio.currentTime
+        lastTick = now
+        phase = Math.max(0, ((clock - start) * 1000) / unit)
+      } else if (now - lastTick > 1200) {
+        silent()
+      }
+      if (phase >= line.units) {
+        stop()
+        return
+      }
+      move(phase)
+      frame.current = requestAnimationFrame(show)
+    }
+    show()
   }
   const active = position >= 0
   return (
@@ -162,11 +186,7 @@ export default function Telegraph() {
               </button>
             ))}
           </div>
-          {error && (
-            <p role="alert">
-              This browser cannot play the signal. Use the pulse diagram and timing figures.
-            </p>
-          )}
+          {error && <p role="alert">Audio unavailable. Follow the moving line on the pulse diagram.</p>}
         </div>
       </div>
       <div className="decode">
