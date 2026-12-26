@@ -106,6 +106,7 @@ To build the download links for a fork, set `EPOCH_PRINT_URL` to the HTTPS Pages
 The site is built with TypeScript, React and Vite. SVG and Web Audio power the 2D experiments. D3 and TopoJSON draw the globe. Three.js loads on demand in the aqueduct lab. The [publication workflow](.github/workflows/pages.yml) checks pull requests and tests Chromium, Firefox and WebKit before publishing from `main`. The local commands above use Chromium for a quicker first pass.
 
 * [Curriculum and sources](src/content) · [Experiments](src/labs) · [Progress model](src/progress.ts) · [Tests](tests)
+* [Review by feature and reproduce the checks](docs/validation.md) · [Full commit history](https://github.com/dmoliveira/history-for-computer-science-and-engineering/commits/main/)
 * [Teaching approach](docs/design.md) · [Media, code and credits](docs/credits.md) · [Illustration prompts](docs/illustrations.md)
 
 ## 💚 Support Epoch
