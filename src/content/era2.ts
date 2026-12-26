@@ -364,7 +364,7 @@ export const studies: Study[] = [
     story: [
       'At late Shang centres in what is now northern China, specialists used animal shoulder blades and turtle shells in divination. Heat produced cracks that people interpreted. Inscriptions could record a date, a charge put to the diviner, a prediction and sometimes what followed. These objects preserve early evidence for writing in China.',
       'In an inscription about Lady Hao giving birth, the diviner puts forward a favourable outcome. The king reads the cracks and discusses possible days. A later entry records the birth of a girl and judges the outcome unfavourably. That judgement tells us about values at court. It cannot tell us how Lady Hao herself felt.',
-      'Many questions were asked where no inscribed bone was made. Even among surviving examples, missing outcomes complicate any comparison of predictions. Who could order a record, and who could decide what counted as success?',
+      'The surviving bones cannot tell us how many questions went unrecorded. Even among surviving examples, missing outcomes complicate any comparison of predictions. Who could order a record, and who could decide what counted as success?',
     ],
     lens: 'An archive of forecasts may record outcomes selectively. Before estimating accuracy, ask how cases entered the archive and whether verification was equally likely after a success and a failure.',
     prompt:

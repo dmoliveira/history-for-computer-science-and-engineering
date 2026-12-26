@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { unzipSync } from 'fflate'
+import { getLesson } from '../../src/content/index.ts'
 import { test, expect, goto, button, slider, fit } from './fixtures.mjs'
 
 // Keep a local classroom ZIP and its embedded photographs out of Playwright traces.
@@ -77,7 +78,7 @@ test('The extracted course runs from disk with no HTTP requests', async ({
   await visit('library/saved')
   await expect(page.locator('.lesson-row')).toHaveCount(1)
   await visit('sources/saved')
-  await expect(page.locator('.work-list li')).toHaveCount(2)
+  await expect(page.locator('.work-list li')).toHaveCount(getLesson('aqueduct').sources.length)
   await button(page, /^Copy reference for/)
     .first()
     .click()

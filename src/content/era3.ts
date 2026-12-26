@@ -220,6 +220,7 @@ export const studies: Study[] = [
     story: [
       'Roman builders carried spring water from near Uzès about 50 kilometres towards Nîmes in southern Gaul. The Pont du Gard site guide gives an average fall of about 25 centimetres per kilometre. At the Gardon valley, three tiers of arches held the water channel high enough to continue on the other side. The bridge occupied only a small part of the route.',
       'Gravity supplied the energy. Surveyors needed a route with a gentle overall descent, builders needed stable supports and workers had to clear deposits and repair leaks. The spectacular bridge survives better than the daily labour of maintenance. A city receiving water still had to decide how to distribute it among different users.',
+      'Try a different sketch from the opening film. Draw a short section with a level bed and water deeper at the entrance than at the exit. Water can flow across this stretch as its depth changes. The film assumes uniform flow in a constant channel, where depth and speed stay the same along the route.',
     ],
     lens: 'Dividing total fall by route length gives an average slope. Local gradients can vary widely. Flow also depends on water depth, channel shape and friction. The lab measures fall and illustrates construction without predicting a discharge.',
     prompt:
@@ -253,6 +254,13 @@ export const studies: Study[] = [
         kind: 'Overview',
         supports: [1],
         note: 'Read the bridge description and sketch its tiers. Which measurements describe the crossing alone?',
+      },
+      {
+        name: 'Caltech · Surface Profiles for Steady Channel Flow, §3.3 (PDF)',
+        url: 'https://www.its.caltech.edu/~ce112/chapter3text.pdf#page=5',
+        kind: 'Method',
+        supports: [3],
+        note: 'Read §3.3 on p. 5. Compare H2 and H3 under “Horizontal” in table 3.1 on p. 7. How can water depth change along a level stretch?',
       },
     ],
   },

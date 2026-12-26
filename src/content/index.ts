@@ -37,7 +37,7 @@ export const films = [
     title: 'How water crossed a valley',
     lesson: 'aqueduct',
     description:
-      'Track a tiny drop over a kilometre. The drawing exaggerates the slope of an ideal channel with no pump or added head. The figures illustrate the principle. The historical route had a different average fall.',
+      'The film exaggerates a 20 cm drop over a kilometre. Its claim about level ground assumes uniform flow driven by gravity. With changing depth, water can cross a level stretch. The monument guide gives about 25 cm per kilometre for the full route.',
   },
   {
     id: 'industry',
