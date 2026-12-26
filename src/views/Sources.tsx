@@ -37,6 +37,18 @@ function Guide() {
         External links open in a new tab and need internet access. Some lead to a scan, an abstract or an
         interactive chart. Cite only what you could inspect.
       </p>
+      <p>
+        <strong>Try a citation.</strong> In the{' '}
+        <a className="link" href="#/lesson/census">
+          1890 census case
+        </a>
+        , follow the reference for the second paragraph. Find inquiry B and explain what the second
+        family’s schedule should say. Include enough detail for a classmate to check your answer. Then{' '}
+        <a className="link" href="./evidence.html#census">
+          compare the worked note
+        </a>
+        .
+      </p>
     </details>
   )
 }

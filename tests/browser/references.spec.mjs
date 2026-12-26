@@ -63,6 +63,8 @@ test('The catalogue filters by era, evidence type, query and bookmarks, and expo
   await expect(items).toHaveCount(12)
   await page.locator('.cite-guide summary').click()
   await expect(page.locator('.cite-guide dt')).toHaveCount(7)
+  await expect(page.locator('.cite-guide a[href="#/lesson/census"]')).toBeVisible()
+  await expect(page.locator('.cite-guide a[href="./evidence.html#census"]')).toBeVisible()
   await fit(page)
   await page.locator('.cite-guide summary').click()
   await button(page, 'Next').click()

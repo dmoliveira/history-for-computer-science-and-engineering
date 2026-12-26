@@ -180,6 +180,8 @@ test('Navigation and the reader work on a narrow screen and with JavaScript disa
   })
   try {
     await goto(offline)
+    await expect(offline.locator('noscript a[href="./evidence.html"]')).toBeVisible()
+    await expect(offline.locator('noscript a[href="./reading-list.md"][download]')).toBeVisible()
     await offline.locator('noscript a[href="./reader.html"]').click()
     await expect(offline.locator('article')).toHaveCount(64)
     await expect(offline.locator('section')).toHaveCount(8)

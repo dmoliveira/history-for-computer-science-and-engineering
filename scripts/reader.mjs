@@ -39,7 +39,7 @@ function chapter(e, i) {
 const html = paper({
   name: 'Course reader',
   heading: 'World history · Course reader',
-  home: './',
+  home: './#/',
   back: 'Interactive course',
   description: `<p>Study eight eras through 64 cases. Follow the numbers in each case to its sources. Make a prediction, explain your reasoning and try the exercise before reading the worked answer. Each era ends with a project.</p>
  <p>For a longer route, pair this reader with the <a href="./workbook.html">weekly workbook</a>. The first five studies of each era form the core course. The last three explore more advanced problems.</p>
