@@ -222,17 +222,17 @@ export const studies: Study[] = [
     place: 'Warsaw, occupied Poland',
     coords: [21, 52.23],
     topic: 'Genocide & responsibility',
-    lead: 'An administrative document may call a journey a resettlement. What happens when a historian compares that wording with a survivor’s testimony?',
+    lead: 'A Nazi record says “resettlement”. What did that word conceal?',
     story: [
       'During the Holocaust, Nazi Germany and its allies and collaborators murdered six million Jews. The regime also persecuted and murdered millions of other people. German authorities used words such as “resettlement” to disguise forced deportations to killing centres. Police, railway officials and civil administrators carried out these decisions.',
-      'Vladka Meed, a Jewish resistance worker in the Warsaw ghetto, later described the deportation of her mother and brother to Treblinka. Her testimony brings family relationships into view and helps us ask what people could know at the time. It preserves a particular person’s experience of persecution.',
-      'A perpetrator’s list might establish a name and a date while concealing coercion and murder. A missing entry cannot establish that a person was safe. Read administrative records alongside testimony, letters and community histories. Be explicit about whose words you use and what remains unknown.',
+      'Vladka Meed worked in the Jewish resistance in the Warsaw ghetto. Her mother and brother were deported to Treblinka. In later testimony Meed recalled trying to get them out of the assembly point. A list of names could never tell us about that attempt.',
+      'A missing entry cannot establish that a person was safe. Compare administrative records with testimony, letters and community histories. Identify whose account you are using and what remains unknown.',
     ],
-    lens: 'Systems distribute tasks among many institutions. Describing that division of work should preserve the agency of the people who ordered and carried out persecution. Avoid reducing victims to entries or framing a deportation as an optimisation exercise.',
+    lens: 'When different institutions share work, identify who ordered and carried out each action. In studying persecution, keep the people harmed in view. Never frame deportation as an optimisation exercise.',
     prompt:
       'Write a two-sentence label for a reader encountering the euphemism “resettlement” in a Nazi deportation record. Identify the authorities responsible, explain the coercion and name one limit of the document.',
     sample:
-      'Nazi authorities used “resettlement” to conceal the forced deportation of Jews to killing centres. A list can preserve names while leaving out family relationships and what people knew as they were forced from their homes.',
+      'Nazi authorities used “resettlement” to conceal the forced deportation of Jews to killing centres. A list of names leaves out what families knew or tried to do.',
     question: 'Why read a Nazi deportation record alongside a survivor’s testimony?',
     options: [
       'To use the official language as a neutral account',
@@ -245,7 +245,7 @@ export const studies: Study[] = [
       '2': 'A person’s testimony has its own context. Ask what that account reveals about what the administration chose to record.',
     },
     reason:
-      'The sources were created under different conditions and for different purposes. Reading both can expose concealment and restore human context.',
+      'The people who produced the file had reasons to conceal coercion. A survivor could explain what the authorities omitted.',
     sources: [
       {
         name: 'US Holocaust Memorial Museum · Deportations to Killing Centers',
