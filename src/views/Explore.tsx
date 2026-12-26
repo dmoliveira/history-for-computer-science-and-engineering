@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Captions,
   Check,
   ChevronDown,
   ChevronRight,
@@ -390,9 +391,31 @@ export function Era({ i }: { i: number }) {
 export function Film({ id, auto = false }: { id: string; auto?: boolean }) {
   const item = films.find((v) => v.id === id)!
   const path = './media/' + id
+  const video = useRef<HTMLVideoElement>(null)
+  const [captions, showCaptions] = useState(false)
+  // A browser may choose to leave even the default track disabled. Keep this
+  // keyboard-accessible control in sync with the native player and its preferences.
+  useEffect(() => {
+    const el = video.current!
+    const sync = () => showCaptions(el.textTracks[0]?.mode === 'showing')
+    el.textTracks.addEventListener('change', sync)
+    el.addEventListener('loadedmetadata', sync)
+    sync()
+    return () => {
+      el.textTracks.removeEventListener('change', sync)
+      el.removeEventListener('loadedmetadata', sync)
+    }
+  }, [id])
+  function toggleCaptions() {
+    const track = video.current?.textTracks[0]
+    if (!track) return
+    track.mode = track.mode === 'showing' ? 'disabled' : 'showing'
+    showCaptions(track.mode === 'showing')
+  }
   return (
     <div className="film">
       <video
+        ref={video}
         key={id}
         controls
         playsInline
@@ -404,6 +427,15 @@ export function Film({ id, auto = false }: { id: string; auto?: boolean }) {
         <source src={path + '.mp4'} type="video/mp4" />
         <track src={path + '.vtt'} kind="captions" srcLang="en" label="English" default />
       </video>
+      <button
+        type="button"
+        className="link caption-control"
+        aria-label="English captions"
+        aria-pressed={captions}
+        onClick={toggleCaptions}
+      >
+        <Captions size={19} /> English captions · {captions ? 'On' : 'Off'}
+      </button>
       <p>{item.description}</p>
       <details>
         <summary>Read transcript</summary>

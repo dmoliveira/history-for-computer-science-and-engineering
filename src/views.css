@@ -359,6 +359,11 @@ summary:hover {
 .film .link {
   margin-top: 18px;
 }
+.film .caption-control {
+  margin: 5px 0 -4px;
+  min-height: 38px;
+  font-size: 14px;
+}
 .reading {
   max-width: 1170px;
 }
