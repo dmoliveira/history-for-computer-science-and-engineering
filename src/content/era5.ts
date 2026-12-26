@@ -243,6 +243,10 @@ export const studies: Study[] = [
       'Physical position and knot conventions support numerical readings. A category label may require context now missing.',
     sources: [
       {
+        name: 'Cleveland Museum of Art · Inka khipu, 1940.469',
+        url: 'https://www.clevelandart.org/art/1940.469',
+      },
+      {
         name: 'Smarthistory · The Inka khipu',
         url: 'https://smarthistory.org/inka-khipu/',
       },
