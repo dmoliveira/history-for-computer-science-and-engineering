@@ -1,16 +1,11 @@
-import { geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
-import { feature } from 'topojson-client'
-import type { Topology, GeometryCollection } from 'topojson-specification'
-import world from 'world-atlas/land-110m.json'
+import { geoDistance, geoOrthographic, geoPath } from 'd3-geo'
+import { land, grid } from './geography.ts'
 import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, Crosshair, Globe2, MapPin, Search } from 'lucide-react'
-import { art, eras, ordered } from '../content/index.ts'
+import { eras, ordered } from '../content/index.ts'
 import type { Lesson } from '../content/index.ts'
-import { Heading, Next, Save } from '../common.tsx'
+import { Heading, Next, Save, LocationMap } from '../common.tsx'
 import './timeline.css'
-const map = world as unknown as Topology<{ land: GeometryCollection }>
-const land = feature(map, map.objects.land)
-const grid = geoGraticule10()
 function Globe({
   focus,
   select,
@@ -250,7 +245,7 @@ export default function Timeline({ initial }: { initial: string }) {
                   <p key="prompt">Move along the timeline or pick another event below.</p>
                 ) : (
                   <a key={l.id} href={'#/lesson/' + l.id}>
-                    <img src={art(l.era)} alt="" />
+                    <LocationMap lesson={l} />
                     <div>
                       <small>
                         {l.place} · {l.date}

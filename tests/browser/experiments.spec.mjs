@@ -1,7 +1,10 @@
 import { test, expect, goto, button, slider, fit } from './fixtures.mjs'
 
 test('The globe can rotate, recenter, compare, filter and recover from no results', async ({ page }) => {
-  await goto(page, 'timeline/aqueduct')
+  await goto(page, 'lesson/aqueduct')
+  await expect(page.locator('.locate .locator path').first()).toHaveAttribute('d', /^M/)
+  await page.getByRole('link', { name: /View on globe · Pont du Gard/ }).click()
+  await expect(page).toHaveURL(/#\/timeline\/aqueduct$/)
   await expect(page.locator('.moment h2')).toHaveText('How water crossed a valley')
   const land = page.locator('.globe svg > path').first()
   const centered = await land.getAttribute('d')

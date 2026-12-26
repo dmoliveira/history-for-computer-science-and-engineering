@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
   ArrowRight,
@@ -15,11 +15,19 @@ import {
   X,
   Link as LinkIcon,
 } from 'lucide-react'
-import { art, eras, ordinal, transcripts } from './content/index.ts'
+import { eras, ordinal, transcripts } from './content/index.ts'
 import type { Lesson } from './content/types.ts'
 import { toggle } from './progress.ts'
 import { useStudent } from './state.tsx'
 
+const Locator = lazy(() => import('./views/Locator.tsx'))
+export function LocationMap({ lesson }: { lesson: Lesson }) {
+  return (
+    <Suspense fallback={<svg className="locator" aria-hidden="true" />}>
+      <Locator lesson={lesson} />
+    </Suspense>
+  )
+}
 export function Brand() {
   return (
     <a href="#/" className="brand" aria-label="Epoch home">
@@ -183,7 +191,7 @@ export function LessonRow({ lesson: l, withArt = false }: { lesson: Lesson; with
     <div className="lesson-row">
       <a href={'#/lesson/' + l.id}>
         {withArt ? (
-          <img src={art(l.era)} width="78" height="54" loading="lazy" alt="" />
+          <LocationMap lesson={l} />
         ) : (
           <span className={'row-index ' + (done ? 'complete' : '')}>
             {done ? <Check aria-label="Completed" size={18} /> : ordinal(l.index + 1)}

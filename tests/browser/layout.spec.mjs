@@ -38,6 +38,8 @@ test('Every lesson has the correct heading, check, reading links and bookmark co
   for (const lesson of lessons) {
     await goto(page, 'lesson/' + lesson.id)
     await expect(page.locator('h1')).toHaveText(lesson.title)
+    await expect(page.locator('.locate')).toHaveAttribute('href', '#/timeline/' + lesson.id)
+    await expect(page.locator('.locate .locator path').first()).toHaveAttribute('d', /^M/)
     await expect(page.locator('.quiz h3')).toHaveText(lesson.question)
     await expect(page.locator('.sources a')).toHaveCount(lesson.sources.length)
     await expect(page.locator('button[title=Bookmark]')).toHaveCount(1)

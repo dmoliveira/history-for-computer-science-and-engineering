@@ -70,8 +70,9 @@
   min-width: 0;
   padding-block: 15px;
 }
-.lesson-row img {
-  object-fit: cover;
+.lesson-row .locator {
+  width: 78px;
+  height: 54px;
   border-radius: 8px;
   flex: none;
 }
@@ -477,7 +478,7 @@ summary:hover {
   background: var(--sheet);
   border-color: var(--edge);
 }
-.contents img {
+.contents .locator {
   height: 145px;
   width: 100%;
   object-fit: cover;
@@ -939,7 +940,7 @@ textarea {
     border-top: 1px solid var(--edge);
     padding-top: 38px;
   }
-  .contents img {
+  .contents .locator {
     height: 190px;
   }
   .reader .side {
@@ -1019,7 +1020,7 @@ textarea {
     align-items: center;
     gap: 12px;
   }
-  .lesson-row img {
+  .lesson-row .locator {
     width: 62px;
     height: 52px;
   }
@@ -1341,4 +1342,33 @@ textarea {
   .week-banner {
     padding: 19px 18px;
   }
+}
+.locator {
+  display: block;
+  background: #326267;
+  aspect-ratio: 13/6;
+  object-fit: cover;
+}
+.locate {
+  display: block;
+  position: relative;
+}
+.locate > span {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 30px;
+  background: #162e35e6;
+  color: #fffefb;
+  border: 1px solid #ffffff36;
+  font-size: 12px;
+  font-weight: 590;
+}
+.locate:hover > span,
+.locate:focus-visible > span {
+  background: #8c3215;
 }

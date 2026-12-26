@@ -15,12 +15,13 @@ import {
   RotateCcw,
   TriangleAlert,
 } from 'lucide-react'
-import { eras, lessons, films, inEra, art, ordinal, discussion } from '../content/index.ts'
+import { eras, lessons, films, inEra, ordinal, discussion } from '../content/index.ts'
 import type { Lesson } from '../content/types.ts'
 import { answerCheck, due, toggle } from '../progress.ts'
 import { useStudent } from '../state.tsx'
 import {
   Breadcrumbs,
+  LocationMap,
   Save,
   CopyLink,
   ReadAloud,
@@ -244,8 +245,17 @@ export function Study({ l }: { l: Lesson }) {
         </article>
         <aside className="side">
           <div className="contents">
+            <a
+              href={'#/timeline/' + l.id}
+              className="locate"
+              aria-label={'View on globe · ' + l.place + ' · timeline'}
+            >
+              <LocationMap lesson={l} />
+              <span>
+                <MapPin size={14} /> View on globe <ArrowRight size={14} />
+              </span>
+            </a>
             <a href={'#/era/' + e.id}>
-              <img src={art(l.era)} alt="" />
               <strong>
                 {e.title} <ChevronRight size={17} />
               </strong>

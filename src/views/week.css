@@ -165,7 +165,7 @@
   border-color: #a4886d;
   transform: translateY(-2px);
 }
-.compare-pair img {
+.compare-pair .locator {
   height: 112px;
   width: 100%;
   object-fit: cover;
@@ -241,7 +241,7 @@
     display: grid;
     grid-template-columns: 31% minmax(0, 1fr);
   }
-  .compare-pair img {
+  .compare-pair .locator {
     height: 100%;
   }
   .compare-pair span {

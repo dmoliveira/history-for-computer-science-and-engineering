@@ -15,7 +15,7 @@ import { art, eras, getLesson, labLessons, ordinal } from '../content/index.ts'
 import { fieldwork } from '../content/fieldwork.ts'
 import { phases, terms, weekHref, weeks } from '../content/schedule.ts'
 import type { Week } from '../content/schedule.ts'
-import { Breadcrumbs, Notes, Outside } from '../common.tsx'
+import { Breadcrumbs, Notes, Outside, LocationMap } from '../common.tsx'
 import { useStudent } from '../state.tsx'
 import { toggle } from '../progress.ts'
 import './week.css'
@@ -164,7 +164,7 @@ function Studio({ w }: { w: Week }) {
         <div className="compare-pair">
           {[l, pair].map((s) => (
             <a key={s.id} href={'#/lesson/' + s.id}>
-              <img src={art(s.era)} alt="" />
+              <LocationMap lesson={s} />
               <span>
                 <small>
                   {s.place} · {s.date}
