@@ -111,3 +111,34 @@ test('Continue follows the current lesson then wraps to unfinished studies', () 
   p.done = lessons.map((l) => l.id)
   assert.equal(nextStudy(p), undefined)
 })
+
+test('Opening a previous course backup preserves lessons and starts the workbook empty', () => {
+  const previous = {
+    version: 1,
+    last: 'aqueduct',
+    done: ['aqueduct'],
+    saved: ['web'],
+    notes: { 'lab-empires': '12 m' },
+    review: {},
+    tasks: ['digital-1'],
+  }
+  const now = parseProgress(JSON.stringify(previous))
+  assert.deepEqual(now, { ...fresh(), ...previous, version: 2 })
+  const updated = {
+    ...now,
+    labs: ['empires'],
+    lastWeek: 'field-aqueduct',
+    weeks: ['field-aqueduct'],
+    notes: { ...now.notes, 'field-aqueduct': 'One source' },
+  }
+  assert.deepEqual(parseProgress(JSON.stringify(updated)), updated)
+  for (const change of [
+    { weeks: ['bogus'] },
+    { lastWeek: 'missing' },
+    { labs: ['empires', 'empires'] },
+    { labs: ['digital', 'fake'] },
+    { notes: { 'field-missing': 'A' } },
+  ]) {
+    assert.throws(() => parseProgress(JSON.stringify({ ...updated, ...change })))
+  }
+})

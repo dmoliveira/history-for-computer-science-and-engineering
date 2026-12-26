@@ -1,8 +1,10 @@
 import { lazy, Suspense, useState } from 'react'
 import type { ComponentType } from 'react'
-import { ArrowRight, Box, FlaskConical, RotateCcw } from 'lucide-react'
+import { ArrowRight, Box, Check, CheckCircle2, FlaskConical, RotateCcw } from 'lucide-react'
 import { art, eras, getLesson, labLessons, ordinal } from '../content/index.ts'
 import { Breadcrumbs, Heading, Next, Notes } from '../common.tsx'
+import { useStudent } from '../state.tsx'
+import { toggle } from '../progress.ts'
 import './labs.css'
 
 const exercises = [
@@ -51,6 +53,7 @@ const modules = import.meta.glob<{ default: ComponentType }>('./experiments/*.ts
 const experiments = eras.map((e) => lazy(modules['./experiments/' + e.id + '.tsx']))
 export default function Labs({ i }: { i: number }) {
   const [version, reset] = useState(0)
+  const { p, update, notice } = useStudent()
   if (i === -1)
     return (
       <div className="shell">
@@ -70,7 +73,14 @@ export default function Labs({ i }: { i: number }) {
                 <h2>{e.lab}</h2>
                 <p>{e.labIntro}</p>
                 <span className="link">
-                  Open lab <ArrowRight />
+                  {p.labs.includes(e.id) ? (
+                    <>
+                      <CheckCircle2 /> Completed
+                    </>
+                  ) : (
+                    'Open lab'
+                  )}{' '}
+                  <ArrowRight />
                 </span>
               </div>
             </a>
@@ -82,6 +92,7 @@ export default function Labs({ i }: { i: number }) {
     Experiment = experiments[i],
     l = getLesson(labLessons[i])!
   const [task, solution, limits] = exercises[i]
+  const done = p.labs.includes(e.id)
   return (
     <div className="shell lab">
       <Breadcrumbs
@@ -120,6 +131,18 @@ export default function Labs({ i }: { i: number }) {
             <summary>Compare your result</summary>
             <p>{solution}</p>
           </details>
+          <button
+            type="button"
+            className={'btn ' + (done ? 'success' : 'primary')}
+            aria-pressed={done}
+            onClick={() => {
+              update((state) => ({ ...state, labs: toggle(state.labs, e.id) }))
+              notice(done ? 'Lab reopened' : 'Lab complete')
+            }}
+          >
+            {done ? <CheckCircle2 /> : <Check />}
+            {done ? 'Lab completed · undo' : 'Mark lab complete'}
+          </button>
         </section>
         <aside className="side">
           <a className="feature" href={'#/lesson/' + l.id}>

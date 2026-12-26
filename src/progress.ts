@@ -1,6 +1,8 @@
 import { eras, lessons, getLesson } from './content/index.ts'
+import { weeks } from './content/schedule.ts'
 import type { Lesson } from './content/types.ts'
 
+// Keep the existing key so earlier course records are upgraded in place.
 export const storageKey = 'epoch-history:student:v1'
 export const day = 86400000
 export const intervals = [1, 3, 7, 21, 60, 120]
@@ -12,7 +14,10 @@ export interface Review {
   last: number
 }
 export interface Progress {
-  version: 1
+  version: 2
+  labs: string[]
+  weeks: string[]
+  lastWeek: string
   last: string
   saved: string[]
   done: string[]
@@ -21,7 +26,10 @@ export interface Progress {
   tasks: string[]
 }
 export const fresh = (): Progress => ({
-  version: 1,
+  version: 2,
+  labs: [],
+  weeks: [],
+  lastWeek: '',
   last: '',
   saved: [],
   done: [],
@@ -63,7 +71,9 @@ export function answerCheck(p: Progress, l: Lesson, choice: number, now = Date.n
 }
 
 export const taskKeys = eras.flatMap((e) => e.tasks.map((_, i) => e.id + '-' + i))
+const weekKeys = weeks.map((w) => w.key)
 export const noteKeys = [
+  ...weekKeys,
   ...lessons.map((l) => l.id),
   ...eras.flatMap((e) => ['project-' + e.id, 'lab-' + e.id]),
 ]
@@ -88,7 +98,7 @@ export function parseProgress(raw: string): Progress {
   const data: unknown = JSON.parse(raw)
   check(
     object(data) &&
-      data.version === 1 &&
+      (data.version === 1 || data.version === 2) &&
       typeof data.last === 'string' &&
       (!data.last || ids.includes(data.last)),
   )
@@ -97,6 +107,15 @@ export function parseProgress(raw: string): Progress {
   p.done = keys(data.done, ids)
   p.saved = keys(data.saved, ids)
   p.tasks = keys(data.tasks, taskKeys)
+  if (data.version === 2) {
+    p.labs = keys(
+      data.labs,
+      eras.map((e) => e.id),
+    )
+    p.weeks = keys(data.weeks, weekKeys)
+    check(typeof data.lastWeek === 'string' && (!data.lastWeek || weekKeys.includes(data.lastWeek)))
+    p.lastWeek = data.lastWeek
+  }
   check(object(data.notes) && object(data.review))
   for (const [key, value] of Object.entries(data.notes)) {
     check(noteKeys.includes(key) && typeof value === 'string' && value.length <= 4000)
