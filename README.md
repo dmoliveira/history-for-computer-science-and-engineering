@@ -16,12 +16,12 @@ Epoch is a **free, self-paced world history course**. Begin with a stone flake a
 
 **[Start the first lesson](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/reading-traces)** · [All lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lessons) · [Timeline and globe](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/timeline) · [Source library](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources) · [My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library) · [Print edition](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html)
 
-## 🏛️ A first visit in 15 minutes
+## 🏛️ A first visit in 20 minutes
 
-1. **Watch** [How water crossed a valley](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/aqueduct) and read the short case about the Pont du Gard.
+1. **Watch** [How water crossed a valley](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/aqueduct) and read the opening section on the Pont du Gard.
 2. **Predict** how far a 200 m section would descend if you assume a 12 m drop over a 50 km route.
 3. **Test** your estimate in the [3D aqueduct lab](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/empires). Turn the model, separate the stones and find the keystone. Change the length while holding the fall steady.
-4. **Revise** your answer. What would a surveyor need to know about the ground between the two endpoints? Save your response, try the knowledge check and bookmark the study.
+4. **Revise** your answer. What would a surveyor need to know about the ground between the two endpoints? Try **Compare two possible routes**, then reveal the hint or worked solution. Save your response and bookmark the study.
 
 | [Survey an aqueduct](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/empires) | [Program a loom](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/industry) | [Route a packet](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/digital) |
 | :---: | :---: | :---: |
@@ -29,7 +29,9 @@ Epoch is a **free, self-paced world history course**. Begin with a stone flake a
 
 ## 🧭 A course you can return to
 
-The [weekly workbook](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/1) guides you through **144 sessions**. Each pair starts with a source investigation and returns to the question through a second case. The final two weeks of each term are for a project draft and review. The [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan) pairs two 18-week terms each year. The [40 core lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/core) form a shorter route. The [24 advanced lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/advanced) invite closer work with sources, models and competing explanations.
+The [weekly workbook](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/1) guides you through **144 sessions**. Start with a full chapter, a source investigation and an exercise with a hint and a worked solution. The following week brings a new problem that connects two histories. Try it yourself, then compare your work with a sample response. The final two weeks of each term are for a project draft and review. The [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan) pairs two 18-week terms each year. The [40 core lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/core) form a shorter route. The [24 advanced lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/advanced) invite closer work with sources, models and competing explanations.
+
+**Try a pair of weeks.** In [week 119](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/119), trace an entry through the 1890 US census. Work out why an X, an equals sign and an empty space mean different things. In [week 120](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/120), compare a torn census card with a damaged clay tablet and decide what you can reconstruct. For a project, try the [grain store draft](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/35) and [revision](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/36). A household disputes a delivery, and you have to reconcile two units of measure.
 
 Pick a theme and use **Next in route** to follow it across eras. Your progress counts wherever a lesson appears.
 
@@ -42,13 +44,13 @@ Pick a theme and use **Next in route** to follow it across eras. Your progress c
 | 3 · Change | [Oceans and encounters](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/oceans) and [the industrial age](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/industry) | [Run a print shop](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/oceans) · [Program a loom](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/industry) | Publish a two-sided atlas and evaluate a factory change. |
 | 4 · Information | [An age of signals](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/signals) and [the digital world](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/era/digital) | [Send a telegraph](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/signals) · [Switch packets](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lab/digital) | Assemble a broadcast archive and write a system biography. |
 
-Allow about an hour a week, including independent reading, experiments, drafting and revision. The short lessons give you a starting point. The four-year pace includes the work you do with sources and projects. Start anywhere and move at your own speed.
+Allow about an hour a week, including independent reading, experiments, drafting and revision. A core lesson takes about 20 minutes with practice. Allow 30 minutes for an advanced study. The weekly sessions give you time to read the sources, work through a problem and revise your notes. Start anywhere and move at your own speed.
 
 ## 🔎 Trace a claim to its source
 
 What would an X in a census record mean to a data analyst? Read the [1890 census case](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/lesson/census) and follow the numbered reference to the instructions. Find inquiry B, then try [week 119](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/119). Compare your interpretation with [one possible answer](https://dmoliveira.github.io/history-for-computer-science-and-engineering/evidence.html#census).
 
-* The [source library](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources) collects **161 distinct readings**. Filter by era, type or keyword. A reading used in two lessons has a separate question for each.
+* The [source library](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources) collects **171 distinct readings**. Filter by era, type or keyword. A reading used in two lessons has a separate question for each.
 * Turn [bookmarked lessons](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources/saved) into a reading list or [get the full list in Markdown](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reading-list.md). Each entry tells you what to look for. Your private responses stay out of the file.
 * Use the [source guide](docs/sources.md) to cite a tablet, an algorithm, a photograph or a benchmark table. Try a first draft before opening the worked note.
 
@@ -58,11 +60,11 @@ What would an X in a census record mean to a data analyst? Read the [1890 census
 * [Inspect nine collection photographs](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive) through 24 guided details. Zoom into a [clay account](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/clay-accounts), trace the cords on an [Inka khipu](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/khipu) or compare [two exposures by Dorothea Lange](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/photograph). The [collection credits](docs/archive.md) distinguish the evidence from our interpretive paintings.
 * [Compare moments](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/timeline/aqueduct) on the rotating globe. Move by lesson, filter by era, or put two places side by side. The coastlines are modern and the dates and pins are reference points.
 * Open the [67-term glossary](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/glossary) or press **/** or **⌘/Ctrl + K** to search lessons, reading prompts, places, experiments and projects.
-* Save the [single-file reader](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html) for offline use. It includes the lessons, exercises, answers, projects and reading links. Print it for a classroom without JavaScript.
+* Save the [single-file reader](https://dmoliveira.github.io/history-for-computer-science-and-engineering/reader.html) for offline use. It includes the lessons, exercises, answers, project briefs and reading links. Print it for a classroom without JavaScript.
 
 ## 🖨️ Classroom and offline editions
 
-**[Download the entire interactive course · ZIP, about 40 MB](https://dmoliveira.github.io/history-for-computer-science-and-engineering/epoch-offline.zip)**
+**[Download the entire interactive course · ZIP, about 42 MB](https://dmoliveira.github.io/history-for-computer-science-and-engineering/epoch-offline.zip)**
 
 Extract the whole folder and open `Epoch/index.html` in a desktop browser. Keep the folder together. The globe, labs, lessons, archive, weekly activities, videos, captions, audio and print editions work without a server. External readings and discussions need a connection.
 
@@ -77,7 +79,7 @@ The [teaching guide](docs/teaching.md) includes a 50-minute first class, a worke
 | Worked source notes | [64 examples with space to revise](https://dmoliveira.github.io/history-for-computer-science-and-engineering/evidence.html) | [Download worked notes](https://dmoliveira.github.io/history-for-computer-science-and-engineering/evidence.pdf) |
 | Visual archive | [Nine photographs and 24 prompts](https://dmoliveira.github.io/history-for-computer-science-and-engineering/atlas.html) | [Download picture sheets](https://dmoliveira.github.io/history-for-computer-science-and-engineering/atlas.pdf) |
 
-The reader and workbook have 73 A4 pages each. The worked notes span 33 pages. The picture sheets have a cover and eight one-page activities. The screen edition includes suggested interpretations. For US Letter, print the HTML edition. Save the four HTML pages together as `reader.html`, `workbook.html`, `evidence.html` and `atlas.html` to follow links between them offline. To use the interactive labs offline, download the full ZIP above.
+The reader has 137 A4 pages, with a reading and a practice sheet for each lesson. The 145-page workbook gives each week its own page, including the draft and revision of each project. The worked notes span 33 pages. The picture sheets have a cover and eight one-page activities. The screen edition includes suggested interpretations. For US Letter, print the HTML edition. Save the four HTML pages together as `reader.html`, `workbook.html`, `evidence.html` and `atlas.html` to follow links between them offline. To use the interactive labs offline, download the full ZIP above.
 
 ## 📖 Your notebook and review queue
 

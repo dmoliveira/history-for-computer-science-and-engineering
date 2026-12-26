@@ -17,6 +17,12 @@ Start with the [live course](https://dmoliveira.github.io/history-for-computer-s
 | [Source library, citations, print and link checks](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/97d4b98...9a71247) | Follow a numbered reference and return to the passage. Export references for just your bookmarks. |
 | [Search, corrections, glossary and worked notes](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/9a71247...d65cff9) | Find a place without accents, check inquiry B in the census case, then try the worked note in week 119. |
 | [Classroom download, film assumptions and link checks](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/d65cff9...f0ce0d6) | Open the offline reading list. Return to the course from the reader. Distinguish the film’s assumption from the site’s published mean grade and the classroom survey. |
+| [Reading a claim and running a source workshop](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/f0ce0d6...033869b) | Read the source guide. Have a partner find the passage you cited using only your note. |
+| [Human origins, the first cities and weekly navigation](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/033869b...b42bca3) | Count the pieces at Gona, then return for a comparison with a photograph. Jump from a passage to a source and back. |
+| [Empires and medieval networks](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/b42bca3...20f932c) | Compare a channel survey with the mean grade. Distinguish receipt of copper vessels from the request for a lamp. |
+| [Ocean exchanges and industrial history](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/20f932c...f3338b6) | Compare the terms of trade in Melaka. Read the factory inspection report against the wording of the Act. |
+| [Signals, digital systems and excavation sources](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/f3338b6...4497f57) | Recover the order of a message. Time the Apollo alarm exchange and compare a benchmark with a subset. Check the order of the engravings at Blombos. |
+| [Project drafts, review and one page per study week](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/4497f57...e59e714) | Reconcile a grain delivery in week 35. In week 36, correct it from a witness account and compare the revision. Follow the workbook link to a solution in the reader. |
 
 ## Reproduce the checks
 
@@ -46,6 +52,14 @@ EPOCH_URL=https://dmoliveira.github.io/history-for-computer-science-and-engineer
 * **Accessibility.** Check narrow screens down to 320 CSS pixels, keyboard and focus behaviour, and the no-script editions. Run axe on 33 representative routes in Chromium. The three automated scan groups run once per build, so the two other engines each report three intentional skips.
 * **Offline edition.** Download the ZIP, extract it, disable the browser network and load the local entry file. Check the notebook, the public URL offered for sharing, the globe, the survey, week 144, captions, narration and the journey from a photograph to its worksheet and back. Record attempted HTTP requests as failures.
 * **Publishing.** Check the four HTML editions, PDF pagination, the HTTPS Pages address and the current deployment. Inspect A4 pages for clipped content and page breaks. Print the HTML directly for US Letter.
+
+## Expanded course
+
+The 64 histories grew from 8,468 words to about 31,000. Each has a guided exercise, and each return visit has a problem based on two cases. Eight projects include a draft and a revision. The 171 distinct readings support 175 prompts and 577 links from individual paragraphs. Counts refer to the lesson data and exclude navigation, captions and audio transcripts.
+
+The reader has a cover, eight era introductions and two pages for each lesson. The workbook has a cover and 144 weekly pages. Each paired assignment in the HTML workbook spans two sheets on paper. The worked notes and atlas have 33 and nine pages. Verify both the order and the page count after making changes to any of the four editions.
+
+The local run passed 31 Node tests and 111 browser checks across Chromium, Firefox and WebKit. The six skipped checks were duplicate accessibility scans that run once in Chromium. The four HTML editions and their offline copies each resolved 1,746 internal links, including all 577 paragraph links. The four PDFs in the 75-file ZIP matched the classroom editions. A second print run checked the reader and workbook on US Letter. Each weekly page contained its assigned heading and the end of the relevant hint, response or project example.
 
 ## Earlier release checks on 26 December 2026
 

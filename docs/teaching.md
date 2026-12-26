@@ -25,6 +25,14 @@ Start with [the course](https://dmoliveira.github.io/history-for-computer-scienc
 
 **A revision worth showing.** A first draft might read “The Romans dropped the channel exactly 4.8 cm every 200 m.” A better draft reads “Our assumed endpoints give a mean drop of 4.8 cm per 200 m. I would compare a surveyed section with that prediction before saying how the grade varied.” Ask students to point to the new assumption, the limited claim and the proposed test.
 
+## Two sessions on a factory inspector’s report
+
+**First hour.** Open [week 95](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/95). Spend 20 minutes reading about the mill and its supply of cotton. Ask one group to follow the National Archives summary and another to follow the parliamentary overview. Give them five minutes to compare the daily limits they found. Read section VIII of the [1833 Act](https://www.legislation.gov.uk/ukpga/Will4/3-4/103/pdfs/ukpga_18330103_en.pdf#page=3) together. The margin says eight hours. The text of the section gives nine hours and a weekly limit of 48, with exceptions. Ask which passage they would cite and why.
+
+**Test a different claim.** Allow 20 minutes to draw the Friday–Saturday timeline and mark the night interval in section I. Each pair should write one question that could establish whether a child worked during those hours. For the last 15 minutes, have students write their own source note before opening the worked example. Ask them to distinguish a reported span, a known break and the hours they can actually establish.
+
+**Return session.** In [week 96](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/96), start with ten minutes of recall. Give pairs 35 minutes to compare two methods of preparing and weaving a pattern. One partner should count the hours saved for one order and the other for four. Have them compare answers and decide where the cost of card preparation belongs. In the final 15 minutes, ask them to revise a claim about labour saved after reading the account of the people who supplied the raw cotton.
+
 ## A source workshop in 15 minutes
 
 1. **Read for five minutes.** Choose an item from the [source library](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources). Have each student locate one detail and give its page, object number or table cell. For a quick exercise use the [census instructions in week 119](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/119).
@@ -37,10 +45,12 @@ The [33-page companion](https://dmoliveira.github.io/history-for-computer-scienc
 
 * **One seminar.** Pair [the clay account](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/clay-accounts) with [the khipu](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/khipu). In small groups, propose a data structure for each. What can be lost by recording only the numbers? Keep the two historical contexts separate.
 * **A 15-week elective.** Choose the [computing](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/computing), [engineering](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/engineering) or [power and society](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/society) route. Assign one case each week. In weeks 5, 10 and 15 ask learners to revisit an earlier answer using a source from the intervening weeks.
-* **An 18-week term.** Pick one era in the [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan). Alternate source work and comparison for 16 weeks. Use weeks 17 and 18 for a project and a critical response.
+* **An 18-week term.** Pick one era in the [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan). Alternate source work and comparison for 16 weeks. Use weeks 17 and 18 for a project and a critical response. The project checklist links to a worked draft, a reader’s objection and a revised version. Ask students to retain both of their own versions.
 * **Four years.** Use two terms per year. Retain a sample from each project. Reopen the first museum label beside the final system biography. How have the learner’s standards of evidence changed?
 
 ## A portfolio built over eight terms
+
+For an example, use [week 35](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/35) to enter ten transactions in a grain store. Ask partners to compare their closing balances before opening the example. In [week 36](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/36), one partner plays the witness who remembers a smaller delivery. The other keeps the original entry and records the correction. Check whether another reader can reconstruct the original 24 measures and the revised 23.
 
 | Project | Include in the portfolio | Ask a reviewer |
 | --- | --- | --- |

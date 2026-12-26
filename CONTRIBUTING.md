@@ -15,7 +15,7 @@ A more precise title, an accessible figure or a better question is a useful cont
 1. Choose a specific object, action, record or place. Show how people used it and who bore the costs. Include an alternative interpretation where the record permits one.
 2. Check names, units, language, location and dates. Mark approximate ranges. Explain contested attributions. An order on the timeline needs a representative year, even when the printed label is a range.
 3. Include at least two stable readings. Prefer an accessible object or primary document paired with a reputable account of its context. Cite the relevant catalogue entry or section. Write original prose. Credit translations and record licence terms for any media you contribute.
-4. Connect the evidence to a technical decision. Identify where an analogy fails. Give the reader a task, one possible worked response, a knowledge check with plausible alternatives, a distinct hint for each missed choice and an explanation.
+4. Connect the evidence to a technical decision. Identify where an analogy fails. Give the reader a task, one possible worked response, a knowledge check with plausible alternatives, a distinct hint for each missed choice and an explanation. Use paragraph numbers in `headings` to give readers a way to jump to each part of the story.
 5. For an archive photograph, confirm reuse rights and preserve the source URL, credit, dimensions and descriptive text. For a lab, include units, keyboard controls, a text readout, an example and a discussion of the simplifications. Mark invented numbers. Audio needs a transcript and films also need timed captions. Identify illustrative or synthetic media clearly.
 
 ## Check the reference in context
@@ -24,7 +24,13 @@ Read the [source guide](docs/sources.md). In a lesson’s `sources` list, give e
 
 Use `supports: [1, 3]` for a work relevant to the first and third paragraphs of `story`. Count from one. List readings in order of first use, then any background reading with `supports` omitted. Check those numbers after moving paragraphs. Reuse the same title, URL and type across lessons, with a fresh question for each use.
 
+Give each lesson a `workshop` with a title, enough information to start, a task, a hint and a solution that shows the reasoning. For the `returnVisit`, select a second lesson in [fieldwork.ts](src/content/fieldwork.ts). Write a new comparison, with one short account from each lesson, a problem and a worked response. The first note cites a source by its number in the current lesson. The second uses the number in the paired lesson. Check both links in the workbook.
+
+For [projects](src/content/projects.ts), give an example that students can adapt to their own question. Include a draft, a specific objection, a test of the draft and a revision. Each source pair identifies a lesson and a reading number in that lesson.
+
 Check the [investigation](src/content/fieldwork.ts) and its [worked note](src/content/evidence.ts) together. The first array in each example identifies readings by position in this lesson, starting at one. Recheck those numbers whenever you reorder a list. State an observation, an interpretation and a limit. Try the activity using only the assigned materials.
+
+A full print build checks the reader, workbook, worked notes and atlas. Check the two reader pages and both weekly assignments for each edited lesson on A4 and US Letter. Confirm that the hints and answers open with scripts disabled.
 
 Run `npm run audit:sources -- census` with the affected lesson IDs for an optional network check. Investigate redirects and restricted responses manually. A successful HTTP response alone cannot tell you whether a passage supports a claim. The [validation guide](docs/validation.md) explains the results.
 
