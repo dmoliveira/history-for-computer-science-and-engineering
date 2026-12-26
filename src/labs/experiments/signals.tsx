@@ -121,10 +121,14 @@ export default function Telegraph() {
               )
             })}
             {active && (
-              <path
-                d={'M' + (20 + (position * 600) / line.units) + ' 28v108'}
-                stroke="#fff"
-                strokeWidth={4}
+              <rect
+                className="needle"
+                x={18 + (position * 600) / line.units}
+                y={28}
+                width={4}
+                height={108}
+                rx={2}
+                fill="#fff"
               />
             )}
           </svg>
