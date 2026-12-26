@@ -209,9 +209,9 @@ export const studies: Study[] = [
     ],
     lens: 'A card sequence is a useful example of stored instructions for a particular device. The mechanism is specialised. A chain of cards by itself does not provide the arithmetic and conditional control of a general-purpose computer.',
     prompt:
-      'In the loom lab, make a four-row motif. Flip one hole and repeat the motif three times. Predict which positions change, then test.',
+      'In the loom lab, clear the cards. Select three repeats, then punch card 3 at thread 2. Predict which positions change and check the cloth.',
     sample:
-      'The changed selection returns at the same column every fourth row, giving three altered positions in twelve rows. Real weaving also depends on thread groups, colour and how a pattern binds.',
+      'The change returns on rows 3, 11 and 19. The eight-thread pattern also repeats across the cloth at columns 2, 10 and 18. Nine positions change. Real weaving also depends on thread groups, colour and how a pattern binds.',
     question: 'Why can the pattern be varied without rebuilding the mechanism?',
     options: [
       'Selection instructions are carried on replaceable cards',
