@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "playwright test",
+    "audit:sources": "node --experimental-strip-types scripts/audit-sources.mjs",
     "check": "npm test && npm run build",
     "pdf": "node scripts/pdf.mjs",
     "offline": "node --experimental-strip-types scripts/offline.mjs",
