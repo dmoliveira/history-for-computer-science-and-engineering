@@ -34,8 +34,8 @@ export const studies: Study[] = [
     reason: 'Both use three dots. The receiver needs the relative timing to locate letter boundaries.',
     sources: [
       {
-        name: 'Library of Congress · Telegraph message, 1844',
-        url: 'https://www.loc.gov/item/mcc.019/',
+        name: 'Library of Congress · Telegraph message, 1844 (PDF)',
+        url: 'https://www.loc.gov/static/classroom-materials/industrial-revolution-in-the-united-states/documents/morse.pdf',
       },
       {
         name: 'OpenStax · The Second Industrial Revolution',
