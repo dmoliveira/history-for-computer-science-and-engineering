@@ -1,3 +1,4 @@
+import { evidence } from '../../src/content/evidence.ts'
 import { lessons } from '../../src/content/index.ts'
 import { test, expect, goto, button, fit } from './fixtures.mjs'
 import { weeks, weekHref } from '../../src/content/schedule.ts'
@@ -58,6 +59,21 @@ test('All 144 sessions and 72 printable sheets have stable destinations', async 
     await expect(page.locator('.workbook h1')).toHaveText(w.title)
     await expect(page.locator('.week-dots [aria-current]')).toHaveAttribute('href', weekHref(w))
     await expect(page.locator('textarea')).toHaveId('note-' + w.key)
+    if (w.phase === 'field') {
+      const [numbers, observation, interpretation, limit] = evidence[w.lesson.id]
+      const card = page.locator('.evidence-note')
+      const text = await card.textContent()
+      expect(text).toContain(observation)
+      expect(text).toContain(interpretation)
+      expect(text).toContain(limit)
+      expect(
+        await card.locator('.note-works a').evaluateAll((links) => links.map((a) => a.href)),
+      ).toEqual(numbers.map((n) => w.lesson.sources[n - 1].url))
+      if ([1, 91, 143].includes(w.number)) {
+        await card.locator('summary').click()
+        await expect(card.locator('p').first()).toBeVisible()
+      }
+    }
     if (w.phase === 'connect') await expect(page.locator('.compare-pair a')).toHaveCount(2)
     await fit(page)
   }
@@ -100,6 +116,14 @@ test('All paper references work without scripts and each reader marker targets t
     await page.locator('#chips sup a').last().click()
     await expect(page).toHaveURL(/reader\.html#ref-chips-3$/)
     await expect(page.locator('li:target')).toContainText('Costs and curves')
+    await page.goto('./evidence.html')
+    await expect(page.locator('article.pair')).toHaveCount(32)
+    expect(await page.locator('.note').evaluateAll((items) => items.map((a) => a.id))).toEqual(
+      lessons.map((l) => l.id),
+    )
+    await expect(page.locator('#census')).toContainText('B = 3')
+    await page.locator('#census a[href*=workbook]').click()
+    await expect(page).toHaveURL(/workbook.html#week-119$/)
     await page.goto('./workbook.html')
     expect(await page.locator('.worksheet .ref-note').allTextContents()).toEqual(notes)
   } finally {

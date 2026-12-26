@@ -93,7 +93,7 @@ for (const folder of ['art', 'archive', 'labs', 'media']) {
   }
 }
 for (const file of ['licenses.txt', 'mark.svg', 'banner.jpg']) add(file, readFileSync('dist/' + file))
-for (const name of ['reader', 'workbook', 'atlas']) {
+for (const name of ['reader', 'workbook', 'evidence', 'atlas']) {
   const html = readFileSync('dist/' + name + '.html', 'utf8').replaceAll(
     'href="./#/',
     'href="./index.html#/',
@@ -124,7 +124,8 @@ add(
     '',
     'Choose Start learning for the first study or Study plan for the weekly workbook.',
     'All lessons, labs, maps, collection photos, recordings and films are included.',
-    'For a script-free edition, open reader.html, workbook.html or atlas.html.',
+    'For a script-free edition, open reader.html, workbook.html, evidence.html or atlas.html.',
+    'Use the worked notes in evidence.html to revise a first draft of a source note.',
     'Each also has a printable PDF. The guides folder includes the teaching plan and credits.',
     '',
     'The online and offline editions keep separate progress records. Some browsers',

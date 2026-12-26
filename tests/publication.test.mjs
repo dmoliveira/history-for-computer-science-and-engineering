@@ -20,7 +20,7 @@ test('Reader and teacher links point to existing files, editions and course acti
     '',
     'licenses.txt',
     'epoch-offline.zip',
-    ...['reader', 'workbook', 'atlas'].flatMap((key) => [key + '.html', key + '.pdf']),
+    ...['reader', 'workbook', 'evidence', 'atlas'].flatMap((key) => [key + '.html', key + '.pdf']),
     ...[
       '',
       'lessons',

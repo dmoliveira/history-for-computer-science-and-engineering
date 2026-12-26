@@ -9,10 +9,10 @@ if (!root.startsWith('https://') || !root.endsWith('/'))
   throw Error('Expected an HTTPS course URL ending in /')
 const browser = await chromium.launch()
 try {
-  const editions = { reader: 73, workbook: 73, atlas: 9 }
+  const editions = { reader: 73, workbook: 73, evidence: 33, atlas: 9 }
   const requested = process.argv.slice(2)
   if (requested.some((name) => !Object.hasOwn(editions, name)))
-    throw Error('Choose reader, workbook or atlas')
+    throw Error('Choose reader, workbook, evidence or atlas')
   for (const [name, expected] of Object.entries(editions)) {
     if (requested.length && !requested.includes(name)) continue
     const source = 'dist/' + name + '.html'
@@ -53,7 +53,7 @@ try {
     await page.close()
     if (!buffer.subarray(0, 5).equals(Buffer.from('%PDF-')) || buffer.includes(Buffer.from('file:///')))
       throw Error('Check ' + filename)
-    // One cover and either eight visual studies or eight terms of nine sheets.
+    // One cover followed by whole sheets. Overflow signals an unintended extra page.
     const pages = buffer.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length
     if (pages !== expected)
       throw Error(filename + ' has ' + pages + ' pages. Inspect the printed page breaks.')

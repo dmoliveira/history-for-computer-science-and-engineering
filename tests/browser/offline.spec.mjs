@@ -29,6 +29,8 @@ test('The extracted course runs from disk with no HTTP requests', async ({
     'course.js',
     'reader.pdf',
     'workbook.pdf',
+    'evidence.pdf',
+    'evidence.html',
     'atlas.pdf',
     'licenses.txt',
     'LICENSE.txt',
@@ -71,6 +73,12 @@ test('The extracted course runs from disk with no HTTP requests', async ({
   await expect(page.getByLabel('Select and copy this reference')).toHaveValue(/https:\/\/pontdugard.fr/)
   await visit('plan')
   await expect(page.locator('.route')).toContainText('using the offline course')
+  await visit('week/1')
+  await page.locator('.evidence-note summary').click()
+  await page.locator('.evidence-note a[href="./evidence.html#reading-traces"]').click()
+  await expect(page.locator('#reading-traces')).toContainText('Observation.')
+  await page.locator('#reading-traces a[href="./index.html#/week/1"]').click()
+  await expect(page.locator('.workbook h1')).toHaveText('How to read a stone')
   await visit('week/144')
   await expect(page.locator('.work-steps')).toContainText('Revise the project')
   await visit('timeline/aqueduct')

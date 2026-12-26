@@ -29,6 +29,8 @@ function sheet(w, later) {
       link('./reader.html#' + l.id, 'Reader · ' + l.number) +
       ' · ' +
       link('./#/lesson/' + l.id, 'Interactive lesson') +
+      ' · ' +
+      link('./evidence.html#' + l.id, 'Worked source note') +
       (item ? ' · ' + link('./' + archivePath(item), 'Visual archive') : '') +
       '</p>'
     out += '<p><em>' + text(l.lead) + '</em></p>' + header(w) + '<p>' + text(source) + '</p>'
@@ -102,7 +104,7 @@ const html = paper({
   home: './#/plan',
   back: 'Study plan',
   description: `<p>144 guided weeks across four years. Each sheet pairs two sessions of about an hour each. Save the <a href="./reader.html">lesson reader</a> as <strong>reader.html</strong> alongside this file to work offline. The offline course ZIP includes the labs. External readings need internet access.</p>
-<p><strong>First session.</strong> Investigate a source. Record its author, title, date, page or catalogue number and a link. Separate observations from interpretations.</p>
+<p><strong>First session.</strong> Investigate a source. Record its author, title, date, page or catalogue number and a link. After writing, compare a <a href="./evidence.html">worked source note</a>.</p>
 <p><strong>Return session.</strong> Try the question from memory. Compare cases, then read the feedback. Revise one sentence and explain what changed. Finish each term with a project.</p>`,
   contents,
   body: pairs,

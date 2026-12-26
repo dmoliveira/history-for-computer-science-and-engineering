@@ -13,11 +13,12 @@ import {
 } from 'lucide-react'
 import { art, eras, getLesson, labLessons, ordinal } from '../content/index.ts'
 import { exhibitFor, archivePath } from '../content/archive.ts'
+import { evidence } from '../content/evidence.ts'
 import { fieldwork } from '../content/fieldwork.ts'
 import { phases, terms, weekHref, weeks } from '../content/schedule.ts'
 import type { Week } from '../content/schedule.ts'
 import { Readings, SourceLink } from './Readings.tsx'
-import { Breadcrumbs, Notes, LocationMap } from '../common.tsx'
+import { Breadcrumbs, Notes, LocationMap, Outside } from '../common.tsx'
 import { useStudent } from '../state.tsx'
 import { toggle } from '../progress.ts'
 import './week.css'
@@ -101,6 +102,7 @@ function Studio({ w }: { w: Week }) {
     )
   const [inquiry, related, comparison, reflection] = fieldwork[l.id]
   const pair = getLesson(related)!
+  const [numbers, record, interpretation, limit] = evidence[l.id]
   const item = exhibitFor(l.id)
   return w.phase === 'field' ? (
     <>
@@ -132,16 +134,38 @@ function Studio({ w }: { w: Week }) {
           Make a source note <small>15 min</small>
         </h2>
         <p>
-          Give the author or institution, item title and a link or page number. Separate one observation
-          from what you think it means. End with the question that another source might answer.
+          Name the creator, item and exact location. Separate a detail you can point to from what you
+          think it means. End with a question another source could answer. Draft your note below, then
+          compare.
         </p>
-        <details className="example">
-          <summary>Check your citation</summary>
+        <details className="example evidence-note">
+          <summary>Compare a worked source note</summary>
           <p>
-            Could another student find the same detail? Add a section, image number or caption.
-            Distinguish the date of the object from the date of a modern account. Put any exact words you
-            use in quotation marks.
+            <strong>Observation.</strong> {record}
           </p>
+          <p>
+            <strong>Interpretation.</strong> {interpretation}
+          </p>
+          <p>
+            <strong>Limit.</strong> {limit}
+          </p>
+          <ol className="note-works" aria-label="Sources used in this example">
+            {numbers.map((n) => {
+              const work = l.sources[n - 1]
+              return (
+                <li key={work.url} value={n}>
+                  <Outside href={work.url}>{work.name}</Outside>
+                </li>
+              )
+            })}
+          </ol>
+          <p>
+            Could another reader find your detail? Add the page, object number or caption. Distinguish
+            the date of the object from the date of a modern account. Put exact words in quotation marks.
+          </p>
+          <a className="link" href={'./evidence.html#' + l.id}>
+            Print worked notes <ArrowRight />
+          </a>
         </details>
       </section>
     </>

@@ -1,3 +1,4 @@
+import { evidence } from '../src/content/evidence.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { eras, getLesson, lessons } from '../src/content/index.ts'
@@ -45,4 +46,20 @@ test('Workbook resume stays on an unfinished activity, then advances or wraps ar
     ),
     undefined,
   )
+})
+
+test('Each weekly investigation has a distinct worked note citing sources in that lesson', () => {
+  assert.deepEqual(new Set(Object.keys(evidence)), new Set(lessons.map((l) => l.id)))
+  const used = new Set()
+  for (const l of lessons) {
+    const [numbers, ...parts] = evidence[l.id]
+    assert.ok(numbers.length > 0)
+    assert.equal(new Set(numbers).size, numbers.length)
+    for (const n of numbers) assert.ok(Number.isInteger(n) && l.sources[n - 1], l.id + ' · source ' + n)
+    assert.equal(parts.length, 3)
+    for (const text of parts) {
+      assert.ok(text.trim().length > 55 && !used.has(text), l.id + ' · ' + text)
+      used.add(text)
+    }
+  }
 })

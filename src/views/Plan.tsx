@@ -111,7 +111,12 @@ export function Plan({ track }: { track?: Track }) {
               <a className="link" href="#/sources">
                 source library
               </a>{' '}
-              to collect readings for your bookmarked lessons.
+              to collect readings for your bookmarked lessons. After drafting a response, compare it with
+              the{' '}
+              <a className="link" href="./evidence.html">
+                worked source notes
+              </a>
+              .
             </p>
             {courseHome ? (
               <p>

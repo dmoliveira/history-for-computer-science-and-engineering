@@ -254,3 +254,24 @@
     min-width: 0;
   }
 }
+
+.evidence-note p + p,
+.evidence-note .link {
+  margin-top: 14px;
+}
+.note-works {
+  padding: 15px 0 0 22px;
+  border-top: 1px solid #d2c8b1;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--accent);
+  font-weight: 600;
+}
+.note-works li + li {
+  margin-top: 8px;
+}
+.note-works a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
