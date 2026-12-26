@@ -12,6 +12,7 @@ import {
   Upload,
 } from 'lucide-react'
 import { art, eras, getLesson, inEra, lessons, ordinal } from '../content/index.ts'
+import { exhibitFor, archivePath } from '../content/archive.ts'
 import { weekFromKey, weekHref, phases, nextWeek, weeks } from '../content/schedule.ts'
 import { due, fresh, nextStudy, parseProgress } from '../progress.ts'
 import type { Progress } from '../progress.ts'
@@ -29,6 +30,10 @@ function download(content: string, name: string, type: string) {
 function noteInfo(key: string) {
   const study = getLesson(key)
   if (study) return { title: study.title, path: '#/lesson/' + key }
+  if (key.startsWith('object-')) {
+    const item = exhibitFor(key.slice(7))!
+    return { title: 'Visual archive · ' + item.title, path: archivePath(item) }
+  }
   const w = weekFromKey(key)
   if (w)
     return { title: 'Week ' + w.number + ' · ' + phases[w.phase] + ' · ' + w.title, path: weekHref(w) }
@@ -259,7 +264,10 @@ export function Library({ section }: { section: string }) {
             </a>
           ))
         ) : (
-          <p>Write a response in any lesson, study week, lab or project to begin your notebook.</p>
+          <p>
+            Write a response in a lesson, visual study, study week, lab or project to begin your
+            notebook.
+          </p>
         )
       ) : rows.length ? (
         rows.map((l) => <LessonRow key={l.id} lesson={l} withArt />)

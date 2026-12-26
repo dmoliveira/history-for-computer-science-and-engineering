@@ -1,4 +1,5 @@
 import { eras, lessons, getLesson } from './content/index.ts'
+import { exhibits } from './content/archive.ts'
 import { weeks } from './content/schedule.ts'
 import type { Lesson } from './content/types.ts'
 
@@ -74,6 +75,7 @@ export const taskKeys = eras.flatMap((e) => e.tasks.map((_, i) => e.id + '-' + i
 const weekKeys = weeks.map((w) => w.key)
 export const noteKeys = [
   ...weekKeys,
+  ...exhibits.map((e) => 'object-' + e.lesson),
   ...lessons.map((l) => l.id),
   ...eras.flatMap((e) => ['project-' + e.id, 'lab-' + e.id]),
 ]
