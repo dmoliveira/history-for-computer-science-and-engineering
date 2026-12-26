@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-react'
 import { art, eras, films, inEra, lessons, ordinal, transcripts } from '../content/index.ts'
+import { lessonText, normalise } from '../content/references.ts'
 import { exhibits, archivePath, archiveImage } from '../content/archive.ts'
 import { captionURL } from '../edition.ts'
 import { studyPath } from '../content/tracks.ts'
@@ -164,14 +165,16 @@ function EraCard({ i }: { i: number }) {
     </a>
   )
 }
+const index = new Map(
+  lessons.map((l) => [l.id, normalise([l.title, eras[l.era].title, lessonText(l)].join(' '))]),
+)
+
 function Results({ filter, query }: { filter: string; query: string }) {
+  const words = normalise(query).split(/\s+/)
   const visible = lessons.filter(
     (l) =>
       (filter === 'All levels' || l.level === filter) &&
-      [l.title, l.topic, l.date, l.place, l.lead, eras[l.era].title]
-        .join(' ')
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+      words.every((w) => index.get(l.id)!.includes(w)),
   )
   return (
     <div className="results">

@@ -20,7 +20,7 @@ import './styles.css'
 import './views.css'
 import { eras, getLesson, lessons, repo, donate } from './content/index.ts'
 import { courseHome } from './edition.ts'
-import { normalise as norm } from './content/references.ts'
+import { normalise as norm, lessonText } from './content/references.ts'
 import { terms } from './content/glossary.ts'
 import { exhibits, exhibitFor } from './content/archive.ts'
 import { getTrack, trackFor, tracks } from './content/tracks.ts'
@@ -65,15 +65,7 @@ const searchLinks = [
     label: l.title,
     href: 'lesson/' + l.id,
     kind: l.level + ' · ' + l.place,
-    details: [
-      l.topic,
-      l.place,
-      l.date,
-      l.lead,
-      l.story.join(' '),
-      l.lens,
-      ...l.sources.map((s) => s.name + ' ' + s.note),
-    ].join(' '),
+    details: lessonText(l),
   })),
   ...tracks.map((track) => ({
     label: track.name,

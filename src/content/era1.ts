@@ -12,7 +12,7 @@ export const studies: Study[] = [
     lead: 'A stone has a sharp edge. How do we get from that observation to a claim about someone who lived millions of years ago?',
     story: [
       'Start with a mark you can point to. Striking a rock called a core can detach a flake and leave a scar. One sharp fracture might occur naturally. A cluster of flakes that fit a core, with repeated blows from particular angles, makes a stronger case for deliberate work. Archaeologists call one early tradition of making such tools the Oldowan. At Gona in Ethiopia it goes back about 2.6 million years.',
-      'How far back is a moving question. At Nyayanga in Kenya, archaeologists reported even older Oldowan tools and cut marks on hippopotamus bones. A cut can tell us about butchery while leaving open who killed the animal. Teeth of a human relative called Paranthropus turned up too. Finding teeth and tools together still leaves the maker’s identity open.',
+      'A second site in East Africa changed the chronology. At Nyayanga in Kenya, archaeologists reported even older Oldowan tools and cut marks on hippopotamus bones. A cut can tell us about butchery while leaving open who killed the animal. Teeth of a human relative called Paranthropus turned up too. Finding teeth and tools together still leaves the maker’s identity open.',
     ],
     lens: 'Treat a historical claim like a bug report. Separate what you observed, what might have caused it and the test that could prove you wrong. Unlike a software failure, the original event cannot be rerun.',
     prompt:

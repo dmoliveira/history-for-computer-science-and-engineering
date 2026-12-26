@@ -25,6 +25,18 @@ export function normalise(text: string) {
     .trim()
 }
 
+export function lessonText(l: Lesson) {
+  return [
+    l.topic,
+    l.place,
+    l.date,
+    l.lead,
+    l.story.join(' '),
+    l.lens,
+    ...l.sources.map((s) => s.name + ' ' + s.note),
+  ].join(' ')
+}
+
 export interface Work {
   name: string
   url: string
