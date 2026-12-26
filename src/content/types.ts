@@ -10,10 +10,10 @@ export type SourceKind =
 export type Reading = {
   name: string
   url: string
-  kind?: SourceKind
+  kind: SourceKind
   /** One-based paragraph with a specific claim supported by this reading. */
   supports?: number
-  note?: string
+  note: string
 }
 export interface Study {
   id: string
