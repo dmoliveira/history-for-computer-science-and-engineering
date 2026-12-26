@@ -17,18 +17,10 @@ import { weekFromKey, weekHref, phases, nextWeek, weeks } from '../content/sched
 import { studyPath, trackFor } from '../content/tracks.ts'
 import { due, fresh, nextStudy, parseProgress } from '../progress.ts'
 import type { Progress } from '../progress.ts'
-import { courseHome } from '../edition.ts'
+import { courseHome, download } from '../edition.ts'
 import { useStudent } from '../state.tsx'
 import { Heading, LessonRow, Meter, Modal, Next, eraPath } from '../common.tsx'
 
-function download(content: string, name: string, type: string) {
-  const url = URL.createObjectURL(new Blob([content], { type }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 3000)
-}
 function noteInfo(key: string) {
   const study = getLesson(key)
   if (study) return { title: study.title, path: '#/lesson/' + key }
@@ -310,6 +302,11 @@ export function Library({ section }: { section: string }) {
           </p>
           <Next path="lessons">Browse lessons</Next>
         </div>
+      )}
+      {tab === 'saved' && p.saved.length > 0 && (
+        <a className="link source-more" href="#/sources/saved">
+          Reading list for bookmarks <ArrowRight />
+        </a>
       )}
       <Backup />
     </div>

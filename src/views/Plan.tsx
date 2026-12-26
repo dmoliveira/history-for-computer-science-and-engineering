@@ -107,7 +107,11 @@ export function Plan({ track }: { track?: Track }) {
             <p>
               Plan for about an hour a week, including independent reading. The time shown on each lesson
               covers the short on-site activity. For a faster start, take the five core lessons in each
-              era first.
+              era first. Use the{' '}
+              <a className="link" href="#/sources">
+                source library
+              </a>{' '}
+              to collect readings for your bookmarked lessons.
             </p>
             {courseHome ? (
               <p>

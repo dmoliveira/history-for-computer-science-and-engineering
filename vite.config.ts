@@ -8,8 +8,13 @@ export default defineConfig({
     license: { fileName: 'licenses.txt' },
     rolldownOptions: {
       output: {
-        // Let browsers cache the geometry library across changes to the aqueduct.
-        codeSplitting: { groups: [{ name: 'three-core', test: /three\/build\/three\.core\.js$/ }] },
+        // Keep large, independently updated assets cacheable across interface edits.
+        codeSplitting: {
+          groups: [
+            { name: 'course-text', test: /\/src\/content\/era[1-8]\.ts$/ },
+            { name: 'three-core', test: /three\/build\/three\.core\.js$/ },
+          ],
+        },
       },
     },
   },

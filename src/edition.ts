@@ -7,3 +7,12 @@ export function captionURL(id: string) {
   const inline = document.getElementById('captions-' + id)?.textContent
   return inline ? 'data:text/vtt;base64,' + inline : './media/' + id + '.vtt'
 }
+
+export function download(content: string, name: string, type: string) {
+  const url = URL.createObjectURL(new Blob([content], { type }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 3000)
+}

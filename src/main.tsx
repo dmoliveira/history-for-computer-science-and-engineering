@@ -20,6 +20,7 @@ import './styles.css'
 import './views.css'
 import { eras, getLesson, lessons, repo, donate } from './content/index.ts'
 import { courseHome } from './edition.ts'
+import { normalise as norm } from './content/references.ts'
 import { terms } from './content/glossary.ts'
 import { exhibits, exhibitFor } from './content/archive.ts'
 import { getTrack, trackFor, tracks } from './content/tracks.ts'
@@ -32,6 +33,7 @@ import { Plan, Project } from './views/Plan.tsx'
 import { Library } from './views/Library.tsx'
 import { Community, Glossary } from './views/Reference.tsx'
 
+const Sources = lazy(() => import('./views/Sources.tsx'))
 const Archive = lazy(() => import('./views/Archive.tsx'))
 const Workbook = lazy(() => import('./views/Week.tsx'))
 const Timeline = lazy(() => import('./views/Timeline.tsx'))
@@ -47,6 +49,7 @@ const other = [
   ['lessons', 'All lessons'],
   ['media', 'Audio & video'],
   ['archive', 'Visual archive'],
+  ['sources', 'Source library'],
   ['glossary', 'Glossary'],
   ['library', 'My learning'],
   ['review', 'Review queue'],
@@ -62,7 +65,15 @@ const searchLinks = [
     label: l.title,
     href: 'lesson/' + l.id,
     kind: l.level + ' · ' + l.place,
-    details: [l.topic, l.place, l.date, l.lead, l.story.join(' '), l.lens].join(' '),
+    details: [
+      l.topic,
+      l.place,
+      l.date,
+      l.lead,
+      l.story.join(' '),
+      l.lens,
+      ...l.sources.map((s) => s.name + ' ' + s.note),
+    ].join(' '),
   })),
   ...tracks.map((track) => ({
     label: track.name,
@@ -89,13 +100,6 @@ const searchLinks = [
     details: definition,
   })),
 ]
-function norm(text: string) {
-  return text
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .trim()
-}
 function Finder({ close }: { close: () => void }) {
   const [q, set] = useState('')
   const query = norm(q)
@@ -118,6 +122,7 @@ function Finder({ close }: { close: () => void }) {
           'lesson/loom',
           'media',
           'archive',
+          'sources',
           'glossary',
         ].includes(row.href),
       )
@@ -131,9 +136,9 @@ function Finder({ close }: { close: () => void }) {
         <Search />
         <input
           type="search"
-          aria-label="Find a lesson, lab or project"
+          aria-label="Find a lesson, source, lab or project"
           ref={input}
-          placeholder="Search lessons, labs, places…"
+          placeholder="Search lessons, labs, sources…"
           value={q}
           onChange={(e) => set(e.target.value)}
           onKeyDown={(e) => {
@@ -316,6 +321,7 @@ function Footer() {
             <strong>Resources</strong>
             <a href="#/media">Audio & video</a>
             <a href="#/archive">Visual archive</a>
+            <a href="#/sources">Source library</a>
             <a href="#/glossary">Glossary</a>
             <a href="./reader.html">Print edition</a>
             {courseHome ? (
@@ -362,6 +368,8 @@ function Page({ page, id, slug }: Route) {
   if (page === 'era' && i !== -1) return <Era i={i} />
   if (page === 'lesson' && lesson) return <Study l={lesson} track={trackFor(id, slug)} />
   if (page === 'archive' && (!id || exhibitFor(id))) return <Archive item={exhibitFor(id)} />
+  if (page === 'sources' && (!id || lesson || id === 'saved'))
+    return <Sources lesson={lesson} savedOnly={id === 'saved'} />
   if (page === 'timeline') return <Timeline initial={id} />
   if (page === 'labs' || (page === 'lab' && i !== -1)) return <Labs i={page === 'lab' ? i : -1} />
   if (page === 'plan' && (!id || getTrack(id))) return <Plan track={getTrack(id)} />
@@ -417,21 +425,23 @@ function App() {
     const { page, id } = current
     const e = eras.find((e) => e.id === id)
     const name =
-      page === 'plan' && id
-        ? getTrack(id)?.name
-        : page === 'archive' && id
-          ? exhibitFor(id)?.title
-          : page === 'week' && weekFromId(id)
-            ? 'Week ' + id + ' · ' + weekFromId(id)!.title
-            : page === 'lesson'
-              ? getLesson(id)?.title
-              : page === 'era'
-                ? e?.title
-                : page === 'project'
-                  ? e?.project
-                  : page === 'lab'
-                    ? e?.lab
-                    : [...nav, ...other].find(([path]) => path === page)?.[1]
+      page === 'sources' && id && getLesson(id)
+        ? 'Sources · ' + getLesson(id)!.title
+        : page === 'plan' && id
+          ? getTrack(id)?.name
+          : page === 'archive' && id
+            ? exhibitFor(id)?.title
+            : page === 'week' && weekFromId(id)
+              ? 'Week ' + id + ' · ' + weekFromId(id)!.title
+              : page === 'lesson'
+                ? getLesson(id)?.title
+                : page === 'era'
+                  ? e?.title
+                  : page === 'project'
+                    ? e?.project
+                    : page === 'lab'
+                      ? e?.lab
+                      : [...nav, ...other].find(([path]) => path === page)?.[1]
     document.title = page
       ? (name ?? 'Explore') + ' · Epoch'
       : 'Epoch · World history for CS and engineering'

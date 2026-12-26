@@ -16,7 +16,8 @@ import { exhibitFor, archivePath } from '../content/archive.ts'
 import { fieldwork } from '../content/fieldwork.ts'
 import { phases, terms, weekHref, weeks } from '../content/schedule.ts'
 import type { Week } from '../content/schedule.ts'
-import { Breadcrumbs, Notes, Outside, LocationMap } from '../common.tsx'
+import { Readings, SourceLink } from './Readings.tsx'
+import { Breadcrumbs, Notes, LocationMap } from '../common.tsx'
 import { useStudent } from '../state.tsx'
 import { toggle } from '../progress.ts'
 import './week.css'
@@ -123,13 +124,8 @@ function Studio({ w }: { w: Week }) {
             Inspect the visual source · {item.title} <ArrowRight />
           </a>
         )}
-        <ul>
-          {l.sources.map((s) => (
-            <li key={s.url}>
-              <Outside href={s.url}>{s.name}</Outside>
-            </li>
-          ))}
-        </ul>
+        <Readings lesson={l} />
+        <SourceLink lesson={l} />
       </section>
       <section>
         <h2>

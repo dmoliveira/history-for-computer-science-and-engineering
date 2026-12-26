@@ -25,6 +25,8 @@ const primary = [
   'media',
   'library',
   'glossary',
+  'sources',
+  'sources/reading-traces',
   'community',
 ]
 const labPages = eras.map((era) => 'lab/' + era.id)
@@ -48,6 +50,15 @@ test('Every lesson has the correct heading, check, reading links and bookmark co
     await expect(page.locator('.locate .locator path').first()).toHaveAttribute('d', /^M/)
     await expect(page.locator('.quiz h3')).toHaveText(lesson.question)
     await expect(page.locator('.sources a')).toHaveCount(lesson.sources.length)
+    expect(
+      await page.locator('.sources a').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+    ).toEqual(lesson.sources.map((s) => s.url))
+    expect(await page.locator('.sources .ref-note').allTextContents()).toEqual(
+      lesson.sources.map((s) => s.note),
+    )
+    await expect(page.locator('.cite-link')).toHaveCount(
+      lesson.sources.flatMap((s) => s.supports || []).length,
+    )
     await expect(page.locator('button[title=Bookmark]')).toHaveCount(1)
     await fit(page)
   }

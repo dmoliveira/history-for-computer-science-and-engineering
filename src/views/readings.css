@@ -1,0 +1,251 @@
+.cite-link {
+  font:
+    700 13px/1 'DM Sans Variable',
+    sans-serif;
+  border-radius: 5px;
+  min-height: 25px;
+  min-width: 25px;
+  color: var(--accent);
+  vertical-align: 5px;
+  margin-left: 2px;
+}
+.cite-link:hover,
+.cite-link:focus {
+  background: var(--warm);
+}
+.reading-list,
+.work-list {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0;
+}
+.reading-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 15px;
+  padding: 22px 4px 16px;
+  border-top: 1px solid var(--edge);
+  scroll-margin-block: 90px;
+}
+.reading-list li:focus {
+  background: var(--sheet);
+  outline: 2px solid var(--green);
+  outline-offset: 6px;
+}
+.ref-number {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 32px;
+  line-height: 1;
+  color: var(--accent);
+  background: var(--warm);
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+.ref-kind {
+  display: block;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--green);
+  text-transform: uppercase;
+}
+.ref-body > a {
+  display: inline-block;
+  margin-top: 5px;
+  line-height: 1.42;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.sources .ref-note,
+.source-use p {
+  margin: 7px 0;
+  line-height: 1.6;
+  font-size: 16px;
+}
+.ref-top,
+.ref-actions,
+.ref-action,
+.ref-results,
+.ref-pager,
+.ref-choices,
+.ref-choice {
+  display: flex;
+  gap: 6px 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ref-top,
+.ref-results,
+.ref-pager {
+  justify-content: space-between;
+}
+.ref-action,
+.ref-choice {
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 36px;
+}
+.ref-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--ink);
+}
+.ref-text {
+  flex-basis: 100%;
+  min-width: 0;
+  padding: 10px;
+  font-size: 15px;
+}
+.source-more {
+  margin-block: 10px;
+}
+.reference-page {
+  max-width: 930px;
+  padding-bottom: 72px;
+}
+.cite-guide {
+  border-left: 3px solid var(--green);
+  background: #eff2e9;
+  padding: 14px 22px;
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+.cite-guide summary {
+  font-weight: 650;
+  color: var(--green);
+}
+.cite-guide p,
+.cite-guide dl {
+  margin: 16px 0 6px;
+}
+.cite-guide dl > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  margin: 8px 0;
+}
+.cite-guide dt {
+  font-weight: 650;
+}
+.ref-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 31%) auto;
+  gap: 12px;
+}
+.ref-tools select {
+  min-width: 0;
+  background: var(--sheet);
+  border: 1px solid #c9c6ba;
+  border-radius: 9px;
+  min-height: 49px;
+  padding: 0 12px;
+}
+.ref-choices {
+  margin: 16px 0 26px;
+}
+.ref-choice {
+  padding: 6px 12px;
+  border: 1px solid #c9c6ba;
+  border-radius: 7px;
+  color: var(--ink);
+}
+.ref-choice[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+.ref-results {
+  scroll-margin-top: 110px;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 15px;
+}
+.ref-results .link,
+.ref-pager .link {
+  min-height: 36px;
+}
+.work-list li {
+  padding: 18px 0 26px;
+  border-top: 1px solid var(--edge);
+}
+.work-list h2 {
+  font-size: clamp(23px, 2.5vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  margin: 2px 0 9px;
+}
+.work-list h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.work-list h2 svg {
+  color: var(--accent);
+}
+.source-use {
+  max-width: 75ch;
+}
+.source-use .link {
+  margin-top: 3px;
+}
+.source-use + .source-use {
+  margin-top: 18px;
+}
+.ref-pager {
+  padding-top: 20px;
+  border-top: 1px solid var(--edge);
+}
+@media (max-width: 800px) {
+  .ref-tools {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ref-tools .find {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 520px) {
+  .ref-tools,
+  .cite-guide dl > div {
+    grid-template-columns: 1fr;
+  }
+  .ref-tools select {
+    width: 100%;
+  }
+  .ref-tools .find {
+    min-width: 0;
+  }
+  .reading-list li {
+    gap: 10px;
+    padding-inline: 0;
+  }
+  .ref-number {
+    width: 22px;
+    height: 25px;
+  }
+  .ref-actions {
+    gap: 0 16px;
+  }
+  .ref-pager {
+    gap: 8px;
+  }
+  .cite-guide {
+    padding: 13px 16px;
+  }
+}
+@media print {
+  .ref-actions,
+  .ref-top button,
+  .ref-text,
+  .source-more,
+  .ref-results button,
+  .ref-pager {
+    display: none;
+  }
+  .work-list li {
+    break-inside: avoid;
+  }
+}

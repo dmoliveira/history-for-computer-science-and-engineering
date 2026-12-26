@@ -35,6 +35,7 @@ import {
   Heading,
   LessonRow,
 } from '../common.tsx'
+import { Citations, Readings, SourceLink } from './Readings.tsx'
 import { terms, weekHref } from '../content/schedule.ts'
 import { Film } from './Explore.tsx'
 
@@ -188,7 +189,10 @@ export function Study({ l, track }: { l: Lesson; track?: Track }) {
           <div className="prose">
             <p className="lead">{l.lead}</p>
             {l.story.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
+              <p key={i}>
+                {paragraph}
+                <Citations lesson={l} paragraph={i + 1} />
+              </p>
             ))}
             <section className="insight">
               <h2>
@@ -221,18 +225,9 @@ export function Study({ l, track }: { l: Lesson; track?: Track }) {
           )}
           <section className="sources">
             <h2>Read the evidence</h2>
-            <p>
-              Choose a reading. Identify one detail that supports this account and one question the
-              reading leaves open.
-            </p>
-            <ul>
-              {l.sources.map((r) => (
-                <li key={r.url}>
-                  <Outside href={r.url}>{r.name}</Outside>
-                </li>
-              ))}
-            </ul>
+            <Readings lesson={l} returnLinks />
           </section>
+          <SourceLink lesson={l} />
           <section className="practice">
             <h2>Try it yourself</h2>
             <p>{l.prompt}</p>
