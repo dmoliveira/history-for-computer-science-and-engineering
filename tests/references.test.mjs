@@ -6,7 +6,10 @@ test('Every case links a passage to a source and gives each reading a distinct p
   const works = new Map()
   const prompts = new Set()
   for (const { id, sources, story } of lessons) {
-    assert.ok(sources.some((ref) => ref.supports), id)
+    assert.ok(
+      sources.some((ref) => ref.supports?.length),
+      id,
+    )
     assert.equal(new Set(sources.map((ref) => ref.url)).size, sources.length, id)
     for (const { url, name, kind, note, supports } of sources) {
       const label = id + ' → ' + name
@@ -15,7 +18,13 @@ test('Every case links a passage to a source and gives each reading a distinct p
       assert.equal(parsed.username + parsed.password, '', label)
       assert.doesNotMatch(url, /\s|[?&](utm_|trk=|fbclid)/i, label)
       if (supports !== undefined) {
-        assert.ok(Number.isInteger(supports) && supports >= 1 && supports <= story.length, label)
+        assert.ok(supports.length > 0, label)
+        assert.deepEqual(
+          [...new Set(supports)].sort((a, b) => a - b),
+          supports,
+          label,
+        )
+        for (const n of supports) assert.ok(Number.isInteger(n) && n >= 1 && n <= story.length, label)
       }
       assert.ok(kind && note.trim().length >= 65, label)
       assert.ok(!prompts.has(note), 'A reading needs case-specific guidance in ' + label)

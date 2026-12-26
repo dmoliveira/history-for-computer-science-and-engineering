@@ -1,18 +1,12 @@
 export type SourceKind =
-  | 'Object'
-  | 'Document'
-  | 'Testimony'
-  | 'Data'
-  | 'Research'
-  | 'Overview'
-  | 'Method'
+  'Object' | 'Document' | 'Testimony' | 'Data' | 'Research' | 'Overview' | 'Method'
 
 export type Reading = {
   name: string
   url: string
   kind: SourceKind
-  /** One-based paragraph with a specific claim supported by this reading. */
-  supports?: number
+  /** One-based story paragraphs with a claim this reading helps the student check. */
+  supports?: number[]
   note: string
 }
 export interface Study {
