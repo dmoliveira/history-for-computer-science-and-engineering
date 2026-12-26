@@ -303,7 +303,9 @@ function Footer() {
           </div>
         </div>
         <div className="foot-line">
-          <span>© 2026 dmoliveira · Free and open source</span>
+          <span>
+            © 2026 dmoliveira · Free and open source · <a href="./licenses.txt">Licences</a>
+          </span>
           <span>
             Illustrations are artistic interpretations.{' '}
             <a href={repo + '/blob/main/docs/illustrations.md'}>Art credits</a>
