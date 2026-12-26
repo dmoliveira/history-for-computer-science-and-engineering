@@ -13,6 +13,7 @@
     "test:browser": "playwright test",
     "check": "npm test && npm run build",
     "pdf": "node scripts/pdf.mjs",
+    "offline": "node --experimental-strip-types scripts/offline.mjs",
     "films": "node scripts/films.mjs"
   },
   "engines": {
@@ -39,6 +40,7 @@
     "@types/three": "0.188.0",
     "@types/topojson-client": "3.1.5",
     "@vitejs/plugin-react": "6.4.0",
+    "fflate": "0.8.4",
     "prettier": "3.10.3",
     "typescript": "7.1.2",
     "vite": "8.4.6"

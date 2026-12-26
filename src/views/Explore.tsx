@@ -23,6 +23,7 @@ import {
 } from 'lucide-react'
 import { art, eras, films, inEra, lessons, ordinal, transcripts } from '../content/index.ts'
 import { exhibits, archivePath, archiveImage } from '../content/archive.ts'
+import { captionURL } from '../edition.ts'
 import { studyPath } from '../content/tracks.ts'
 import { due, nextStudy } from '../progress.ts'
 import { useStudent } from '../state.tsx'
@@ -425,7 +426,7 @@ export function Film({ id, auto = false }: { id: string; auto?: boolean }) {
         aria-label={item.title}
       >
         <source src={path + '.mp4'} type="video/mp4" />
-        <track src={path + '.vtt'} kind="captions" srcLang="en" label="English" default />
+        <track src={captionURL(id)} kind="captions" srcLang="en" label="English" default />
       </video>
       <button
         type="button"

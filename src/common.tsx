@@ -1,3 +1,4 @@
+import { shareURL } from './edition.ts'
 import { studyPath } from './content/tracks.ts'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -162,7 +163,7 @@ export function CopyLink() {
         aria-label="Copy link"
         onClick={async () => {
           try {
-            await navigator.clipboard.writeText(location.href)
+            await navigator.clipboard.writeText(shareURL())
             notice('Link copied')
           } catch {
             setManual(true)
@@ -172,12 +173,7 @@ export function CopyLink() {
         <LinkIcon size={19} />
       </button>
       {manual && (
-        <input
-          aria-label="Page link"
-          readOnly
-          onFocus={(e) => e.target.select()}
-          value={location.href}
-        />
+        <input aria-label="Page link" readOnly onFocus={(e) => e.target.select()} value={shareURL()} />
       )}
     </>
   )

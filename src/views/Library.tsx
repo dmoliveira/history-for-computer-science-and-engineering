@@ -17,6 +17,7 @@ import { weekFromKey, weekHref, phases, nextWeek, weeks } from '../content/sched
 import { studyPath, trackFor } from '../content/tracks.ts'
 import { due, fresh, nextStudy, parseProgress } from '../progress.ts'
 import type { Progress } from '../progress.ts'
+import { courseHome } from '../edition.ts'
 import { useStudent } from '../state.tsx'
 import { Heading, LessonRow, Meter, Modal, Next, eraPath } from '../common.tsx'
 
@@ -81,6 +82,12 @@ function Backup() {
           : 'This session could not be saved in the browser.'}{' '}
         Download a private backup before changing devices. Notes are included as plain text.
       </p>
+      {courseHome && (
+        <p>
+          This offline copy keeps a separate notebook. Some browsers limit storage for local files.
+          Export after each session and import your backup to continue on the web or in a new folder.
+        </p>
+      )}
       {original !== undefined && (
         <div className="backup-recovery">
           <p>
