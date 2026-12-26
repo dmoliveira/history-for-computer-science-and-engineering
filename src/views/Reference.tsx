@@ -10,13 +10,16 @@ import {
   Users,
 } from 'lucide-react'
 import { discussion, repo, getLesson } from '../content/index.ts'
+import { normalise } from '../content/references.ts'
 import { terms } from '../content/glossary.ts'
 import { Heading, Outside } from '../common.tsx'
 export function Glossary() {
   const [q, query] = useState('')
-  const rows = terms.filter(([term, description]) =>
-    (term + ' ' + description).toLowerCase().includes(q.trim().toLowerCase()),
-  )
+  const words = normalise(q).split(/\s+/)
+  const rows = terms.filter(([term, description, id]) => {
+    const context = normalise([term, description, getLesson(id)?.title].join(' '))
+    return words.every((w) => context.includes(w))
+  })
   return (
     <div className="shell narrow">
       <Heading title="Glossary" eyebrow="Reference">
