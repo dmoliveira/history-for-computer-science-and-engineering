@@ -267,6 +267,10 @@
   grid-template-rows: 1fr auto;
   position: relative;
 }
+.stone > canvas,
+.stone > img {
+  grid-area: 1 / 1;
+}
 .stone > canvas {
   width: 100%;
   height: 100%;
@@ -278,8 +282,11 @@
   cursor: grabbing;
 }
 .stone img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .model-bar {
   display: flex;
@@ -496,6 +503,10 @@
   .board.stone {
     min-height: auto;
   }
+  .stone > canvas,
+  .stone > img {
+    grid-area: 1 / 1;
+  }
   .stone > canvas {
     height: clamp(265px, 57vw, 405px);
     min-height: 0;
@@ -556,6 +567,10 @@
   }
   .board > svg {
     padding: 6px 2px;
+  }
+  .stone > canvas,
+  .stone > img {
+    grid-area: 1 / 1;
   }
   .stone > canvas {
     height: clamp(222px, 69vw, 330px);

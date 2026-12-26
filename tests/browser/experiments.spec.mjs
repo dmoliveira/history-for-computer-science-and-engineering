@@ -77,6 +77,29 @@ test('A 3D model changes as the user rotates it and separates the stones', async
   await expect(slider(page, 'Separate the blocks')).toHaveValue('0')
   await expect(slider(page, 'Total fall')).toHaveValue('12')
 })
+test('Students can measure a slope before the 3D bundle arrives and if it fails', async ({ page }) => {
+  let release
+  const waiting = new Promise((resolve) => {
+    release = resolve
+  })
+  await page.route(/\/(stone-[^/]+\.js|stone\.ts)(\?.*)?$/, async (route) => {
+    await waiting
+    await route.abort()
+  })
+  try {
+    await goto(page, 'lab/empires')
+    await expect(page.locator('.stone img')).toBeVisible()
+    await expect(page.locator('.stone')).toContainText('Loading 3D view')
+    await slider(page, 'Total fall').press('Home')
+    await expect(page.locator('.survey')).toContainText('0%')
+  } finally {
+    release()
+  }
+  await expect(page.locator('.stone')).toContainText('The 3D view could not load.')
+  await expect(page.locator('.stone img')).toBeVisible()
+  await slider(page, 'Total fall').press('End')
+  await expect(page.locator('.survey')).toContainText('12 cm')
+})
 test('The survey remains usable without a WebGL context', async ({ page }) => {
   await page.addInitScript(() => {
     const get = HTMLCanvasElement.prototype.getContext
