@@ -25,13 +25,30 @@ Start with [the course](https://dmoliveira.github.io/history-for-computer-scienc
 
 **A revision worth showing.** A first draft might read “The Romans dropped the channel exactly 4.8 cm every 200 m.” A better draft reads “Our assumed endpoints give a mean drop of 4.8 cm per 200 m. I would compare a surveyed section with that prediction before saying how the grade varied.” Ask students to point to the new assumption, the limited claim and the proposed test.
 
+## A 90-minute workshop on conflicting timestamps
+
+Open [week 138](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/138) or print workbook pages 413–415. Give each pair the [Lunar Surface Journal](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html) from 102:38:26 through 102:39:48. Ask them to read the dialogue first and then look at the notes between the speakers’ turns.
+
+| Minutes | Student activity | What to look for |
+| --- | --- | --- |
+| 0–10 | Recall the first alarm from [week 137](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/137). Write what the crew reported and who answered them. | Separate the voice on the radio from the people advising the flight controller. |
+| 10–25 | Mark the first report, the code and the reply in the transcript. Calculate both intervals to the reply. | The first report precedes the reply by 27 seconds. The code precedes it by 23 seconds. |
+| 25–40 | Read the note citing table 5-I of the mission report. Place its time on the same diagram. | The table gives 102:39:02, 36 seconds later than Armstrong’s first report. |
+| 40–55 | Read the Greenwich example. Ask one partner to set a watch by the first rise of the time ball and the other by the drop. Describe the difference. | The two observers chose different events. The difference is five minutes even if both watches run perfectly. |
+| 55–70 | Choose an interpretation in the evidence exercise. Ask a partner to defend another option. Identify the assumption behind each choice. | A claim about clock error needs evidence that both records time the same event. |
+| 70–90 | Write a caption for the two records. Exchange it, challenge one inference and revise the caption. | Both times stay visible. The caption identifies the source of each and gives an observation that could resolve the discrepancy. |
+
+**For a second test.** Find the change to program P64 later in the same journal. The editorial note gives 102:41:32 for the start of the program in the mission report. Which event could you identify in the voice recording and the spacecraft’s measurements? Ask students to explain what a single offset can establish and what a second match would need to show.
+
 ## Two sessions on a factory inspector’s report
 
-**First hour.** Open [week 95](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/95). Spend 20 minutes reading about the mill and its supply of cotton. Ask one group to follow the National Archives summary and another to follow the parliamentary overview. Give them five minutes to compare the daily limits they found. Read section VIII of the [1833 Act](https://www.legislation.gov.uk/ukpga/Will4/3-4/103/pdfs/ukpga_18330103_en.pdf#page=3) together. The margin says eight hours. The text of the section gives nine hours and a weekly limit of 48, with exceptions. Ask which passage they would cite and why.
+**First session.** Open [week 95](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/95). Spend 20 minutes reading about the mill and its supply of cotton. Ask one group to follow the National Archives summary and another to follow the parliamentary overview. Give them five minutes to compare the daily limits they found. Read section VIII of the [1833 Act](https://www.legislation.gov.uk/ukpga/Will4/3-4/103/pdfs/ukpga_18330103_en.pdf#page=3) together. The margin says eight hours. The text of the section gives nine hours and a weekly limit of 48, with exceptions. Ask which passage they would cite and why.
 
-**Test a different claim.** Allow 20 minutes to draw the Friday–Saturday timeline and mark the night interval in section I. Each pair should write one question that could establish whether a child worked during those hours. For the last 15 minutes, have students write their own source note before opening the worked example. Ask them to distinguish a reported span, a known break and the hours they can actually establish.
+**Test a different claim.** Allow 20 minutes to draw the Friday–Saturday timeline and mark the night interval in section I. Each pair should write one question that could establish whether a child worked during those hours. For the next 15 minutes, have students write their own source note before opening the worked example. Ask them to distinguish a reported span, a known break and the hours they can actually establish.
 
-**Return session.** In [week 96](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/96), start with ten minutes of recall. Give pairs 35 minutes to compare two methods of preparing and weaving a pattern. One partner should count the hours saved for one order and the other for four. Have them compare answers and decide where the cost of card preparation belongs. In the final 15 minutes, ask them to revise a claim about labour saved after reading the account of the people who supplied the raw cotton.
+**Use the last 30 minutes for the evidence exercise.** Read **The school day and the mill day**. Ask each pair to make a timetable that preserves two hours of lessons and meets the daily and weekly limits. In the practice week, six days of nine hours give 54 hours of work. Eight hours on each of six days would give 48. Ask which parts of the revised schedule a time book would capture and what a child might add.
+
+**Return session.** In [week 96](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/96), start with ten minutes of recall. Give pairs 35 minutes to compare two methods of preparing and weaving a pattern. One partner should count the hours saved for one order and the other for four. Have them compare answers and decide where the cost of card preparation belongs. Spend 15 minutes revising a claim about labour saved after reading the account of the people who supplied the raw cotton. Use the final 30 minutes to read **Who controls the pace of work?** and solve the three-order problem. Ask the card maker and the weaver to write separate accounts of the same eight-hour saving.
 
 ## A source workshop in 15 minutes
 
@@ -45,7 +62,7 @@ The [33-page companion](https://dmoliveira.github.io/history-for-computer-scienc
 
 * **One seminar.** Pair [the clay account](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/clay-accounts) with [the khipu](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/archive/khipu). In small groups, propose a data structure for each. What can be lost by recording only the numbers? Keep the two historical contexts separate.
 * **A 15-week elective.** Choose the [computing](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/computing), [engineering](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/engineering) or [power and society](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan/society) route. Assign one case each week. In weeks 5, 10 and 15 ask learners to revisit an earlier answer using a source from the intervening weeks.
-* **An 18-week term.** Pick one era in the [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan). Alternate source work and comparison for 16 weeks. Use weeks 17 and 18 for a project and a critical response. The project checklist links to a worked draft, a reader’s objection and a revised version. Ask students to retain both of their own versions.
+* **An 18-week term.** Pick one era in the [study plan](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/plan). Allow roughly 90 minutes a week. Alternate source work and comparison for 16 weeks. Use weeks 17 and 18 for a project and a critical response. The project checklist links to a worked draft, a reader’s objection and a revised version. Ask students to retain both of their own versions.
 * **Four years.** Use two terms per year. Retain a sample from each project. Reopen the first museum label beside the final system biography. How have the learner’s standards of evidence changed?
 
 ## A portfolio built over eight terms
@@ -76,7 +93,7 @@ Score each dimension from 0 to 3, for a possible 12 points. Use 0 for missing wo
 
 ## Access, care and sharing
 
-* Browser progress is personal. A learner can export notes or a backup from [My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library). Ask for a selected piece of work. A backup also contains unrelated notes, bookmarks and review history.
+* Browser progress is personal. A learner can export notes or a backup from [My learning](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/library). Ask for a selected piece of work. A backup also contains unrelated notes, bookmarks, evidence choices and review history.
 * Offer the transcript, keyboard controls, photo descriptions or printable sheets. A sketch or table can stand in for a simulation. To work without a screen, supply the initial values and have peers check each other’s calculations.
 * For lessons on coerced labour, persecution and mass murder, use source criticism and testimony. Avoid reenacting trauma or assigning students the task of optimising coercion. Give advance notice and offer another case with a similar evidence question.
 * Make public posting optional. For a [GitHub discussion](https://github.com/dmoliveira/history-for-computer-science-and-engineering/discussions), share the lesson link, one claim, a precise source and a request for feedback. Remove personal details and ask permission before quoting a classmate. A private exchange can use the same format.

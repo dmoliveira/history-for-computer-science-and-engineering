@@ -23,6 +23,17 @@ Start with the [live course](https://dmoliveira.github.io/history-for-computer-s
 | [Ocean exchanges and industrial history](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/20f932c...f3338b6) | Compare the terms of trade in Melaka. Read the factory inspection report against the wording of the Act. |
 | [Signals, digital systems and excavation sources](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/f3338b6...4497f57) | Recover the order of a message. Time the Apollo alarm exchange and compare a benchmark with a subset. Check the order of the engravings at Blombos. |
 | [Project drafts, review and one page per study week](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/4497f57...e59e714) | Reconcile a grain delivery in week 35. In week 36, correct it from a witness account and compare the revision. Follow the workbook link to a solution in the reader. |
+| [Human origins](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/f38237e...5d2c80a) | Use the ash layer and magnetic reversal in week 1. In week 2, distinguish the count of finds from the count of photographs. |
+| [Cities](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/5d2c80a...d58f32e) | Record barley and emmer separately in week 35. Keep the first receipt when the credit changes in week 36. |
+| [Empires](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/d58f32e...44863f6) | Use the quarry cuts to establish a sequence. Check the channel survey for a local rise despite a net fall. |
+| [Medieval networks](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/44863f6...db0ac83) | Trace the goods and the letter in week 57. Distinguish a proposed route for a lamp from evidence of delivery in week 71. |
+| [Oceans and encounters](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/db0ac83...5980eaf) | Check the credits in a printed herbal. Explain what a map of a silver shipment can show at two scales. |
+| [Industry](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/5980eaf...c894339) | Compare the school day and the mill day in week 95. Account for the extra preparation before a loom can repeat a design. |
+| [Signals and public life](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/c894339...888b065) | Follow a telegram in two directions. Fit a radio script to its time limit and revise the catalogue after a listener tries it. |
+| [Digital systems](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/888b065...f475d15) | Reconcile two timings for Apollo 11. Follow cotton through Brazil and electricity back to its water supply. Test a moved page. |
+| [Census correction](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/f475d15...fd4384b) | Check the X in inquiry B against the single entry for the number of residents in C. Try the street count in week 119. |
+| [Activities, navigation, narration and storage](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/fd4384b...1046e48) | Choose an interpretation, retry it and reopen the lesson. Check your work in the notebook and export a backup. |
+| [Reader, workbook and offline course](https://github.com/dmoliveira/history-for-computer-science-and-engineering/compare/1046e48...66a1f3c) | Open the week 138 reading in the workbook. Follow a numbered source to the reader and return to the exercise with scripts disabled. |
 
 ## Reproduce the checks
 
@@ -47,13 +58,27 @@ EPOCH_URL=https://dmoliveira.github.io/history-for-computer-science-and-engineer
 
 ## Scope of validation
 
-* **Content and logic.** Check distinct lesson, note and week identifiers, source formats, hint coverage, study routes, numerical models, image dimensions, caption text and progress migration. Exercise full and blocked storage, damaged records and interleaved edits.
-* **Interaction.** Visit the 64 lessons and 144 weeks, inspect the nine source photographs, use the eight labs, play the films and narrations, export and restore notes, and navigate with a keyboard. Check the aqueduct with the renderer delayed, unavailable and active. Test the visual telegraph with audio disabled.
+* **Content and logic.** Check distinct lesson, note and week identifiers, source formats, hint coverage, study routes, numerical models, image dimensions, caption text and progress migration. For each week check the reading, its sources and the three interpretations. Each comparison draws on both cases. Exercise full and blocked storage, damaged records and interleaved edits.
+* **Interaction.** Visit the 64 lessons and 144 weeks, inspect the nine source photographs, use the eight labs, play the films and narrations, export and restore notes, and navigate with a keyboard. Check the aqueduct with the renderer delayed, unavailable and active. Test the visual telegraph with audio disabled. Try a wrong interpretation, then revise it. Check that a lesson and its first week share the same saved choice and that the second week starts with its own question.
 * **Accessibility.** Check narrow screens down to 320 CSS pixels, keyboard and focus behaviour, and the no-script editions. Run axe on 33 representative routes in Chromium. The three automated scan groups run once per build, so the two other engines each report three intentional skips.
 * **Offline edition.** Download the ZIP, extract it, disable the browser network and load the local entry file. Check the notebook, the public URL offered for sharing, the globe, the survey, week 144, captions, narration and the journey from a photograph to its worksheet and back. Record attempted HTTP requests as failures.
 * **Publishing.** Check the four HTML editions, PDF pagination, the HTTPS Pages address and the current deployment. Inspect A4 pages for clipped content and page breaks. Print the HTML directly for US Letter.
 
-## Expanded course
+## Weekly readings and evidence exercises
+
+The 144 weeks have 144 distinct case readings and evidence exercises. The new readings contain about 50,500 words. The exercises add about 36,800 words, including the tables, questions, feedback, writing prompts and worked examples. The 64 lesson histories average about 840 words with the new readings. The 64 comparison histories average about 450. These counts exclude navigation and count a reading once even when it appears in both a lesson and a week.
+
+The [source library](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/sources) has 172 distinct readings and 176 lesson prompts. There are 578 numbered links from lesson paragraphs. The 288 new sections have 505 references to those readings. To check a reference in the printable workbook, follow the number in brackets after the title. The first number identifies the lesson and the second gives the position in its reading list.
+
+The source audit recognised 143 URLs and flagged 29 for manual review. No response was 404 or 410. The flagged group included access restrictions, a connection error, two changes of host and two technical documents without readable page titles. I checked the flagged items against the document, institutional record or indexed title and URL. Access to the full text can vary by network.
+
+The local build passed 32 Node tests. In Chromium I tried all 432 choices across the 144 exercises, checked the feedback and verified that the latest choice for each week survived in the notebook. I checked the text sent to the browser’s speech engine for a lesson, a comparison, a draft and a revision.
+
+The reader now has 201 pages, with one cover, eight era introductions and three pages per lesson. The workbook has 433 pages, with a cover followed by three pages per week. The worked source notes and the atlas still have 33 and nine pages. For a single assignment, print pages 3n − 1 through 3n + 1 for week n. For example, week 138 spans pages 413–415.
+
+The A4 and US Letter checks matched the reader and workbook headings and the ends of the worked examples to their assigned pages. The four HTML editions and their offline copies each resolved 3,366 internal links. The four PDFs in the 75-file download matched the separate local editions.
+
+## The earlier course at f38237e
 
 The 64 histories grew from 8,468 words to about 31,000. Each has a guided exercise, and each return visit has a problem based on two cases. Eight projects include a draft and a revision. The 171 distinct readings support 175 prompts and 577 links from individual paragraphs. Counts refer to the lesson data and exclude navigation, captions and audio transcripts.
 

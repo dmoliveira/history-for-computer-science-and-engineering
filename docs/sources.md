@@ -16,7 +16,7 @@ A useful source note lets someone else check both the evidence and the step you 
 
 A first draft says “In the 1890 US census, a clerk left the family total blank after the first schedule.” Read [the enumerator instructions, dwelling inquiry B](https://www.census.gov/programs-surveys/decennial-census/technical-documentation/questionnaires/1890/1890-instructions.html). The first clause tells the enumerator to omit the repeated total. The rest of the instruction specifies an **X** in its place.
 
-For three families sharing one dwelling, the expected entries are **3, X, X**. Repeating the 3 would triple the count if someone summed the rows. Treating an X as missing would flag correct records as errors. These instructions establish the prescribed procedure. A surviving set of forms would help test whether it was followed.
+For three families sharing one dwelling, the expected entries in B are **3, X, X**. Inquiry C asks for the number of people. It directs the enumerator to give that total only once. Quote the rule for the particular field you are checking. Repeating the 3 would triple the count if someone summed the rows. Treating an X as missing would flag correct records as errors. These instructions establish the prescribed procedure. A surviving set of forms would help test whether it was followed.
 
 Try [the investigation](https://dmoliveira.github.io/history-for-computer-science-and-engineering/#/week/119), then compare [one possible note](https://dmoliveira.github.io/history-for-computer-science-and-engineering/evidence.html#census).
 

@@ -28,9 +28,11 @@ Give each lesson a `workshop` with a title, enough information to start, a task,
 
 For [projects](src/content/projects.ts), give an example that students can adapt to their own question. Include a draft, a specific objection, a test of the draft and a revision. Each source pair identifies a lesson and a reading number in that lesson.
 
+For each week, edit the matching entry in [the era’s reading file](src/content/seminars). Use the week key from [the schedule](src/content/schedule.ts). Write two or more sections with at least 300 words of historical reading in total. Link each section to its evidence using pairs such as `['apollo', 1]` for the first source in that lesson. A comparison should draw on both cases. Use the [weekly format](src/content/seminars/types.ts) for the evidence table, three choices with individual explanations, writing task and worked example. Count the correct choice from zero. Label invented records and check that the question can be resolved from the table.
+
 Check the [investigation](src/content/fieldwork.ts) and its [worked note](src/content/evidence.ts) together. The first array in each example identifies readings by position in this lesson, starting at one. Recheck those numbers whenever you reorder a list. State an observation, an interpretation and a limit. Try the activity using only the assigned materials.
 
-A full print build checks the reader, workbook, worked notes and atlas. Check the two reader pages and both weekly assignments for each edited lesson on A4 and US Letter. Confirm that the hints and answers open with scripts disabled.
+A full print build checks the reader, workbook, worked notes and atlas. Check the three reader pages and both three-page weekly assignments for each edited lesson on A4 and US Letter. Confirm that the hints and answers open with scripts disabled.
 
 Run `npm run audit:sources -- census` with the affected lesson IDs for an optional network check. Investigate redirects and restricted responses manually. A successful HTTP response alone cannot tell you whether a passage supports a claim. The [validation guide](docs/validation.md) explains the results.
 
