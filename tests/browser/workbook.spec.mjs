@@ -2,6 +2,7 @@ import { evidence } from '../../src/content/evidence.ts'
 import { getLesson, lessons } from '../../src/content/index.ts'
 import { projectGuide } from '../../src/content/projects.ts'
 import { fieldwork } from '../../src/content/fieldwork.ts'
+import { seminars, sourceFor } from '../../src/content/seminars.ts'
 import { test, expect, goto, button, fit } from './fixtures.mjs'
 import { weeks, weekHref } from '../../src/content/schedule.ts'
 
@@ -57,6 +58,42 @@ test('An investigation carries into a comparison and resumes from My learning', 
   )
 })
 
+test('A student can retry an interpretation and return to it from the lesson', async ({ page }) => {
+  const { title, exercise } = seminars[weeks[0].key]
+  await goto(page, 'week/1')
+  await button(page, title).press('Enter')
+  await expect(page.locator('#case-study')).toBeFocused()
+  await button(page, 'Evidence exercise').press('Enter')
+  await expect(page.locator('#evidence-study')).toBeFocused()
+  const options = page.locator('.decision button')
+  const wrong = (exercise.answer + 1) % 3
+  await options.nth(wrong).click()
+  await expect(page.locator('.decision-result')).toContainText(exercise.choices[wrong][1])
+  await options.nth(exercise.answer).press('Enter')
+  await expect(page.locator('.decision-result')).toContainText(exercise.choices[exercise.answer][1])
+  const example = page.locator('#evidence-study details')
+  await expect(example.locator('p')).toBeHidden()
+  await example.locator('summary').click()
+  await expect(example.locator('p')).toHaveText(exercise.example)
+  await button(page, 'Write in your notebook').click()
+  const note = page.getByLabel('Course week 1 notebook')
+  await expect(note).toBeFocused()
+  await note.fill('Check whether the layer has been disturbed.')
+  await page.reload()
+  await expect(note).toHaveValue('Check whether the layer has been disturbed.')
+  await expect(options.nth(exercise.answer)).toHaveAttribute('aria-pressed', 'true')
+  await goto(page, 'lesson/reading-traces')
+  await expect(options.nth(exercise.answer)).toHaveAttribute('aria-pressed', 'true')
+  await button(page, 'Write in your notebook').click()
+  await expect(page.getByLabel('Your response')).toBeFocused()
+  await page.locator('a[href="#/week/2"]').first().click()
+  await expect(page.locator('#case-study')).toHaveText(seminars[weeks[1].key].title)
+  await expect(page.locator('.decision-result')).toHaveCount(0)
+  await goto(page, 'library')
+  await expect(page.locator('.activity-links')).toContainText('1 / 144 attempted')
+  await expect(page.locator('.activity-links')).toContainText('0 / 144 weeks')
+})
+
 test('A lab has distinct completion and a matching lesson workbook', async ({ page }) => {
   await goto(page, 'lab/empires')
   await button(page, 'Mark lab complete').click()
@@ -74,13 +111,20 @@ test('A lab has distinct completion and a matching lesson workbook', async ({ pa
 })
 
 test('All 144 sessions and their printable pages have stable destinations', async ({ page }) => {
-  test.setTimeout(120000)
+  test.setTimeout(240000)
   await page.setViewportSize({ width: 360, height: 780 })
   for (const w of weeks) {
     await goto(page, 'week/' + w.number)
     await expect(page.locator('.workbook h1')).toHaveText(w.title)
     await expect(page.locator('.week-dots [aria-current]')).toHaveAttribute('href', weekHref(w))
     await expect(page.locator('textarea')).toHaveId('note-' + w.key)
+    const { title, sections, exercise } = seminars[w.key]
+    await expect(page.locator('#case-study')).toHaveText(title)
+    expect(await page.locator('.case-sources a').evaluateAll((list) => list.map((a) => a.href))).toEqual(
+      sections.flatMap((s) => s.sources.map((ref) => sourceFor(ref).reading.url)),
+    )
+    await expect(page.locator('#evidence-study th')).toHaveText(exercise.rows.map(([label]) => label))
+    await expect(page.locator('.decision button')).toHaveCount(3)
     if (w.phase === 'field') {
       await expect(page.locator('.prose .passage')).toHaveText(Object.values(w.lesson.headings))
       await expect(page.locator('.exercise h3')).toHaveText(w.lesson.workshop.title)
@@ -110,7 +154,7 @@ test('All 144 sessions and their printable pages have stable destinations', asyn
     }
     if (!w.lesson) {
       const guide = projectGuide(w.era)
-      await expect(page.locator('#project-case h3')).toHaveText(guide.title)
+      await expect(page.locator('#project-case > h3')).toHaveText(guide.title)
       await expect(page.locator('.project-sample p')).toHaveText(
         w.phase === 'build' ? guide.draft : guide.revision,
       )
@@ -121,11 +165,14 @@ test('All 144 sessions and their printable pages have stable destinations', asyn
   await expect(page.locator('section.worksheet')).toHaveCount(72)
   await expect(page.locator('h3[id^=week-]')).toHaveCount(144)
   await expect(page.locator('.second-week')).toHaveCount(72)
+  await expect(page.locator('.case-sheet')).toHaveCount(144)
+  await expect(page.locator('.exercise-sheet')).toHaveCount(144)
   await expect(page.locator('a[href^="./reader.html#practice-"]')).toHaveCount(64)
   await expect(page.locator('#week-144')).toContainText('Review and revise')
   await fit(page)
   await page.goto('./reader.html')
   await expect(page.locator('img')).toHaveCount(9)
+  await expect(page.locator('.case-sheet')).toHaveCount(64)
   await fit(page)
 })
 
@@ -168,6 +215,15 @@ test('All paper references work without scripts and each reader marker targets t
     await expect(page).toHaveURL(/workbook.html#week-119$/)
     await page.goto('./workbook.html')
     expect(await page.locator('.worksheet .ref-note').allTextContents()).toEqual(notes)
+    await page.locator('#case-138 a[href="#exercise-138"]').click()
+    await expect(page).toHaveURL(/workbook\.html#exercise-138$/)
+    await page.locator('#exercise-138 details').last().locator('summary').click()
+    await expect(page.locator('#exercise-138 details').last()).toContainText(
+      seminars['connect-apollo'].exercise.example,
+    )
+    await page.locator('#case-138 a[href="./reader.html#ref-apollo-1"]').click()
+    await expect(page.locator('li:target')).toContainText('Lunar Surface Journal')
+    await page.goto('./workbook.html')
     await page.locator('a[href="./reader.html#practice-census"]').click()
     await expect(page).toHaveURL(/reader\.html#practice-census$/)
     await page.locator('#practice-census .problem details').last().locator('summary').click()

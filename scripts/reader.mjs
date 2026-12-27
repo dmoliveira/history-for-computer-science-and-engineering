@@ -1,8 +1,11 @@
 import { writeFileSync } from 'node:fs'
 import { eras, inEra, ordinal } from '../src/content/index.ts'
 import { paper, text, link, image, citations, readings } from './paper.mjs'
+import { terms } from '../src/content/schedule.ts'
+import { caseReading, seminarStyle } from './seminar.mjs'
 
 function lesson(l) {
+  const week = terms[l.era][2 * l.index]
   const reason =
     '<p><strong>' +
     text(l.options[l.answer].replace(/[.!?]$/, '')) +
@@ -35,10 +38,11 @@ function lesson(l) {
  <div class="over">Lesson ${ordinal(l.number)} · ${l.level} · ${text(l.topic)}</div>
  <h2>${text(l.title)}</h2>
  <p class="credit">${text(l.place)} · ${text(l.date)}</p>
- <p class="links">${link('#practice-' + l.id, 'Practice and sources')} · ${link('./workbook.html#week-' + (l.era * 18 + 2 * l.index + 1), 'Weekly assignment')}</p>
+ <p class="links">${link('#case-' + l.id, 'Continue the case') + ' · ' + link('#practice-' + l.id, 'Practice and sources')} · ${link('./workbook.html#week-' + (l.era * 18 + 2 * l.index + 1), 'Weekly assignment')}</p>
  <p><em>${text(l.lead)}</em></p>
  ${body}
  <h3>Engineering perspective</h3><p>${text(l.lens)}</p>
+ ${caseReading(week, true)}
  <div class="practice-sheet" id="practice-${l.id}">
  <div class="practice-label">Lesson ${ordinal(l.number)} · ${text(l.title)}</div>
  <p class="back">${link('#' + l.id, '↑ ' + l.title)}</p>
@@ -78,6 +82,7 @@ const html = paper({
   extraStyle: `
   .practice-label{display:none}
   .chapter-reading .links{margin-top:1rem}
+  ${seminarStyle}
   .problem{margin-block:1.5rem}
   .question{font-weight:560}
   .practice-sheet{scroll-margin-top:1.5rem}

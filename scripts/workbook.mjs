@@ -5,11 +5,13 @@ import { fieldwork } from '../src/content/fieldwork.ts'
 import { projectGuide } from '../src/content/projects.ts'
 import { phases, terms } from '../src/content/schedule.ts'
 import { text, link, paper, readings } from './paper.mjs'
+import { caseReading, evidenceStudy, seminarStyle } from './seminar.mjs'
 
 function header(w) {
   return `<div class="over">Year ${w.year} · Term ${w.term} · ${text(eras[w.era].title)}</div>
   <h2>${text(w.title)}</h2>
-  <h3 id="week-${w.number}">Week ${w.number} · ${phases[w.phase]}</h3>`
+  <h3 id="week-${w.number}">Week ${w.number} · ${phases[w.phase]}</h3>
+  <p class="links">${link('#case-' + w.number, 'Case reading')} · ${link('#exercise-' + w.number, 'Evidence exercise')}</p>`
 }
 
 function answer(label, content) {
@@ -79,10 +81,12 @@ function sheet(w, later) {
     ${header(w)}${first}
     ${'<div class="rule"></div>'.repeat(5)}
     ${footer(w)}
+    ${caseReading(w)}${evidenceStudy(w)}
     <div class="second-week">
       ${header(later)}${second}
       ${'<div class="rule"></div>'.repeat(6)}
       ${footer(later)}
+      ${caseReading(later)}${evidenceStudy(later)}
     </div>
   </section>`
 }
@@ -108,12 +112,13 @@ const html = paper({
   heading: 'Weekly workbook',
   home: './#/plan',
   back: 'Study plan',
-  description: `<p>144 guided weeks across four years. Each printed page covers one hour of study. Save the <a href="./reader.html">lesson reader</a> as <strong>reader.html</strong> alongside this file to work offline. The offline course ZIP includes the labs. External readings need internet access.</p>
+  description: `<p>144 guided weeks across four years. Allow about 90 minutes for each week. Each assignment has a second page for the case reading and a third for the evidence exercise. Save the <a href="./reader.html">lesson reader</a> as <strong>reader.html</strong> alongside this file to work offline. The offline course ZIP includes the labs. External readings need internet access.</p>
 <p><strong>First session.</strong> Read the case, investigate a source and try the exercise. Record the source’s author, title, date, page or catalogue number and a link. After writing, compare a <a href="./evidence.html">worked source note</a>.</p>
 <p><strong>Return session.</strong> Try the question from memory. Compare cases, then read the feedback. Revise one sentence and explain what changed. Each term ends with two project sessions. Make a draft, then test it against a reader’s objection.</p>`,
   contents,
   body: pairs,
   extraStyle: `
+   ${seminarStyle}
    .second-week{border-top:1px solid var(--rule);margin-top:2em;padding-top:2em}
    .citation{font:530 .85rem/1.45 var(--sans);color:var(--muted)}
    .citation a{overflow-wrap:anywhere}

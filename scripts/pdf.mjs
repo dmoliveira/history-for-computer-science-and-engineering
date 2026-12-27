@@ -12,8 +12,8 @@ if (!root.startsWith('https://') || !root.endsWith('/'))
 const browser = await chromium.launch()
 try {
   const editions = {
-    reader: 1 + eras.length + lessons.length * 2,
-    workbook: 1 + weeks.length,
+    reader: 1 + eras.length + lessons.length * 3,
+    workbook: 1 + weeks.length * 3,
     evidence: 33,
     atlas: 9,
   }
