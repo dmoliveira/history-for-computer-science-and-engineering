@@ -199,6 +199,7 @@ export const studies: Study[] = [
       'Put two summaries of the 1833 Act side by side. Parliament’s overview gives eight hours a day for younger children. The National Archives gives nine. Open section VIII of the original Act. The margin says eight. The operative paragraph sets nine hours a day and forty-eight a week for children covered by that section. It extends the age limit in stages and makes a separate provision for silk mills.',
       'A daily limit could follow the child between employers. Section X allowed a second mill to employ a child only for the remainder of the permitted nine hours that day. An inspector could find six hours in one book and four in another. Each entry looks plausible alone. To see the extra hour, the inspector would have to identify the same child in both places on the same date.',
       'In his report on Taylor, Ibbotson & Co., an inspector says he asked every boy the same questions and heard consistent answers. He then went to look at the time book. That sequence tells us what the inspector did. It leaves room to ask what he found there. With only four inspectors for thousands of mills, how often could an inspector put workers’ accounts beside the books?',
+      'A shipping receipt from 1831 carries the story beyond Lancashire. Langworthy Brothers sent textiles from Liverpool to Rio de Janeiro. The firm’s correspondence gives us a way to ask who bought the cloth and where the cotton for future shipments came from.',
     ],
     headings: { '4': 'Before the mill opens', '6': 'Which rule did the inspector apply?' },
     workshop: {
@@ -272,6 +273,13 @@ export const studies: Study[] = [
         url: 'https://www.legislation.gov.uk/ukpga/Will4/3-4/103/pdfs/ukpga_18330103_en.pdf#page=3',
         note: 'Compare section VIII with the note in its margin. Check sections I and X before deciding which hours an inspector would count.',
         supports: [6, 7, 8],
+      },
+      {
+        name: 'Science and Industry Museum · Langworthy Brothers',
+        url: 'https://blog.scienceandindustrymuseum.org.uk/langworthy-brothers/',
+        kind: 'Overview',
+        note: 'Find the 1831 bill of lading. Use the correspondence to trace the trade in the other direction. What evidence links the firm to enslaved cotton producers in Brazil?',
+        supports: [9],
       },
     ],
   },

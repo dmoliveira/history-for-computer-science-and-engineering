@@ -707,7 +707,7 @@ export const studies: Study[] = [
         url: 'https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report',
         kind: 'Research',
         supports: [2, 6, 7],
-        note: 'Open the report and locate figure 5.5. Compare the US estimate through 2023 with the range of scenarios through 2028. Why does the range widen?',
+        note: 'Open the report and locate figure 5.5. Compare the estimate through 2023 with the scenarios through 2028. Then use figure 5.10 to trace water consumption back to electricity generation.',
       },
     ],
   },
