@@ -581,15 +581,14 @@ export const signals: Record<string, Seminar> = {
         paragraphs: [
           'An enumerator walks along a street in 1890. One building contains many families. Another is a row of houses under a single roof. A room above a workshop has become a home. The worker must assign a dwelling number to each place that meets the rules of the census.',
           'The instructions give examples. A tenement with many families counts as one dwelling. Houses under a common roof with their own front doors count separately. A room above a warehouse can count if someone lives there. A wholly uninhabited dwelling is left out.',
-          'These decisions matter to a historian of housing.',
-          'The rules also make a difference to a map of a street. A planner who counts only buildings would put one mark on a row with a shared roof. An enumerator who counts separate front doors could put several marks there. Both might have walked the entire street carefully. Their maps would differ because of the question each person was trying to answer. A street with six families could have a single dwelling or several. A rise in the number of dwellings might reflect new construction. It might also reflect a change in the way doors and shared buildings were counted.',
+          'A historian of housing can see the difference by drawing two maps of a street. A planner who counts only buildings would put one mark on a row with a shared roof. An enumerator who counts separate front doors could put several marks there. Both might have walked the entire street carefully. Their maps would differ because of the question each person was trying to answer. A street with six families could have a single dwelling or several. A rise in the number of dwellings might reflect new construction. It might also reflect a change in the way doors and shared buildings were counted.',
         ],
         sources: [['census', 2]],
       },
       {
         title: 'The first family carries the total',
         paragraphs: [
-          'The worker gives each dwelling a number in order of visitation. A separate sequence identifies families. When several families share a dwelling, the instructions place the total number of families and people on the first family’s schedule. Later schedules for the same dwelling leave those totals blank.',
+          'The worker gives each dwelling a number in order of visitation. A separate sequence identifies families. When several families share a dwelling, the first family’s schedule carries both totals. Inquiry B counts families and explicitly calls for an X on the later schedules. Inquiry C counts people and tells the worker to enter the total only once.',
           'That choice makes sense when the forms stay together. A clerk who adds the totals gets the number of people once. If the first schedule disappears, the remaining pages may still give individual names. A reader looking only at the total fields could miss a whole building.',
           'The tabulating machinery associated with Herman Hollerith offered a way to count many records. The result depended on the information people entered before any card reached the machine. A dwelling number and a family number answer different questions. The worker who used one in place of the other could produce a table that looked exact and described the wrong unit.',
           'An enumerator could also find a family in the same dwelling as a person listed as a boarder or servant. The instructions include such residents in the count. A family schedule therefore tells us about the unit the census used to organise people. It can include relationships that a reader looking only for parents and children would overlook.',
@@ -623,20 +622,20 @@ export const signals: Record<string, Seminar> = {
       ],
       question: 'How many dwellings and families should the enumerator record?',
       answer: 1,
-      task: 'Number the dwellings and families in order. Give the first family in the tenement a total of nine people. Explain what belongs in the other three family totals for that dwelling. Then describe the effect of losing the first family’s schedule.',
+      task: 'Number the dwellings and families in order. Use nine people across the four families in the tenement. Show the entries for inquiry B on all four schedules and identify where the total for inquiry C belongs. Then describe the effect of losing the first family’s schedule.',
       example:
-        'I assign dwelling 1 to families 1 through 4, dwellings 2 through 4 to families 5 through 7 and dwelling 5 to family 8. The empty cottage receives no number. The first schedule for dwelling 1 records four families and nine people. The remaining three omit those totals by design. Losing the first schedule would remove the total for the tenement and its first family’s individual entries. I would keep the other schedules and identify the missing total as unknown until I could find a separate record.',
+        'I assign dwelling 1 to families 1 through 4, dwellings 2 through 4 to families 5 through 7 and dwelling 5 to family 8. The empty cottage receives no number. The first schedule for dwelling 1 records four families and nine people. The entries for B are 4, X, X and X. The total of nine people goes in C on the first schedule only. Losing the first schedule would remove the total for the tenement and its first family’s individual entries. I would keep the other schedules and identify the missing total as unknown until I could find a separate record.',
     },
   },
   'connect-census': {
     title: 'A total that belongs in one place',
     sections: [
       {
-        title: 'What a blank can mean',
+        title: 'What an X can mean',
         paragraphs: [
-          'On the second schedule for a dwelling in the 1890 census, an empty field for the total number of people can be evidence that the enumerator followed instructions. The same blank on the first schedule would raise a question. The reader needs the position of the form within a group to interpret the absence.',
-          'Imagine a clerk transferring information to a punched card. If a blank becomes a zero, the card can give the impression that nobody lived in the house. If the clerk copies the total onto every card for the dwelling, a later addition can multiply the number of residents. A form designed to avoid double counting can lose that protection during transcription.',
-          'The solution begins with a rule about the unit of observation. A record of a person needs a way to identify the dwelling. A record of the dwelling needs a way to link its total to the people who appear on the family schedules.',
+          'An X in inquiry B on the second family’s schedule in the 1890 census shows that the family count belongs on an earlier form. The same mark on the first schedule would raise a question. The reader needs the position of each form within a group to interpret the mark.',
+          'Imagine a clerk transferring information to a punched card. If an X becomes a zero, the card can give the impression that the house had no families. If the clerk copies the total onto every card for the dwelling, a later addition can multiply the number of families. A form designed to avoid double counting can lose that protection during transcription.',
+          'The solution begins with a rule about the unit of observation. A record of a person needs a way to identify the dwelling. The family schedules can share a dwelling identifier even though the totals appear only once. The clerk also needs to preserve the difference between an X and an equals sign, which marks an answer the enumerator could not obtain.',
           'Now ask what happens if the name of a resident is legible and the number of the house is damaged. The reader might find the same dwelling number in the margin of a neighbouring form. A run of consecutive visits gives a clue about the sequence. The address or a description of the building would provide a stronger check on the proposed connection.',
         ],
         sources: [
@@ -649,7 +648,7 @@ export const signals: Record<string, Seminar> = {
         paragraphs: [
           'Turn to the photograph of the barley and emmer tablet at the Met. The boundaries between groups of signs give a reader a starting point for identifying entries. A researcher can record the position of a sign before deciding which quantity it belongs to.',
           'A damaged tablet may preserve part of a line and an intact number. If the missing sign named the commodity, the number might still be readable. A copy that fills the gap with a familiar commodity could make a guess look like an original entry.',
-          'The comparison suggests a method for studying both records. Preserve the visible marks, the location of each entry and the reader’s interpretation separately. An empty space in a sequence of census forms can have a known purpose. A missing sign in clay may have disappeared through damage. The two absences require different treatment.',
+          'The comparison suggests a method for studying both records. Preserve the visible marks, the location of each entry and the reader’s interpretation separately. An X in a sequence of census forms can have a known purpose. A missing sign in clay may have disappeared through damage. A reader can use a rule to interpret the first mark and still need another copy to identify the lost sign.',
         ],
         sources: [['clay-accounts', 1]],
       },
@@ -659,15 +658,18 @@ export const signals: Record<string, Seminar> = {
       rows: [
         [
           'Schedule 1',
-          'A practice dwelling has two families. The first schedule records seven residents.',
+          'A practice dwelling has two families. The first schedule records 2 in B and 7 in C.',
         ],
-        ['Schedule 2', 'The field for the dwelling total is blank, as instructed.'],
+        [
+          'Schedule 2',
+          'Inquiry B contains an X. The total number of people in the dwelling appears only on schedule 1.',
+        ],
         ['Clay', 'A broken entry shows a quantity of seven. The commodity sign is missing.'],
       ],
       choices: [
         [
-          'One dwelling total of seven and a separate quantity with an unknown commodity.',
-          'The census blank follows a rule. The clay record has a different kind of gap.',
+          'One dwelling with two families and seven residents, plus a separate quantity with an unknown commodity.',
+          'The X follows a rule for counting families. The clay record has a different kind of gap.',
         ],
         [
           'A dwelling total of fourteen and seven units of barley.',
@@ -675,14 +677,14 @@ export const signals: Record<string, Seminar> = {
         ],
         [
           'Zero residents on the second schedule and no entry for the clay.',
-          'The blank gives no count for the second family. The surviving quantity still matters.',
+          'The X concerns the number of families in the dwelling. The surviving quantity on the tablet still matters.',
         ],
       ],
       question: 'What should a clerk preserve?',
       answer: 0,
       task: 'Design two records that let another reader recover the original evidence. Add a correction if the first schedule later proves to have read eight. Give an example of further evidence that could help restore the commodity on the tablet.',
       example:
-        'I would assign one dwelling identifier to both schedules and store the total with the first one. The second field would read “omitted under the instructions”. A new reading of eight would replace the reported total in my working table while the correction log preserved seven and the reason for the change. For the tablet I would record seven and mark the damaged sign. A photograph made before the break could supply a reading. A similar tablet could suggest a possible commodity, with less certainty.',
+        'I would assign one dwelling identifier to both schedules and store the total with the first one. I would preserve the X in B on the second schedule and record its meaning. A new reading of eight would replace the reported total in my working table while the correction log preserved seven and the reason for the change. For the tablet I would record seven and mark the damaged sign. A photograph made before the break could supply a reading. A similar tablet could suggest a possible commodity, with less certainty.',
     },
   },
   'field-voting': {
@@ -702,7 +704,6 @@ export const signals: Record<string, Seminar> = {
         title: 'The sequence of national decisions',
         paragraphs: [
           'By 1916 many major suffrage organisations had gathered behind the goal of a constitutional amendment. New York adopted women’s suffrage in 1917. President Woodrow Wilson came to support the amendment in 1918. The House of Representatives passed the proposal on 21 May 1919 and the Senate followed two weeks later.',
-          'The state decisions still mattered.',
           'The national proposal had to travel back to the states. The representatives who voted in Washington could support the measure, but legislatures in the states still had to act on it. An organiser following the campaign would have a reason to keep two lists of names and two calendars of meetings. Tennessee’s ratification in August 1920 supplied the thirty-sixth state. A historian studying the campaign could use the vote in Congress to identify a change in national politics. A historian studying the amendment’s adoption would also need the decisions of the states.',
           'A voter in Florida faced another set of decisions at the local level. Mary McLeod Bethune’s registration drive in September 1920 gives us a way to see the difference between a constitutional victory and the work of exercising a right. A campaign could succeed in one legislature and still have to confront intimidation at the registration office.',
         ],
