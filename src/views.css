@@ -1268,7 +1268,7 @@ textarea {
 }
 .activity-links {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
   margin: -7px 0 25px;
 }

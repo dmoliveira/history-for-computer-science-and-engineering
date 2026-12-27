@@ -24,7 +24,8 @@ import { normalise as norm, lessonText } from './content/references.ts'
 import { terms } from './content/glossary.ts'
 import { exhibits, exhibitFor } from './content/archive.ts'
 import { getTrack, trackFor, tracks } from './content/tracks.ts'
-import { weekFromId } from './content/schedule.ts'
+import { seminars, seminarText } from './content/seminars.ts'
+import { weekFromId, weeks } from './content/schedule.ts'
 import { StudentProvider, useStudent } from './state.tsx'
 import { Brand, Modal, Next, Outside } from './common.tsx'
 import { Explore, Era, Media } from './views/Explore.tsx'
@@ -67,6 +68,14 @@ const searchLinks = [
     kind: l.level + ' · ' + l.place,
     details: lessonText(l),
   })),
+  ...weeks
+    .filter((w) => w.phase !== 'field')
+    .map((w) => ({
+      label: seminars[w.key].title,
+      href: 'week/' + w.number,
+      kind: 'Week ' + w.number + ' · ' + w.title,
+      details: seminarText(seminars[w.key]).join(' '),
+    })),
   ...tracks.map((track) => ({
     label: track.name,
     href: 'plan/' + track.id,
@@ -130,7 +139,7 @@ function Finder({ close }: { close: () => void }) {
           type="search"
           aria-label="Find a lesson, source, lab or project"
           ref={input}
-          placeholder="Search lessons, labs, sources…"
+          placeholder="Search lessons, weeks, labs, sources…"
           value={q}
           onChange={(e) => set(e.target.value)}
           onKeyDown={(e) => {

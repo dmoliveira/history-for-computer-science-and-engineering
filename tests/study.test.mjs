@@ -139,7 +139,17 @@ test('Opening a previous course backup preserves lessons and starts the workbook
     notes: { ...now.notes, 'field-aqueduct': 'One source' },
   }
   assert.deepEqual(parseProgress(JSON.stringify(updated)), updated)
+  const previousV2 = { ...updated }
+  delete previousV2.choices
+  assert.deepEqual(parseProgress(JSON.stringify(previousV2)), updated)
+  const answered = { ...updated, choices: { 'field-aqueduct': 0, 'revise-digital': 2 } }
+  assert.deepEqual(parseProgress(JSON.stringify(answered)), answered)
   for (const change of [
+    { choices: [] },
+    { choices: { 'field-missing': 1 } },
+    { choices: { 'field-aqueduct': -1 } },
+    { choices: { 'field-aqueduct': 3 } },
+    { choices: { 'revise-digital': '2' } },
     { weeks: ['bogus'] },
     { lastWeek: 'missing' },
     { labs: ['empires', 'empires'] },

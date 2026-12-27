@@ -19,8 +19,10 @@ import { fieldwork } from '../content/fieldwork.ts'
 import { phases, terms, weekHref, weeks } from '../content/schedule.ts'
 import type { Week } from '../content/schedule.ts'
 import { Readings, SourceLink } from './Readings.tsx'
+import { seminars } from '../content/seminars.ts'
+import { CaseReading, EvidenceStudy } from './Seminar.tsx'
 import { Chapter, Exercise, Outline } from './Chapter.tsx'
-import { Breadcrumbs, Notes, LocationMap, Outside } from '../common.tsx'
+import { Breadcrumbs, Notes, LocationMap, Outside, ReadAloud } from '../common.tsx'
 import { useStudent } from '../state.tsx'
 import { toggle } from '../progress.ts'
 import './week.css'
@@ -33,7 +35,7 @@ function ProjectWeeks({ w }: { w: Week }) {
     <>
       <section id="project-case" tabIndex={-1}>
         <h2>
-          {draft ? 'Define the question' : 'Return with fresh eyes'} <small>15 min</small>
+          {draft ? 'Define the question' : 'Return with fresh eyes'} <small>20 min</small>
         </h2>
         <h3>{guide.title}</h3>
         <p>{draft ? guide.case : guide.objection}</p>
@@ -51,10 +53,12 @@ function ProjectWeeks({ w }: { w: Week }) {
             Reopen the draft <ArrowRight />
           </a>
         )}
+        <ReadAloud seminar={seminars[w.key]} />
+        <CaseReading seminar={seminars[w.key]} weekly />
       </section>
       <section id="project-work" tabIndex={-1}>
         <h2>
-          {draft ? 'Make a first version' : 'Revise the project'} <small>30 min</small>
+          {draft ? 'Make a first version' : 'Revise the project'} <small>40 min</small>
         </h2>
         <p className="case-task">{draft ? guide.task : guide.check}</p>
         <details className="example project-sample">
@@ -105,8 +109,9 @@ function Studio({ w }: { w: Week }) {
     <>
       <section>
         <h2>
-          Read the case <small>20 min</small>
+          Read the case <small>25 min</small>
         </h2>
+        <ReadAloud lesson={l} />
         <Chapter lesson={l} weekly />
         <a className="link" href={'#/lesson/' + l.id}>
           <BookOpen />
@@ -183,7 +188,7 @@ function Studio({ w }: { w: Week }) {
       </section>
       <section id="comparison" tabIndex={-1}>
         <h2>
-          Compare the evidence <small>35 min</small>
+          Compare the evidence <small>40 min</small>
         </h2>
         {[l, pair].map((caseStudy, i) => {
           const note = visit.notes[i]
@@ -195,6 +200,8 @@ function Studio({ w }: { w: Week }) {
             </div>
           )
         })}
+        <ReadAloud seminar={seminars[w.key]} />
+        <CaseReading seminar={seminars[w.key]} weekly />
         <div className="compare-pair">
           {[l, pair].map((s) => (
             <a key={s.id} href={'#/lesson/' + s.id}>
@@ -278,7 +285,7 @@ export default function Workbook({ w }: { w: Week }) {
             <strong>{phases[w.phase]}</strong>
             <span>
               <Clock3 />
-              About 1 hour
+              About 90 minutes
             </span>
           </div>
           {!w.lesson && <p className="lede">{e.brief}</p>}
@@ -288,12 +295,16 @@ export default function Workbook({ w }: { w: Week }) {
                 w.phase === 'connect'
                   ? [
                       ['comparison', 'Compare the cases'],
+                      ['case-study', seminars[w.key].title],
                       ['revision', 'Revise your claim'],
+                      ['evidence-study', 'Evidence exercise'],
                       ['week-notebook', 'Notebook'],
                     ]
                   : [
                       ['project-case', 'Read the example'],
+                      ['case-study', seminars[w.key].title],
                       ['project-work', w.phase === 'build' ? 'Draft' : 'Revise'],
+                      ['evidence-study', 'Evidence exercise'],
                       ['week-notebook', 'Notebook'],
                     ]
               }
@@ -302,6 +313,7 @@ export default function Workbook({ w }: { w: Week }) {
           <div className="work-steps">
             <Studio w={w} />
           </div>
+          <EvidenceStudy week={w} />
           {earlier && (
             <details className="example earlier">
               <summary>See last week’s entry</summary>
@@ -335,7 +347,8 @@ export default function Workbook({ w }: { w: Week }) {
             </a>
           </div>
           <p className="week-hint">
-            Week, lesson and project records are separate. Update each as you finish it.
+            Mark the week complete after writing your response. You can revisit your answer and notes any
+            time.
           </p>
           {prev && (
             <a className="link" href={weekHref(prev)}>

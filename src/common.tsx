@@ -19,6 +19,8 @@ import {
 } from 'lucide-react'
 import { eras, ordinal, transcripts } from './content/index.ts'
 import type { Lesson } from './content/types.ts'
+import { seminars, readingText, exerciseText } from './content/seminars.ts'
+import type { Seminar } from './content/seminars.ts'
 import { toggle } from './progress.ts'
 import { useStudent } from './state.tsx'
 
@@ -280,7 +282,7 @@ export function AudioIntro({ id, preview = false }: { id: string; preview?: bool
     </div>
   )
 }
-export function ReadAloud({ lesson }: { lesson: Lesson }) {
+export function ReadAloud(props: { lesson: Lesson } | { seminar: Seminar }) {
   const [state, set] = useState<'idle' | 'playing' | 'paused' | 'error'>('idle')
   const live = useRef(false)
   useEffect(
@@ -304,16 +306,23 @@ export function ReadAloud({ lesson }: { lesson: Lesson }) {
       set('playing')
       return
     }
-    const parts = [
-      lesson.title,
-      lesson.lead,
-      ...lesson.story.flatMap((paragraph, i) => [lesson.headings[i + 1], paragraph]),
-      lesson.lens,
-      lesson.prompt,
-      lesson.workshop.title,
-      lesson.workshop.setup,
-      lesson.workshop.task,
-    ].flatMap((text) => (text ? text.split(/(?<=[.!?])\s+/) : []))
+    const seminar = 'lesson' in props ? seminars['field-' + props.lesson.id] : props.seminar
+    const parts = (
+      'lesson' in props
+        ? [
+            props.lesson.title,
+            props.lesson.lead,
+            ...props.lesson.story.flatMap((paragraph, i) => [props.lesson.headings[i + 1], paragraph]),
+            ...readingText(seminar),
+            props.lesson.lens,
+            props.lesson.prompt,
+            props.lesson.workshop.title,
+            props.lesson.workshop.setup,
+            props.lesson.workshop.task,
+            ...exerciseText(seminar.exercise),
+          ]
+        : readingText(seminar)
+    ).flatMap((text) => (text ? text.split(/(?<=[.!?])\s+/) : []))
     live.current = true
     set('playing')
     function play() {
@@ -342,7 +351,13 @@ export function ReadAloud({ lesson }: { lesson: Lesson }) {
     <>
       <button className="btn soft" onClick={start}>
         {state === 'playing' ? <Pause /> : state === 'paused' ? <Play /> : <Volume2 />}
-        {state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Listen'}
+        {state === 'playing'
+          ? 'Pause'
+          : state === 'paused'
+            ? 'Resume'
+            : 'seminar' in props
+              ? 'Listen to the reading'
+              : 'Listen'}
       </button>
       {(state === 'playing' || state === 'paused') && (
         <button

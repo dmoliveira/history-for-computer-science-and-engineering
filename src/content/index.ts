@@ -20,7 +20,7 @@ export const lessons: Lesson[] = [one, two, three, four, five, six, seven, eight
       index,
       number: era * 8 + index + 1,
       level: index < 5 ? ('Core' as const) : ('Advanced' as const),
-      minutes: index < 5 ? 20 : 30,
+      minutes: index < 5 ? 35 : 45,
     })),
 )
 export const getLesson = (id: string) => lessons.find((x) => x.id === id)

@@ -134,6 +134,8 @@ function Backup() {
                 ' bookmarks, ' +
                 action.weeks.length +
                 ' study weeks, ' +
+                Object.keys(action.choices).length +
+                ' evidence responses, ' +
                 action.labs.length +
                 ' labs and ' +
                 Object.keys(action.notes).length +
@@ -234,6 +236,12 @@ export function Library({ section }: { section: string }) {
           </span>
           <strong>
             {p.weeks.length} / {weeks.length} weeks <ArrowRight size={16} />
+          </strong>
+        </a>
+        <a href="#/plan">
+          <span>Evidence exercises</span>
+          <strong>
+            {Object.keys(p.choices).length} / {weeks.length} attempted <ArrowRight size={16} />
           </strong>
         </a>
         <a href="#/labs">

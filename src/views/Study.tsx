@@ -35,6 +35,8 @@ import {
   LessonRow,
 } from '../common.tsx'
 import { Readings, SourceLink } from './Readings.tsx'
+import { seminars } from '../content/seminars.ts'
+import { EvidenceStudy } from './Seminar.tsx'
 import { Chapter, Exercise } from './Chapter.tsx'
 import { terms, weekHref } from '../content/schedule.ts'
 import { Film } from './Explore.tsx'
@@ -227,6 +229,10 @@ export function Study({ l, track }: { l: Lesson; track?: Track }) {
               <p>{l.sample}</p>
             </details>
             <Exercise problem={l.workshop} />
+            <EvidenceStudy week={inquiry} noteId={l.id} />
+            <a className="link" href={weekHref(partner)}>
+              Continue with {seminars[partner.key].title} <ArrowRight />
+            </a>
           </section>
           <Checkpoint lesson={l} />
           <div className="finish">

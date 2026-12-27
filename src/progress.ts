@@ -19,6 +19,7 @@ export interface Progress {
   version: 2
   labs: string[]
   weeks: string[]
+  choices: Record<string, number>
   lastWeek: string
   last: string
   track?: string
@@ -32,6 +33,7 @@ export const fresh = (): Progress => ({
   version: 2,
   labs: [],
   weeks: [],
+  choices: {},
   lastWeek: '',
   last: '',
   saved: [],
@@ -124,6 +126,13 @@ export function parseProgress(raw: string): Progress {
       eras.map((e) => e.id),
     )
     p.weeks = keys(data.weeks, weekKeys)
+    if (data.choices !== undefined) {
+      check(object(data.choices))
+      for (const [key, choice] of Object.entries(data.choices)) {
+        check(weekKeys.includes(key) && count(choice) && choice < 3)
+        p.choices[key] = choice
+      }
+    }
     check(typeof data.lastWeek === 'string' && (!data.lastWeek || weekKeys.includes(data.lastWeek)))
     p.lastWeek = data.lastWeek
   }

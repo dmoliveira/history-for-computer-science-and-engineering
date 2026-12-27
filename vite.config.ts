@@ -12,6 +12,8 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'course-text', test: /\/src\/content\/era[1-8]\.ts$/ },
+            { name: 'seminars-years-1-2', test: /\/seminars\/(origins|cities|empires|networks)\.ts$/ },
+            { name: 'seminars-years-3-4', test: /\/seminars\/(oceans|industry|signals|digital)\.ts$/ },
             { name: 'three-core', test: /three\/build\/three\.core\.js$/ },
           ],
         },

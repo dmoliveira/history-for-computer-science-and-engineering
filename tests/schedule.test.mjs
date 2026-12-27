@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { eras, getLesson, lessons } from '../src/content/index.ts'
 import { fieldwork } from '../src/content/fieldwork.ts'
 import { projectGuide } from '../src/content/projects.ts'
+import { seminars, sourceFor } from '../src/content/seminars.ts'
 import { nextWeek, terms, weekFromId, weekFromKey, weekHref, weeks } from '../src/content/schedule.ts'
 
 test('Every study has its own source investigation, linked comparison and self-check', () => {
@@ -61,6 +62,37 @@ test('Four years each hold two 18-week terms with no dead ends or duplicate iden
     }
   })
 })
+test('Each week has its own substantial reading, traceable sources and evidence exercise', () => {
+  assert.deepEqual(new Set(Object.keys(seminars)), new Set(weeks.map((w) => w.key)))
+  const titles = new Set()
+  const examples = new Set()
+  for (const w of weeks) {
+    const { title, sections, exercise: e } = seminars[w.key]
+    titles.add(title)
+    examples.add(e.example)
+    assert.ok(title.trim() && sections.length >= 2, w.key)
+    const paragraphs = sections.flatMap((section) => section.paragraphs)
+    assert.ok(paragraphs.join(' ').split(/\s+/).length >= 300, w.key)
+    const cited = new Set()
+    for (const s of sections) {
+      assert.ok(s.title.trim() && s.sources.length && s.paragraphs.every((p) => p.trim()), w.key)
+      for (const ref of s.sources) {
+        const { lesson, reading } = sourceFor(ref)
+        assert.ok(reading?.url, w.key + ' · ' + ref)
+        cited.add(lesson.id)
+      }
+    }
+    if (w.lesson) assert.ok(cited.has(w.lesson.id), w.key)
+    if (w.phase === 'connect') assert.ok(cited.has(fieldwork[w.lesson.id][1]), w.key)
+    assert.ok(e.title.trim() && e.question.trim() && e.task.trim() && e.example.trim(), w.key)
+    assert.ok(e.rows.length >= 3 && e.rows.flat().every((v) => v.trim()), w.key)
+    assert.equal(e.choices.length, 3, w.key)
+    assert.ok(e.choices[e.answer] && e.choices.flat().every((v) => v.trim()), w.key)
+  }
+  assert.equal(titles.size, weeks.length)
+  assert.equal(examples.size, weeks.length)
+})
+
 test('Workbook resume stays on an unfinished activity, then advances or wraps around', () => {
   assert.equal(nextWeek([], ''), weeks[0])
   const last = weeks.at(-1)

@@ -1,3 +1,4 @@
+import { seminars, seminarText } from './seminars.ts'
 import { ordinal } from './index.ts'
 import type { Lesson, Reading, SourceKind } from './types.ts'
 
@@ -37,6 +38,7 @@ export function lessonText(l: Lesson) {
     l.workshop.setup,
     l.workshop.task,
     l.lens,
+    ...seminarText(seminars['field-' + l.id]),
     ...l.sources.map((s) => s.name + ' ' + s.note),
   ].join(' ')
 }

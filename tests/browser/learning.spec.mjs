@@ -17,6 +17,11 @@ test('A new learner can inspect the cover, search by keyboard and filter lessons
   await expect(page).toHaveURL(/#\/lesson\/aqueduct$/)
   await expect(page.locator('h1')).toHaveText('How water crossed a valley')
   await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.keyboard.press('/')
+  await search.fill('Two records of one alarm')
+  await search.press('Enter')
+  await expect(page).toHaveURL(/#\/week\/138$/)
+  await expect(page.locator('#case-study')).toHaveText('Two records of one alarm')
   await goto(page, 'lessons')
   await expect(page.locator('.lesson-row')).toHaveCount(64)
   await page.getByLabel('Level', { exact: true }).selectOption('Advanced')
@@ -82,6 +87,8 @@ test('Export, reject a corrupt file, cancel a reset, clear, and restore a projec
   await goto(page, 'project/digital')
   await page.getByRole('checkbox').first().check()
   await page.getByLabel('Project notebook').fill('Draft <b>literal markup</b> · 水')
+  await goto(page, 'week/143')
+  await page.locator('.decision button').nth(1).click()
   await goto(page, 'library/notes')
   await expect(page.locator('.notecard')).toHaveCount(1)
   const download = async (name) => {
@@ -92,6 +99,7 @@ test('Export, reject a corrupt file, cancel a reset, clear, and restore a projec
   }
   const record = await download('Export backup')
   expect(JSON.parse(record).tasks).toEqual(['digital-0'])
+  expect(JSON.parse(record).choices).toEqual({ 'build-digital': 1 })
   expect(await download('Download notes')).toContain('Draft <b>literal markup</b> · 水')
   const upload = (content) =>
     page.getByLabel('Import backup').setInputFiles({
@@ -112,6 +120,7 @@ test('Export, reject a corrupt file, cancel a reset, clear, and restore a projec
   await button(page, 'Replace my records').click()
   await expect(page.locator('.notecard')).toContainText('<b>literal markup</b>')
   await expect(page.locator('.notecard b')).toHaveCount(0)
+  await expect(page.locator('.activity-links')).toContainText('1 / 144 attempted')
   await page.locator('.notecard').click()
   await expect(page.getByRole('checkbox').first()).toBeChecked()
 })

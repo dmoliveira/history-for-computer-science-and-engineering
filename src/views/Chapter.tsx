@@ -1,6 +1,8 @@
 import { Fragment } from 'react'
 import { ArrowDown, Lightbulb } from 'lucide-react'
 import type { Lesson, Workshop } from '../content/types.ts'
+import { seminars } from '../content/seminars.ts'
+import { CaseReading } from './Seminar.tsx'
 import { Citations, focusAt } from './Readings.tsx'
 import './chapter.css'
 
@@ -22,13 +24,22 @@ export function Chapter({ lesson, weekly = false }: { lesson: Lesson; weekly?: b
   const Heading = weekly ? 'h3' : 'h2'
   const headings = lesson.headings
   const outline: Destination[] = Object.entries(headings).map(([n, name]) => ['passage-' + n, name])
+  const seminar = seminars['field-' + lesson.id]
+  outline.push(['case-study', seminar.title])
   if (weekly)
     outline.push(
       ['investigation', 'Investigate'],
       ['source-note', 'Source note'],
+      ['evidence-study', 'Evidence exercise'],
       ['week-notebook', 'Notebook'],
     )
-  else outline.push(['evidence', 'Sources'], ['practice', 'Practice'], ['checkpoint', 'Knowledge check'])
+  else
+    outline.push(
+      ['evidence', 'Sources'],
+      ['practice', 'Practice'],
+      ['evidence-study', 'Evidence exercise'],
+      ['checkpoint', 'Knowledge check'],
+    )
   return (
     <>
       <Outline items={outline} />
@@ -47,6 +58,7 @@ export function Chapter({ lesson, weekly = false }: { lesson: Lesson; weekly?: b
             </p>
           </Fragment>
         ))}
+        <CaseReading seminar={seminar} weekly={weekly} />
         <div className="insight">
           <Heading>
             <Lightbulb aria-hidden /> Engineering perspective

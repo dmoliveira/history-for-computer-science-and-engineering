@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { eras, getLesson, inEra, art, ordinal, discussion } from '../content/index.ts'
 import { projectGuide } from '../content/projects.ts'
+import { seminars } from '../content/seminars.ts'
 import { terms, phases, nextWeek, weekHref, weeks } from '../content/schedule.ts'
 import { toggle } from '../progress.ts'
 import { courseHome } from '../edition.ts'
@@ -106,9 +107,9 @@ export function Plan({ track }: { track?: Track }) {
               reader’s objection to develop your own project.
             </p>
             <p>
-              Plan for about an hour a week, including independent reading. The lesson time includes the
-              reading and practice. For a faster start, take the five core lessons in each era first. Use
-              the{' '}
+              Allow about 90 minutes a week. Use the evidence table to test a claim and write an argument
+              in your notebook. The lesson time includes the reading and practice. For a faster start,
+              take the five core lessons in each era first. Use the{' '}
               <a className="link" href="#/sources">
                 source library
               </a>{' '}
@@ -184,8 +185,10 @@ export function Plan({ track }: { track?: Track }) {
                             </span>
                             <span>
                               {w.title}
+                              <small>{seminars[w.key].title}</small>
                               <small>
                                 {phases[w.phase]} · Course week {w.number}
+                                {p.choices[w.key] !== undefined && ' · Response saved'}
                               </small>
                             </span>
                           </a>
